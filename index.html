@@ -7,23 +7,23 @@
   <meta name="description" content="Esaro TV, la prima Social TV: la guardi quando vuoi e dove vuoi tu! Diretta streaming 24/7, servizi giornalistici, documentari, eventi e approfondimenti dalla Calabria." />
   <link rel="canonical" href="https://www.esarotv.it/" />
 
-  <!-- Open Graph / Anteprima WhatsApp, Facebook e Social -->
+  <!-- Open Graph / Anteprima WhatsApp, Facebook e Social (Ora con anteprima-social.jpg) -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Esaro TV" />
   <meta property="og:locale" content="it_IT" />
   <meta property="og:url" content="https://www.esarotv.it/" />
   <meta property="og:title" content="Esaro TV — La prima Social TV: la guardi quando vuoi e dove vuoi tu!" />
   <meta property="og:description" content="Diretta streaming 24 ore su 24, servizi giornalistici, documentari, format TV, eventi e produzioni video dalla Calabria." />
-  <meta property="og:image" content="https://www.esarotv.it/Banner%20sito%20esarotv.png" />
-  <meta property="og:image:secure_url" content="https://www.esarotv.it/Banner%20sito%20esarotv.png" />
-  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image" content="https://www.esarotv.it/anteprima-social.jpg" />
+  <meta property="og:image:secure_url" content="https://www.esarotv.it/anteprima-social.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:alt" content="Esaro TV, la prima Social TV - La guardi quando vuoi e dove vuoi tu" />
 
   <!-- Anteprima X / Twitter / Telegram -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Esaro TV — La prima Social TV: la guardi quando vuoi e dove vuoi tu!" />
   <meta name="twitter:description" content="Diretta streaming 24 ore su 24, servizi giornalistici, documentari, format TV, eventi e produzioni video dalla Calabria." />
-  <meta name="twitter:image" content="https://www.esarotv.it/Banner%20sito%20esarotv.png" />
+  <meta name="twitter:image" content="https://www.esarotv.it/anteprima-social.jpg" />
 
   <!-- Configurazione App Mobile (PWA) -->
   <link rel="manifest" href="manifest.json" />
@@ -575,7 +575,7 @@
       gap: 6px;
     }
 
-    /* NUOVA SEZIONE: RUBRICHE & SUBSTACK DEI COLLABORATORI */
+    /* SEZIONE RUBRICHE & SUBSTACK DEI COLLABORATORI */
     .rubriche-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -879,7 +879,7 @@
     <div id="carousel-documentari" class="carousel-row"></div>
   </section>
 
-  <!-- VETRINA COMMERCIALE -->
+  <!-- VETRINA COMMERCIALE (Spazi 2 e 3 Aggiornati con i nuovi file) -->
   <div class="container ad-wrapper">
     <span class="ad-label">Vetrina Commerciale</span>
     <div class="ad-quad-grid">
@@ -891,17 +891,19 @@
           alt="Partner Commerciale Esaro TV">
       </a>
 
-      <!-- SPAZIO 2 -->
+      <!-- SPAZIO 2 (Nuovo File banner-social-tv.png) -->
       <a href="#produzioni" class="ad-box-medium ad-active" title="Realizza la tua Social TV personalizzata con Animare">
         <img 
           src="banner-social-tv.png" 
+          onerror="this.onerror=null; this.src='banner-social-tv.jpg';"
           alt="Realizza la tua Social TV personalizzata - Animare by Gennaro Gallo">
       </a>
 
-      <!-- SPAZIO 3 -->
+      <!-- SPAZIO 3 (Nuovo File regiamobile.png) -->
       <a href="#produzioni" class="ad-box-medium ad-active" title="Video, Post-Produzione & Dirette Streaming Multicamera con Animare">
         <img 
           src="regiamobile.png" 
+          onerror="this.onerror=null; this.src='banner-streaming-multicamera.jpg';"
           alt="Servizi Video, Regia Mobile e Streaming Multicamera - Animare">
       </a>
 
@@ -909,6 +911,7 @@
       <a href="#produzioni" class="ad-box-medium ad-active" title="Format TV, Videoclip, Spot e Giornalismo con Animare">
         <img 
           src="banner-format-giornalismo.jpg" 
+          onerror="this.onerror=null; this.src='banner-format-giornalismo.png';"
           alt="Realizzazione Format TV, Spot, Videoclip e Giornalismo - Animare">
       </a>
     </div>
