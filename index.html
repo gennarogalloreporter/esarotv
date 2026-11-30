@@ -59,7 +59,7 @@
       padding: 0 20px;
     }
 
-    /* HEADER CON LOGO IN GRANDE RISALTO A SINISTRA (INGRANDITO E ALONE BIANCO) */
+    /* HEADER CON LOGO IN GRANDE RISALTO A SINISTRA */
     header {
       background: linear-gradient(90deg, #0b1326 0%, #050811 55%, #000000 100%);
       border-bottom: 1px solid #243456;
@@ -84,10 +84,9 @@
       padding: 4px 12px 4px 0;
     }
     .logo-box img {
-      height: 112px; /* Ingrandito rispetto agli 86px precedenti */
+      height: 112px;
       width: auto;
       object-fit: contain;
-      /* Alone bianco diffuso e leggero combinato con bagliore ciano per massimo risalto */
       filter: drop-shadow(0 0 16px rgba(255, 255, 255, 0.45)) 
               drop-shadow(0 0 4px rgba(255, 255, 255, 0.35))
               drop-shadow(0 0 12px rgba(56, 189, 248, 0.35));
@@ -103,19 +102,20 @@
     .header-right {
       display: flex;
       align-items: center;
-      gap: 18px;
+      gap: 16px;
     }
 
     nav {
       display: flex;
-      gap: 20px;
+      gap: 16px;
       align-items: center;
     }
     nav a {
-      font-size: 0.92rem;
+      font-size: 0.88rem;
       font-weight: 600;
       color: #cbd5e1;
       transition: color 0.2s;
+      white-space: nowrap;
     }
     nav a:hover { color: var(--accent-cyan); }
     .btn-live-nav {
@@ -127,7 +127,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 700;
       white-space: nowrap;
     }
@@ -167,7 +167,7 @@
       filter: brightness(1.1);
     }
 
-    /* FINESTRA GUIDA INSTALLAZIONE (IPHONE / BROWSER INTERNI) */
+    /* FINESTRA GUIDA INSTALLAZIONE */
     .install-modal-backdrop {
       position: fixed;
       inset: 0;
@@ -268,13 +268,6 @@
       margin-bottom: 10px;
       font-weight: 700;
     }
-    .ad-placeholder-text {
-      padding: 18px 24px;
-      color: var(--text-muted);
-      font-size: 0.9rem;
-    }
-    .ad-placeholder-text strong { color: var(--accent-cyan); }
-
     .ad-quad-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -568,6 +561,93 @@
       gap: 6px;
     }
 
+    /* NUOVA SEZIONE: RUBRICHE & SUBSTACK DEI COLLABORATORI */
+    .rubriche-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .rubrica-card {
+      background: linear-gradient(160deg, #10182b 0%, #0b1120 100%);
+      border: 1px solid #233354;
+      border-radius: 14px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+    }
+    .rubrica-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent-cyan);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+    }
+    .rubrica-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .rubrica-badge {
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent-cyan);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 99px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .substack-pill {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #fdba74;
+      background: rgba(251, 146, 60, 0.12);
+      border: 1px solid rgba(251, 146, 60, 0.3);
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+    .rubrica-card h3 {
+      font-size: 1.18rem;
+      color: #ffffff;
+      margin-bottom: 6px;
+      line-height: 1.35;
+    }
+    .rubrica-author {
+      font-size: 0.85rem;
+      color: var(--accent-cyan);
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    .rubrica-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+      line-height: 1.55;
+    }
+    .btn-rubrica {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 10px 16px;
+      border-radius: 8px;
+      background: rgba(29, 99, 220, 0.18);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #e0f2fe;
+      font-size: 0.88rem;
+      font-weight: 700;
+      transition: background 0.2s, color 0.2s;
+    }
+    .btn-rubrica:hover {
+      background: var(--accent-blue);
+      color: #ffffff;
+      border-color: var(--accent-blue);
+    }
+
     /* SERVIZI PRODUCTION & CONTATTI */
     .services-box {
       background: linear-gradient(145deg, #0d1528 0%, #090e1a 100%);
@@ -646,17 +726,21 @@
       display: flex;
       gap: 18px;
     }
+    .footer-links a:hover {
+      color: var(--accent-cyan);
+    }
 
-    @media (max-width: 1060px) {
+    @media (max-width: 1180px) {
       nav { display: none; }
     }
 
     @media (max-width: 960px) {
-      .articles-grid { grid-template-columns: 1fr; }
+      .articles-grid,
+      .rubriche-grid { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 820px) {
-      .logo-box img { height: 86px; } /* Proporzione su schermi piccoli */
+      .logo-box img { height: 86px; }
       .btn-install-app { padding: 7px 12px; font-size: 0.8rem; }
       .top-claim { font-size: 1.25rem; }
       .ad-quad-grid { grid-template-columns: 1fr; }
@@ -668,7 +752,7 @@
 </head>
 <body>
 
-  <!-- INTESTAZIONE CON LOGO IN EVIDENZA A SINISTRA (INGRANDITO E CON ALONE BIANCO) -->
+  <!-- INTESTAZIONE CON LOGO IN EVIDENZA A SINISTRA -->
   <header>
     <div class="header-inner">
       <a href="#" class="logo-box" title="Esaro TV - Home">
@@ -682,7 +766,8 @@
           <a href="#diretta" class="btn-live-nav"><span class="pulse-dot"></span> IN ONDA H24</a>
           <a href="#documentari">Documentari &amp; Format</a>
           <a href="#attualita">Attualità &amp; Servizi</a>
-          <a href="#articoli">Articoli &amp; Approfondimenti</a>
+          <a href="#articoli">Articoli</a>
+          <a href="#rubriche">Rubriche &amp; Collaboratori</a>
           <a href="#produzioni">Spot &amp; Pubblicità</a>
         </nav>
         <button id="btn-install-app" class="btn-install-app" type="button" title="Installa l'App di Esaro TV sul tuo dispositivo">
@@ -692,7 +777,7 @@
     </div>
   </header>
 
-  <!-- FINESTRA ISTRUZIONI INSTALLAZIONE APP (PER IPHONE E BROWSER INTERNI) -->
+  <!-- FINESTRA ISTRUZIONI INSTALLAZIONE APP -->
   <div id="install-modal" class="install-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="install-modal-title">
     <div class="install-modal-card">
       <h3 id="install-modal-title">📲 Installa l'App Esaro TV</h3>
@@ -714,7 +799,7 @@
     </div>
   </div>
 
-  <!-- SCRITTA BIANCA IN ALTO (AGGIORNATA) + BANNER SOCIAL -->
+  <!-- SCRITTA BIANCA IN ALTO + BANNER SOCIAL -->
   <div class="top-banner-section">
     <p class="top-claim">ESARO TV, LA PRIMA SOCIAL TV: LA GUARDI QUANDO VUOI E DOVE VUOI TU!</p>
     <div class="top-banner-frame">
@@ -790,14 +875,14 @@
       <!-- SPAZIO 2 -->
       <a href="#produzioni" class="ad-box-medium ad-active" title="Realizza la tua Social TV personalizzata con Animare">
         <img 
-          src="banner-social-tv.png" 
+          src="banner-social-tv.jpg" 
           alt="Realizza la tua Social TV personalizzata - Animare by Gennaro Gallo">
       </a>
 
       <!-- SPAZIO 3 -->
       <a href="#produzioni" class="ad-box-medium ad-active" title="Video, Post-Produzione & Dirette Streaming Multicamera con Animare">
         <img 
-          src="regiamobile.png" 
+          src="banner-streaming-multicamera.jpg" 
           alt="Servizi Video, Regia Mobile e Streaming Multicamera - Animare">
       </a>
 
@@ -821,7 +906,7 @@
     <div id="carousel-attualita" class="carousel-row"></div>
   </section>
 
-  <!-- SEZIONE ARTICOLI & APPROFONDIMENTI (SUBSTACK) -->
+  <!-- SEZIONE ARTICOLI & APPROFONDIMENTI (SUBSTACK PRINCIPALE) -->
   <section id="articoli" class="container">
     <div class="section-head">
       <div>
@@ -834,6 +919,72 @@
     </div>
     <div id="substack-feed" class="articles-grid">
       <p style="color: var(--text-muted);">Caricamento ultimi contenuti da Substack...</p>
+    </div>
+  </section>
+
+  <!-- NUOVA SEZIONE: RUBRICHE & SUBSTACK DEI COLLABORATORI -->
+  <section id="rubriche" class="container">
+    <div class="section-head">
+      <div>
+        <h2>Rubriche &amp; Substack dei Collaboratori</h2>
+        <p>Le voci, gli editoriali e le newsletter indipendenti della rete Esaro TV</p>
+      </div>
+    </div>
+
+    <div class="rubriche-grid">
+      <!-- SCHEDA COLLABORATORE 1 (Personalizza link, titolo e autore) -->
+      <article class="rubrica-card">
+        <div>
+          <div class="rubrica-top">
+            <span class="rubrica-badge">Territorio &amp; Memoria</span>
+            <span class="substack-pill">Substack</span>
+          </div>
+          <h3>Racconti dalla Valle dell'Esaro</h3>
+          <div class="rubrica-author">A cura della Redazione &amp; Collaboratori</div>
+          <p class="rubrica-desc">
+            Storie locali, tradizioni, personaggi e memoria storica dei borghi calabresi raccontati attraverso approfondimenti scritti e fotografici.
+          </p>
+        </div>
+        <a href="https://substack.com/@calabriaterramia" target="_blank" rel="noopener" class="btn-rubrica">
+          Leggi la rubrica su Substack ↗
+        </a>
+      </article>
+
+      <!-- SCHEDA COLLABORATORE 2 (Personalizza link, titolo e autore) -->
+      <article class="rubrica-card">
+        <div>
+          <div class="rubrica-top">
+            <span class="rubrica-badge">Cultura &amp; Società</span>
+            <span class="substack-pill">Substack</span>
+          </div>
+          <h3>Voci del Sud &amp; Attualità</h3>
+          <div class="rubrica-author">A cura di Collaboratore Ospite</div>
+          <p class="rubrica-desc">
+            Riflessioni, interviste e analisi sui temi sociali, culturali e civici che animano la Calabria e il Mezzogiorno.
+          </p>
+        </div>
+        <a href="https://substack.com/" target="_blank" rel="noopener" class="btn-rubrica">
+          Leggi la rubrica su Substack ↗
+        </a>
+      </article>
+
+      <!-- SCHEDA COLLABORATORE 3 (Personalizza link, titolo e autore) -->
+      <article class="rubrica-card">
+        <div>
+          <div class="rubrica-top">
+            <span class="rubrica-badge">Sport &amp; Comunità</span>
+            <span class="substack-pill">Substack</span>
+          </div>
+          <h3>Sport, Eventi &amp; Terzo Settore</h3>
+          <div class="rubrica-author">A cura di Collaboratore Ospite</div>
+          <p class="rubrica-desc">
+            Resoconti delle manifestazioni sportive, iniziative associative e progetti di inclusione sociale sul territorio.
+          </p>
+        </div>
+        <a href="https://substack.com/" target="_blank" rel="noopener" class="btn-rubrica">
+          Leggi la rubrica su Substack ↗
+        </a>
+      </article>
     </div>
   </section>
 
@@ -878,23 +1029,24 @@
     </div>
   </section>
 
-  <!-- FOOTER AGGIORNATO CON INFORMAZIONI FISCALI E AZIENDALI COMPLETE -->
+  <!-- FOOTER CON INFORMAZIONI FISCALI E AZIENDALI COMPLETE -->
   <footer>
     <div class="container footer-inner">
       <div class="footer-top">
         <div>
           <strong style="color: #fff; font-size: 0.95rem;">ANIMARE by Gennaro Gallo - ESARO TV</strong> — Social TV, Informazione &amp; Produzioni Audiovisive<br>
           <div class="footer-tax-info" style="margin-top: 6px;">
-            Piazza A. Splendore 3, 87013 Fagnano Castello (CS) • P.IVA IT02627010784 • C. Univoco N92GLON • Cod. Ateco: 903909 • PEC: gennarogallo@pecgiornalisti.it
+            P.zza A. Splendore 3, 87013 Fagnano Castello (CS) • P.IVA IT02627010784 • C. Univoco N92GLON • Cod. Ateco: 903909 • PEC: gennarogallo@pecgiornalisti.it
           </div>
           <span style="display: inline-block; margin-top: 6px; font-weight: 500;">
             Dominio ufficiale: www.esarotv.it • WhatsApp Redazione/Spot: 329 4122113
           </span>
         </div>
         <div class="footer-links">
-          <a href="https://www.youtube.com/@esarowebtv4409" target="_blank" rel="noopener" style="color: #cbd5e1; hover: color: var(--accent-cyan);">YouTube</a>
-          <a href="https://substack.com/@calabriaterramia" target="_blank" rel="noopener" style="color: #cbd5e1; hover: color: var(--accent-cyan);">Substack</a>
-          <a href="#produzioni" style="color: #cbd5e1; hover: color: var(--accent-cyan);">Pubblicità</a>
+          <a href="https://www.youtube.com/@esarowebtv4409" target="_blank" rel="noopener" style="color: #cbd5e1;">YouTube</a>
+          <a href="https://substack.com/@calabriaterramia" target="_blank" rel="noopener" style="color: #cbd5e1;">Substack</a>
+          <a href="#rubriche" style="color: #cbd5e1;">Rubriche</a>
+          <a href="#produzioni" style="color: #cbd5e1;">Pubblicità</a>
         </div>
       </div>
     </div>
