@@ -1160,4 +1160,1062 @@
       .tv-cover-cta span { font-size: 0.84rem; padding: 8px 16px; }
       .tv-cover-live-pill { top: 12px; left: 12px; font-size: 0.7rem; padding: 5px 10px; }
       .footer-top { flex-direction: column; gap: 14px; }
-      .page-hero-banner h1 { font-size: 1.
+      .page-hero-banner h1 { font-size: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- INTESTAZIONE CON LOGO IN EVIDENZA A SINISTRA E MENU PAGINE -->
+  <header>
+    <div class="header-inner">
+      <a href="#home" class="logo-box js-page-link" data-page="home" title="Esaro TV - Home">
+        <img 
+          src="Logo TV nuovo trasparente.png" 
+          onerror="this.onerror=null; this.src='Logo TV nuovo trasparente.jpg';" 
+          alt="Esaro TV Web">
+      </a>
+      <div class="header-right">
+        <nav>
+          <a href="#home" class="btn-live-nav js-page-link" data-page="home"><span class="pulse-dot"></span> IN ONDA H24</a>
+          <a href="#home" class="js-page-link active-tab" data-page="home">Home TV</a>
+          <a href="#chi-siamo" class="js-page-link" data-page="chi-siamo">Chi siamo &amp; Note Legali</a>
+          <a href="#servizi" class="js-page-link" data-page="servizi">I nostri Servizi</a>
+          <a href="#contatti" class="js-page-link" data-page="contatti">Contatti</a>
+        </nav>
+        <button class="btn-install-app js-install-trigger" type="button" title="Installa l'App di Esaro TV sul tuo dispositivo">
+          📲 Installa App
+        </button>
+      </div>
+    </div>
+    <!-- BARRA DI NAVIGAZIONE RAPIDA SU SMARTPHONE E TABLET -->
+    <div class="mobile-pages-bar">
+      <a href="#home" class="js-page-link active-tab" data-page="home">📺 Home TV</a>
+      <a href="#chi-siamo" class="js-page-link" data-page="chi-siamo">ℹ️ Chi siamo</a>
+      <a href="#servizi" class="js-page-link" data-page="servizi">🎬 I nostri Servizi</a>
+      <a href="#contatti" class="js-page-link" data-page="contatti">📞 Contatti</a>
+    </div>
+  </header>
+
+  <!-- FINESTRA ISTRUZIONI INSTALLAZIONE APP -->
+  <div id="install-modal" class="install-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="install-modal-title">
+    <div class="install-modal-card">
+      <h3 id="install-modal-title">📲 Installa l'App Esaro TV</h3>
+      <p>Porta Esaro Web TV direttamente sulla schermata Home del tuo telefono in due secondi:</p>
+      <div id="install-step-android" class="install-step-box">
+        <strong>Su Android (Google Chrome):</strong><br>
+        Tocca i <strong>3 puntini (⋮)</strong> in alto a destra nel browser e seleziona <strong>"Installa app"</strong> oppure <strong>"Aggiungi a schermata Home"</strong>.
+      </div>
+      <div id="install-step-ios" class="install-step-box">
+        <strong>Su iPhone / iPad (Safari):</strong><br>
+        Tocca l'icona <strong>Condividi</strong> (quadrato con freccia in alto) nella barra in basso e scegli <strong>"Aggiungi alla schermata Home"</strong>.
+      </div>
+      <p style="font-size: 0.8rem; margin-bottom: 16px;">
+        <em>Nota: se hai aperto il link dentro WhatsApp o Facebook, tocca prima i 3 puntini e scegli "Apri nel browser" (Chrome o Safari).</em>
+      </p>
+      <button id="btn-close-install-modal" type="button" class="btn-primary" style="width: 100%; justify-content: center;">
+        Ho capito
+      </button>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- PAGINA 1: HOME TV (PALINSESTO, CAROSELLI, ARTICOLI, RUBRICHE)         -->
+  <!-- ===================================================================== -->
+  <main id="page-home" class="page-view active">
+    <!-- SCRITTA BIANCA IN ALTO + BANNER SOCIAL -->
+    <div class="top-banner-section">
+      <p class="top-claim">ESARO TV, LA PRIMA SOCIAL TV: LA GUARDI QUANDO VUOI E DOVE VUOI TU!</p>
+      <div class="top-banner-frame">
+        <a href="https://www.youtube.com/@esarowebtv4409" target="_blank" rel="noopener" title="Seguici sui nostri canali Social - Esaro Web TV">
+          <img 
+            src="Banner sito esarotv.png" 
+            onerror="this.onerror=null; this.src='Banner sito esarotv.jpg';" 
+            alt="Esaro TV, la prima Social TV - YouTube, Facebook, Instagram, TikTok, WhatsApp 3294122113">
+        </a>
+      </div>
+    </div>
+
+    <!-- FINESTRA CENTRALE PALINSESTO WEB TV (COPERTINA CLICCABILE DIRETTA YOUTUBE) -->
+    <section id="diretta" class="hero-tv">
+      <div class="container">
+        <div class="tv-header">
+          <div>
+            <span class="tv-badge">● ESARO TV LIVE STREAMING</span>
+            <h1>In onda ora sul canale ufficiale</h1>
+          </div>
+          <a href="https://www.youtube.com/channel/UCPbX4AsXzcbJ-g8JUSfAmzg/live" target="_blank" rel="noopener" class="btn-primary">
+            Apri su YouTube ↗
+          </a>
+        </div>
+
+        <a href="https://www.youtube.com/channel/UCPbX4AsXzcbJ-g8JUSfAmzg/live" target="_blank" rel="noopener" class="tv-cover-link" title="Clicca per guardare la diretta di Esaro TV su YouTube">
+          <img 
+            src="anteprima-social.jpg" 
+            onerror="this.onerror=null; this.src='Banner sito esarotv.jpg';" 
+            alt="Diretta Esaro TV - Clicca per guardare lo streaming live" 
+            class="tv-cover-img">
+          <div class="tv-cover-overlay">
+            <span class="tv-cover-live-pill"><span class="pulse-dot"></span> DIRETTA IN ONDA SU YOUTUBE</span>
+            <div class="tv-big-play" aria-hidden="true">▶</div>
+            <div class="tv-cover-cta">
+              <span>Clicca per guardare la diretta streaming su YouTube ↗</span>
+            </div>
+          </div>
+        </a>
+
+        <div class="tv-bar-bottom">
+          <div>
+            <strong style="color: var(--accent-cyan);">Palinsesto continuo Esaro TV:</strong>
+            <span style="color: var(--text-muted); font-size: 0.92rem;"> Documentari del territorio, inchieste, cultura, eventi e format televisivi.</span>
+          </div>
+          <div class="tv-bar-actions">
+            <span style="font-size: 0.85rem; color: var(--text-muted);">
+              📺 Clicca sullo schermo sopra per avviare la diretta
+            </span>
+            <button class="btn-install-app js-install-trigger" type="button">
+              📲 Scarica / Installa App
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CAROSELLO 1: DOCUMENTARI & FORMAT TELEVISIVI -->
+    <section id="documentari" class="container">
+      <div class="section-head">
+        <div>
+          <h2>Documentari &amp; Format Televisivi</h2>
+          <p>Racconti, storie e approfondimenti firmati Esaro TV</p>
+        </div>
+      </div>
+      <div id="carousel-documentari" class="carousel-row"></div>
+    </section>
+
+    <!-- VETRINA COMMERCIALE -->
+    <div class="container ad-wrapper">
+      <span class="ad-label">Vetrina Commerciale</span>
+      <div class="ad-quad-grid">
+        <!-- SPAZIO 1 -->
+        <a href="#servizi" class="ad-box-medium ad-active js-page-link" data-page="servizi" title="Scopri tutti i servizi di Gennaro Gallo - Esaro TV">
+          <img 
+            src="banner-mio-ridotto.jpg"
+            onerror="this.onerror=null; this.src='Banner sito piccolo mio .png';" 
+            alt="Gennaro Gallo - Filmmaking, Motion Graphics, Digital Marketing">
+        </a>
+
+        <!-- SPAZIO 2 -->
+        <a href="#servizi" class="ad-box-medium ad-active js-page-link" data-page="servizi" title="Realizza la tua Social TV personalizzata con Animare">
+          <img 
+            src="banner-social-tv.png" 
+            onerror="this.onerror=null; this.src='banner-social-tv.jpg';"
+            alt="Realizza la tua Social TV personalizzata - Animare by Gennaro Gallo">
+        </a>
+
+        <!-- SPAZIO 3 -->
+        <a href="#servizi" class="ad-box-medium ad-active js-page-link" data-page="servizi" title="Video, Post-Produzione & Dirette Streaming Multicamera con Animare">
+          <img 
+            src="regiamobile.png" 
+            onerror="this.onerror=null; this.src='banner-streaming-multicamera.jpg';"
+            alt="Servizi Video, Regia Mobile e Streaming Multicamera - Animare">
+        </a>
+
+        <!-- SPAZIO 4 -->
+        <a href="#servizi" class="ad-box-medium ad-active js-page-link" data-page="servizi" title="Format TV, Videoclip, Spot e Giornalismo con Animare">
+          <img 
+            src="banner-format-giornalismo.jpg" 
+            onerror="this.onerror=null; this.src='banner-format-giornalismo.png';"
+            alt="Realizzazione Format TV, Spot, Videoclip e Giornalismo - Animare">
+        </a>
+      </div>
+    </div>
+
+    <!-- CAROSELLO 2: ATTUALITÀ, VIDEOSERVIZI & EVENTI -->
+    <section id="attualita" class="container">
+      <div class="section-head">
+        <div>
+          <h2>Attualità, Videoservizi &amp; Eventi</h2>
+          <p>Cronaca, territorio e reportage giornalistici</p>
+        </div>
+      </div>
+      <div id="carousel-attualita" class="carousel-row"></div>
+    </section>
+
+    <!-- SEZIONE ARTICOLI & APPROFONDIMENTI (SUBSTACK PRINCIPALE) -->
+    <section id="articoli" class="container">
+      <div class="section-head">
+        <div>
+          <h2>Articoli &amp; Approfondimenti</h2>
+          <p>Servizi giornalistici, docufilm ed editoriali su Calabria Terra Mia (Substack)</p>
+        </div>
+        <a href="https://substack.com/@calabriaterramia" target="_blank" rel="noopener" class="btn-primary">
+          Tutti gli articoli ↗
+        </a>
+      </div>
+      <div id="substack-feed" class="articles-grid">
+        <p style="color: var(--text-muted);">Caricamento ultimi contenuti da Substack...</p>
+      </div>
+    </section>
+
+    <!-- SEZIONE RUBRICHE & SUBSTACK DEI COLLABORATORI -->
+    <section id="rubriche" class="container">
+      <div class="section-head">
+        <div>
+          <h2>Rubriche &amp; Substack dei Collaboratori</h2>
+          <p>Le voci, gli editoriali e le newsletter indipendenti della rete Esaro TV</p>
+        </div>
+      </div>
+
+      <div class="rubriche-grid">
+        <article class="rubrica-card">
+          <div>
+            <div class="rubrica-top">
+              <span class="rubrica-badge">Territorio &amp; Memoria</span>
+              <span class="substack-pill">Substack</span>
+            </div>
+            <h3>Racconti dalla Valle dell'Esaro</h3>
+            <div class="rubrica-author">A cura della Redazione &amp; Collaboratori</div>
+            <p class="rubrica-desc">
+              Storie locali, tradizioni, personaggi e memoria storica dei borghi calabresi raccontati attraverso approfondimenti scritti e fotografici.
+            </p>
+          </div>
+          <a href="https://substack.com/@calabriaterramia" target="_blank" rel="noopener" class="btn-rubrica">
+            Leggi la rubrica su Substack ↗
+          </a>
+        </article>
+
+        <article class="rubrica-card">
+          <div>
+            <div class="rubrica-top">
+              <span class="rubrica-badge">Cultura &amp; Società</span>
+              <span class="substack-pill">Substack</span>
+            </div>
+            <h3>Voci del Sud &amp; Attualità</h3>
+            <div class="rubrica-author">A cura di Collaboratore Ospite</div>
+            <p class="rubrica-desc">
+              Riflessioni, interviste e analisi sui temi sociali, culturali e civici che animano la Calabria e il Mezzogiorno.
+            </p>
+          </div>
+          <a href="https://substack.com/" target="_blank" rel="noopener" class="btn-rubrica">
+            Leggi la rubrica su Substack ↗
+          </a>
+        </article>
+
+        <article class="rubrica-card">
+          <div>
+            <div class="rubrica-top">
+              <span class="rubrica-badge">Sport &amp; Comunità</span>
+              <span class="substack-pill">Substack</span>
+            </div>
+            <h3>Sport, Eventi &amp; Terzo Settore</h3>
+            <div class="rubrica-author">A cura di Collaboratore Ospite</div>
+            <p class="rubrica-desc">
+              Resoconti delle manifestazioni sportive, iniziative associative e progetti di inclusione sociale sul territorio.
+            </p>
+          </div>
+          <a href="https://substack.com/" target="_blank" rel="noopener" class="btn-rubrica">
+            Leggi la rubrica su Substack ↗
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <!-- BOX INVITO SERVIZI & CONTATTI -->
+    <section id="produzioni" class="container">
+      <div class="services-box">
+        <div>
+          <span style="color: var(--accent-cyan); font-weight: 700; font-size: 0.85rem; text-transform: uppercase;">Produzioni &amp; Pubblicità</span>
+          <h2 style="font-size: 1.65rem; margin: 6px 0 12px;">Promuovi la tua attività su Esaro TV</h2>
+          <p style="color: var(--text-muted); font-size: 0.95rem;">
+            Dall'idea alla messa in onda: realizziamo contenuti audiovisivi su misura per aziende, enti, associazioni ed eventi, garantendo visibilità sia in TV che sul web.
+          </p>
+          <div class="services-list">
+            <div class="service-item">
+              <h4>🎬 Spot &amp; Jingle Commerciali</h4>
+              <p>Ideazione, riprese professionali e jingle audio/video per promuovere la tua attività.</p>
+            </div>
+            <div class="service-item">
+              <h4>📺 Spazi Banner &amp; Redazionali</h4>
+              <p>Visibilità sul portale esarotv.it e passaggi nel palinsesto giornaliero della Web TV.</p>
+            </div>
+            <div class="service-item">
+              <h4>🎥 Documentari &amp; Eventi</h4>
+              <p>Copertura multicamera, format televisivi, dirette streaming e comunicazione sociale.</p>
+            </div>
+          </div>
+          <div style="margin-top: 24px; display: flex; gap: 12px; flex-wrap: wrap;">
+            <a href="#servizi" class="btn-primary js-page-link" data-page="servizi">
+              🎬 Scopri tutti i nostri Servizi
+            </a>
+            <a href="https://wa.me/393294122113?text=Salve%2C%20vorrei%20informazioni%20per%20promuovere%20la%20mia%20attivit%C3%A0%20su%20Esaro%20TV" target="_blank" rel="noopener" class="btn-primary" style="background: #16a34a;">
+              💬 WhatsApp (329 4122113)
+            </a>
+            <a href="#contatti" class="btn-primary js-page-link" data-page="contatti" style="background: #1e293b; border: 1px solid #334155;">
+              ✉️ Tutti i Contatti
+            </a>
+          </div>
+        </div>
+
+        <div class="qr-card">
+          <img src="qr-code.png" alt="QR Code Esaro TV">
+          <span>Inquadra e porta Esaro TV sempre con te</span>
+          <small style="color: #64748b; font-size: 0.72rem;">www.esarotv.it</small>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- PAGINA 2: CHI SIAMO, NOTE LEGALI, PRIVACY & COOKIE POLICY             -->
+  <!-- ===================================================================== -->
+  <section id="page-chi-siamo" class="page-view container">
+    <div class="page-hero-banner">
+      <span class="page-hero-tag">Identità, Trasparenza &amp; Tutela Legale</span>
+      <h1>Chi siamo &amp; Note Legali</h1>
+      <p>
+        Il progetto culturale e audiovisivo di Esaro TV, la produzione firmata ANIMARE by Gennaro Gallo e tutte le informazioni legali, sul diritto d'autore e sulla privacy.
+      </p>
+    </div>
+
+    <!-- PRESENTAZIONE CON FOTO ILLUSTRATIVE -->
+    <div class="about-grid">
+      <div class="legal-card" style="margin-bottom: 0;">
+        <h2 style="border-bottom-color: rgba(56, 189, 248, 0.3);">La prima Social TV del territorio</h2>
+        <p>
+          <strong>Esaro TV</strong> nasce dall'iniziativa e dalla direzione creativa di <strong>Gennaro Gallo</strong> (<em>ANIMARE by Gennaro Gallo</em>) con un obiettivo chiaro: raccontare la Calabria, la Valle dell'Esaro e il Mezzogiorno attraverso un linguaggio televisivo moderno, diretto e accessibile ovunque.
+        </p>
+        <p>
+          Uniamo la qualità della produzione televisiva — documentari, reportage, talk show, format culturali e copertura di eventi — alla diffusione multipiattaforma sul web e sui social network, permettendo a ogni spettatore di seguire i contenuti quando vuole e dove vuole.
+        </p>
+        <div class="legal-highlight">
+          <strong>Titolare del progetto e Curatore dei contenuti:</strong> Gennaro Gallo<br>
+          <strong>Ideazione, produzione e realizzazione audiovisiva:</strong> ANIMARE by Gennaro Gallo<br>
+          <strong>Sede legale:</strong> P.zza A. Splendore 3, 87013 Fagnano Castello (CS)<br>
+          <strong>Partita IVA:</strong> IT02627010784 • <strong>Codice ATECO:</strong> 90.39.09<br>
+          <strong>Dominio ufficiale:</strong> www.esarotv.it<br>
+          <strong>Contatti ufficiali:</strong> PEC <a href="mailto:gennarogallo@pecgiornalisti.it" style="color: var(--accent-cyan);">gennarogallo@pecgiornalisti.it</a> • WhatsApp Segnalazioni &amp; Spot: <a href="https://wa.me/393294122113" target="_blank" rel="noopener" style="color: var(--accent-cyan);">329 4122113</a>
+        </div>
+        <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 18px;">
+          <a href="#servizi" class="btn-primary js-page-link" data-page="servizi">🎬 Guarda i nostri Servizi</a>
+          <a href="#contatti" class="btn-primary js-page-link" data-page="contatti" style="background: #16a34a;">📞 Contattaci ora</a>
+        </div>
+      </div>
+
+      <div class="about-gallery">
+        <div class="about-photo-card">
+          <img 
+            src="anteprima-social.jpg" 
+            onerror="this.onerror=null; this.src='Banner sito esarotv.jpg';" 
+            alt="Esaro TV - La prima Social TV">
+          <div class="about-photo-caption">
+            Esaro TV: streaming, web app e canali social integrati per seguire la programmazione da TV, computer e smartphone.
+          </div>
+        </div>
+        <div class="about-photo-card">
+          <img 
+            src="banner-mio-ridotto.jpg" 
+            onerror="this.onerror=null; this.src='Banner sito piccolo mio .png';" 
+            alt="Gennaro Gallo - Filmmaking, Regia Mobile e Produzioni">
+          <div class="about-photo-caption">
+            Produzione audiovisiva, regia mobile multicamera, riprese aeree con drone e format TV realizzati da ANIMARE by Gennaro Gallo.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- NOTE LEGALI, DISCLAIMER, PRIVACY E COOKIE POLICY COMPLETE -->
+    <div class="legal-wrapper">
+      <article class="legal-card">
+        <h2>NOTE LEGALI, DISCLAIMER E COPYRIGHT “ESARO TV”</h2>
+
+        <h3>Canali ufficiali collegati</h3>
+        <p>Il presente disclaimer si applica al portale <strong>www.esarotv.it</strong> e ai canali social ufficiali ad esso collegati:</p>
+        <ul>
+          <li><strong>Facebook:</strong> Gennaro Gallo (profilo personale), Esaro TV, Calabria in TV, Vivo a Fagnano Castello</li>
+          <li><strong>YouTube:</strong> Esaro TV</li>
+          <li><strong>Instagram:</strong> @gennarogallofilmmaking, @esarowebtv</li>
+          <li><strong>TikTok:</strong> @esarotv</li>
+          <li><strong>Substack:</strong> Gennaro Gallo - CalabriaTerraMia</li>
+        </ul>
+
+        <h3>Natura dello spazio web e dei canali social (Legge n. 62/2001 e L. 103/2012)</h3>
+        <p>
+          Esaro TV diffonde contenuti audiovisivi, culturali e divulgativi su territorio e attualità ai sensi dell'art. 21 della Costituzione Italiana, nel rispetto delle leggi vigenti (GDPR, par condicio e tutela dei diritti della persona). Il portale e i canali collegati sono gestiti in via esclusiva dal Titolare: essendo aggiornati senza alcuna periodicità fissa, senza vincoli di programmazione editoriale e senza percepire contributi pubblici, non costituiscono testata giornalistica né prodotto editoriale ai sensi della Legge n. 62 del 7 marzo 2001 e dell'art. 3-bis della Legge n. 103/2012.
+        </p>
+
+        <h3>Esclusione di responsabilità e limiti dei contenuti</h3>
+        <p>
+          Tutti i contenuti pubblicati (video, servizi, format, articoli e approfondimenti) hanno scopo puramente informativo, culturale e divulgativo e riflettono esclusivamente il punto di vista dell'autore. Non costituiscono in alcun caso consulenza professionale, legale, medica o finanziaria. Il Titolare e ANIMARE by Gennaro Gallo declinano ogni responsabilità per eventuali danni diretti o indiretti derivanti dall'uso o dall'interpretazione delle informazioni pubblicate, per eventuali inesattezze nei dati forniti da terzi, nonché per i contenuti di siti esterni raggiungibili tramite link.
+        </p>
+
+        <h3>Comunicati di terzi e commenti degli utenti</h3>
+        <p>
+          La pubblicazione di comunicati, note stampa o segnalazioni provenienti da enti, associazioni, movimenti o cittadini avviene a titolo meramente informativo e di servizio alla comunità: la responsabilità civile e penale circa la veridicità dei fatti e la titolarità del materiale inviato ricade esclusivamente sui rispettivi mittenti.
+        </p>
+        <p>
+          Nei commenti sui canali social e sulle piattaforme collegate, ogni utente è l'unico responsabile, anche legalmente, di ciò che pubblica. Il Gestore si riserva il diritto insindacabile di rimuovere messaggi illeciti, diffamatori, offensivi, discriminatori o di natura promozionale/spam.
+        </p>
+
+        <h3>Diritto d'Autore e Proprietà Intellettuale (Legge n. 633/1941)</h3>
+        <p>
+          Tutti i format video, le riprese, i montaggi, i testi, le grafiche e i marchi realizzati da ANIMARE by Gennaro Gallo sono opere dell'ingegno protette dalla Legge sul Diritto d'Autore. È vietata la riproduzione, la copia, il download non autorizzato, la modifica o la ridistribuzione, anche parziale, senza preventiva autorizzazione scritta del Titolare. È consentita esclusivamente la condivisione tramite gli appositi pulsanti social con citazione della fonte e link diretto all'originale.
+        </p>
+
+        <h3>Segnalazioni, Privacy e Rimozione Contenuti (Notice and Takedown)</h3>
+        <p>
+          Chiunque ritenga che un contenuto pubblicato leda il proprio diritto d'autore, la privacy o la propria reputazione può segnalarlo scrivendo a <a href="mailto:gennarogallo@pecgiornalisti.it" style="color: var(--accent-cyan);">gennarogallo@pecgiornalisti.it</a>: effettuate le opportune verifiche, si provvederà tempestivamente alla rettifica o alla rimozione.
+        </p>
+        <p>
+          Il trattamento dei dati personali avviene nel rispetto del Regolamento UE 2016/679 (GDPR); per i dettagli leggere quanto riportato di seguito.
+        </p>
+      </article>
+
+      <article class="legal-card">
+        <h2>Privacy &amp; Cookie Policy — PARTE 1: PRIVACY POLICY (www.esarotv.it)</h2>
+        <p><em>Informativa sul trattamento dei dati personali ai sensi dell'art. 13 del Regolamento (UE) 2016/679 (GDPR) — Ultimo aggiornamento: Dicembre 2026</em></p>
+        <p>
+          La presente informativa descrive le modalità di gestione del sito web <strong>www.esarotv.it</strong> (di seguito il "Sito") in riferimento al trattamento dei dati personali degli utenti che lo consultano e interagiscono con i suoi servizi. L'informativa non è valida per altri siti web eventualmente consultabili tramite link esterni.
+        </p>
+
+        <h3>1. Titolare del Trattamento</h3>
+        <p>
+          Il Titolare del trattamento dei dati personali è:<br>
+          <strong>ANIMARE by Gennaro Gallo</strong> (ditta individuale)<br>
+          Sede legale: P.zza A. Splendore 3, 87013 Fagnano Castello (CS), Italia<br>
+          Partita IVA: IT02627010784 • Codice ATECO: 90.39.09<br>
+          PEC: <a href="mailto:gennarogallo@pecgiornalisti.it" style="color: var(--accent-cyan);">gennarogallo@pecgiornalisti.it</a> • Contatto telefonico / WhatsApp: 329 4122113
+        </p>
+
+        <h3>2. Tipologia di dati trattati, finalità e base giuridica</h3>
+        <h4>A. Dati di navigazione (log tecnici)</h4>
+        <p>
+          I sistemi informatici e le procedure software preposte al funzionamento del Sito acquisiscono, nel corso del loro normale esercizio, alcuni dati la cui trasmissione è implicita nell'uso dei protocolli di comunicazione Internet (es. indirizzi IP, nomi a dominio dei dispositivi utilizzati, orario della richiesta, codice di risposta del server, parametri del sistema operativo e del browser).
+        </p>
+        <ul>
+          <li><strong>Finalità:</strong> Garantire il corretto funzionamento del Sito, la sicurezza informatica e prevenire abusi o attacchi.</li>
+          <li><strong>Base giuridica:</strong> Legittimo interesse del Titolare (art. 6, par. 1, lett. f, GDPR) e obblighi di legge.</li>
+          <li><strong>Conservazione:</strong> I log tecnici sono conservati dall'infrastruttura di hosting per il tempo strettamente necessario alla sicurezza e all'accertamento di eventuali reati informatici (generalmente non oltre 30-90 giorni).</li>
+        </ul>
+
+        <h4>B. Dati comunicati volontariamente dall'utente (PEC, Email, WhatsApp)</h4>
+        <p>
+          L'invio facoltativo, esplicito e volontario di messaggi tramite PEC, posta elettronica o tramite il pulsante/numero WhatsApp (329 4122113) comporta l'acquisizione dell'indirizzo o del numero telefonico del mittente, nonché degli eventuali dati personali, testi, foto o video contenuti nella comunicazione (es. segnalazioni, richieste di informazioni, richieste commerciali/spot).
+        </p>
+        <ul>
+          <li><strong>Finalità:</strong> Rispondere alle richieste dell'utente, gestire segnalazioni per i format di Esaro TV o fornire preventivi per produzioni audiovisive e spazi promozionali.</li>
+          <li><strong>Base giuridica:</strong> Esecuzione di misure precontrattuali o contrattuali adottate su richiesta dell'interessato (art. 6, par. 1, lett. b, GDPR) ovvero legittimo interesse del Titolare a dare riscontro ai contatti ricevuti.</li>
+          <li><strong>Conservazione:</strong> Per il tempo necessario a evadere la richiesta e, in caso di rapporti commerciali o pubblicitari, per i 10 anni previsti dagli obblighi fiscali e civilistici.</li>
+        </ul>
+
+        <h4>C. Contenuti multimediali incorporati (Player YouTube) e Link Social</h4>
+        <p>
+          Il Sito incorpora flussi video e dirette streaming tramite la piattaforma YouTube (Google Ireland Limited) e contiene collegamenti esterni verso i canali ufficiali su Facebook, Instagram, TikTok e Substack.
+        </p>
+        <ul>
+          <li><strong>Finalità:</strong> Consentire la visione dei contenuti video e delle dirette di Esaro TV direttamente sulle pagine del Sito e facilitare la connessione con i profili social del progetto.</li>
+          <li><strong>Base giuridica:</strong> Consenso dell'utente espresso tramite il banner cookie prima del caricamento di contenuti di terze parti che installano cookie di profilazione/tracciamento (art. 6, par. 1, lett. a, GDPR).</li>
+        </ul>
+
+        <h3>3. Modalità di trattamento e destinatari dei dati</h3>
+        <p>
+          Il trattamento viene effettuato mediante strumenti informatici e telematici con logiche strettamente correlate alle finalità indicate e nel rispetto delle misure di sicurezza previste dall'art. 32 del GDPR. I dati non saranno mai diffusi né ceduti a terzi per finalità di marketing esterno. Potranno essere trattati esclusivamente da fornitori tecnici nominati Responsabili del trattamento (art. 28 GDPR), tra cui:
+        </p>
+        <ul>
+          <li>Fornitori di servizi di hosting, infrastruttura web e registrazione domini;</li>
+          <li>Google Ireland Limited (per l'erogazione dei flussi video YouTube);</li>
+          <li>WhatsApp Ireland Limited (qualora l'utente scelga volontariamente di avviare una chat tramite WhatsApp).</li>
+        </ul>
+
+        <h3>4. Trasferimento dei dati extra-UE</h3>
+        <p>
+          L'utilizzo di servizi forniti da piattaforme internazionali (quali Google/YouTube e Meta/WhatsApp) può comportare il trasferimento di dati tecnici verso paesi extra-UE (in particolare gli Stati Uniti). Tali trasferimenti avvengono sulla base di decisioni di adeguatezza della Commissione Europea (es. EU-U.S. Data Privacy Framework) o tramite l'adozione di Clausole Contrattuali Standard (SCC).
+        </p>
+
+        <h3>5. Diritti dell'Interessato (artt. 15-22 GDPR)</h3>
+        <p>In qualsiasi momento l'utente può esercitare i diritti previsti dal GDPR, tra cui:</p>
+        <ul>
+          <li>Chiedere l'accesso ai propri dati personali, la rettifica, l'aggiornamento o la cancellazione (diritto all'oblio);</li>
+          <li>Chiedere la limitazione del trattamento o opporsi al trattamento stesso;</li>
+          <li>Revocare il consenso eventualmente prestato per i cookie non tecnici senza pregiudicare la liceità del trattamento basata sul consenso prima della revoca;</li>
+          <li>Proporre reclamo all'Autorità Garante per la Protezione dei Dati Personali (<a href="https://www.garanteprivacy.it" target="_blank" rel="noopener" style="color: var(--accent-cyan);">www.garanteprivacy.it</a>).</li>
+        </ul>
+        <p>
+          Per esercitare i propri diritti è sufficiente inviare una comunicazione via PEC a <a href="mailto:gennarogallo@pecgiornalisti.it" style="color: var(--accent-cyan);">gennarogallo@pecgiornalisti.it</a> oppure tramite raccomandata A/R a ANIMARE by Gennaro Gallo, P.zza A. Splendore 3, 87013 Fagnano Castello (CS).
+        </p>
+      </article>
+
+      <article class="legal-card">
+        <h2>PARTE 2: COOKIE POLICY (www.esarotv.it)</h2>
+        <p><em>Informativa estesa sull'uso dei cookie ai sensi delle Linee Guida del Garante Privacy</em></p>
+
+        <h3>1. Cosa sono i cookie</h3>
+        <p>
+          I cookie sono piccoli file di testo che i siti visitati inviano al dispositivo dell'utente (computer, smartphone o tablet), dove vengono memorizzati per essere poi ritrasmessi agli stessi siti alla visita successiva. Tecnologie simili (come local storage o pixel) svolgono funzioni analoghe.
+        </p>
+
+        <h3>2. Tipologie di cookie utilizzati da questo Sito</h3>
+        <h4>A. Cookie tecnici e strettamente necessari (non richiedono consenso)</h4>
+        <p>
+          Questi cookie sono indispensabili per il corretto funzionamento di www.esarotv.it, per la gestione della sessione di navigazione e per memorizzare la scelta espressa dall'utente nel banner di gestione dei cookie (cosiddetto cookie di consenso). Senza questi cookie il Sito non potrebbe funzionare correttamente.
+        </p>
+
+        <h4>B. Cookie di terze parti (YouTube / Google) — Richiedono consenso preventivo</h4>
+        <p>
+          Il Sito incorpora video e dirette streaming tramite il player di YouTube (Google Ireland Limited). L'avvio o il caricamento del player di YouTube può comportare l'installazione di cookie tecnici, analitici e di profilazione da parte di Google (es. <code>VISITOR_INFO1_LIVE</code>, <code>YSC</code>, <code>PREF</code>), utilizzati per tracciare le preferenze di riproduzione, raccogliere statistiche di visualizzazione e personalizzare eventuali annunci sulla piattaforma YouTube.
+        </p>
+        <ul>
+          <li><strong>Modalità no-cookie:</strong> Ove tecnicamente configurato in modalità avanzata (youtube-nocookie.com), YouTube limita l'impostazione di cookie prima che l'utente avvii la riproduzione del video.</li>
+          <li><strong>Privacy Policy del fornitore:</strong> <a href="https://policies.google.com/privacy" target="_blank" rel="noopener" style="color: var(--accent-cyan);">Google Privacy &amp; Termini</a></li>
+        </ul>
+
+        <h4>C. Pulsanti e link ai Social Network (WhatsApp, Facebook, Instagram, TikTok, Substack)</h4>
+        <p>
+          Sulle pagine del Sito sono presenti semplici collegamenti ipertestuali (link) o pulsanti di contatto rapido (es. <code>wa.me</code> per WhatsApp) che rimandano alle piattaforme esterne. Tali link non installano cookie di profilazione durante la navigazione su www.esarotv.it. Nel momento in cui l'utente clicca sul link, lascia il Sito ed entra nella piattaforma esterna, governata dalle rispettive informative privacy:
+        </p>
+        <ul>
+          <li><a href="https://www.whatsapp.com/legal/privacy-policy" target="_blank" rel="noopener" style="color: var(--accent-cyan);">WhatsApp Privacy Policy</a></li>
+          <li><a href="https://www.facebook.com/privacy/policy" target="_blank" rel="noopener" style="color: var(--accent-cyan);">Meta (Facebook / Instagram) Privacy Policy</a></li>
+          <li><a href="https://www.tiktok.com/legal/page/eea/privacy-policy/it" target="_blank" rel="noopener" style="color: var(--accent-cyan);">TikTok Privacy Policy</a></li>
+          <li><a href="https://substack.com/privacy" target="_blank" rel="noopener" style="color: var(--accent-cyan);">Substack Privacy Policy</a></li>
+        </ul>
+
+        <h3>3. Gestione e revoca del consenso</h3>
+        <p>Al primo accesso al Sito, un apposito banner informa l'utente sull'uso dei cookie e consente di:</p>
+        <ul>
+          <li>Accettare tutti i cookie (inclusi quelli dei player video di terze parti);</li>
+          <li>Rifiutare i cookie non necessari (mantenendo attivi solo i cookie tecnici strettamente indispensabili);</li>
+          <li>Personalizzare le proprie scelte per singola categoria.</li>
+        </ul>
+        <p>
+          L'utente può modificare o revocare in qualsiasi momento le preferenze espresse cliccando sul link <strong>"Gestisci preferenze cookie"</strong> presente nel footer del Sito, oppure disabilitando i cookie direttamente dalle impostazioni del proprio browser (Chrome, Firefox, Safari, Edge). La disabilitazione dei cookie di terze parti potrebbe impedire la visualizzazione diretta dei player video incorporati sul Sito, lasciando comunque attivo il collegamento diretto verso YouTube.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- PAGINA 3: I NOSTRI SERVIZI (ILLUSTRATI CON FOTO E BANNER)             -->
+  <!-- ===================================================================== -->
+  <section id="page-servizi" class="page-view container">
+    <div class="page-hero-banner">
+      <span class="page-hero-tag">ANIMARE by Gennaro Gallo • Esaro TV</span>
+      <h1>I nostri Servizi</h1>
+      <p>
+        Dai visibilità al tuo Evento, alla tua Azienda o al tuo Ente: affidati a professionisti del settore audiovisivo, televisivo e della comunicazione digitale.
+      </p>
+    </div>
+
+    <!-- BANNER PRINCIPALE SERVIZI ALLEGATO -->
+    <div class="services-showcase-banner">
+      <img 
+        src="banner-mio-ridotto.jpg" 
+        onerror="this.onerror=null; this.src='Banner sito piccolo mio .png';" 
+        alt="Gennaro Gallo - Filmmaking, Motion Graphics, Digital Marketing - I nostri Servizi">
+    </div>
+
+    <!-- LE 6 AREE OPERATIVE -->
+    <div class="services-cards-grid">
+      <div class="service-pro-card">
+        <div>
+          <div class="service-pro-icon">🎥</div>
+          <h3>Video &amp; Post-Produzione</h3>
+          <p>
+            Riprese video professionali in Alta Definizione e 4K, montaggio cinematografico, color correction, sonorizzazione, sigle grafiche e motion graphics su misura.
+          </p>
+        </div>
+      </div>
+
+      <div class="service-pro-card">
+        <div>
+          <div class="service-pro-icon">🚁</div>
+          <h3>Riprese Aeree &amp; Drone</h3>
+          <p>
+            Inquadrature aeree spettacolari per valorizzare eventi, borghi, strutture ricettive, aziende agricole, cantieri e documentari naturalistici.
+          </p>
+        </div>
+      </div>
+
+      <div class="service-pro-card">
+        <div>
+          <div class="service-pro-icon">🌐</div>
+          <h3>Siti Web &amp; Social Marketing</h3>
+          <p>
+            Creazione di siti web veloci, Web App installabili (PWA), campagne social mirate e strategie digitali per far crescere la presenza online della tua attività.
+          </p>
+        </div>
+      </div>
+
+      <div class="service-pro-card">
+        <div>
+          <div class="service-pro-icon">📡</div>
+          <h3>Dirette Streaming Multicamera e Regia Mobile</h3>
+          <p>
+            Regia mobile completa con più telecamere, grafica in sovraimpressione in tempo reale e trasmissione in diretta su YouTube, Facebook e portali web.
+          </p>
+        </div>
+      </div>
+
+      <div class="service-pro-card">
+        <div>
+          <div class="service-pro-icon">📺</div>
+          <h3>Realizzazione di Format TV e Talk Show</h3>
+          <p>
+            Ideazione, conduzione e produzione di programmi televisivi, approfondimenti culturali, salotti tematici e rubrica Social TV dedicata al tuo brand.
+          </p>
+        </div>
+      </div>
+
+      <div class="service-pro-card">
+        <div>
+          <div class="service-pro-icon">🎬</div>
+          <h3>Video Clip, Spot e Reels Promozionali</h3>
+          <p>
+            Spot pubblicitari commerciali, jingle, videoclip musicali e reels verticali ad alto impatto pensati per catturare l'attenzione sui social e in TV.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- GALLERY PACCHETTI ILLUSTRATI -->
+    <div class="section-head">
+      <div>
+        <h2>Soluzioni Chiavi in Mano &amp; Pacchetti TV</h2>
+        <p>Scegli il formato più adatto per promuovere la tua realtà</p>
+      </div>
+    </div>
+    <div class="ad-quad-grid" style="margin-bottom: 36px;">
+      <div class="ad-box-medium ad-active">
+        <img 
+          src="banner-social-tv.png" 
+          onerror="this.onerror=null; this.src='banner-social-tv.jpg';" 
+          alt="Realizza la tua Social TV personalizzata">
+      </div>
+      <div class="ad-box-medium ad-active">
+        <img 
+          src="regiamobile.png" 
+          onerror="this.onerror=null; this.src='banner-streaming-multicamera.jpg';" 
+          alt="Regia Mobile e Dirette Streaming Multicamera">
+      </div>
+      <div class="ad-box-medium ad-active" style="grid-column: 1 / -1; max-width: 560px; margin: 0 auto;">
+        <img 
+          src="banner-format-giornalismo.jpg" 
+          onerror="this.onerror=null; this.src='banner-format-giornalismo.png';" 
+          alt="Format TV, Videoclip, Spot e Giornalismo">
+      </div>
+    </div>
+
+    <!-- INVITO AL PREVENTIVO GRATUITO -->
+    <div class="services-box">
+      <div>
+        <span style="color: var(--accent-cyan); font-weight: 700; font-size: 0.85rem; text-transform: uppercase;">Consulenza &amp; Preventivi</span>
+        <h2 style="font-size: 1.55rem; margin: 6px 0 10px;">Raccontaci il tuo progetto o il tuo evento</h2>
+        <p style="color: var(--text-muted); font-size: 0.94rem;">
+          Contattaci senza impegno per ricevere una proposta su misura per riprese video, dirette streaming, spot pubblicitari o spazi banner su Esaro TV.
+        </p>
+        <div style="margin-top: 20px; display: flex; gap: 12px; flex-wrap: wrap;">
+          <a href="https://wa.me/393294122113?text=Salve%20Gennaro%2C%20vorrei%20un%20preventivo%20per%20i%20vostri%20servizi%20video%20%2F%20Social%20TV" target="_blank" rel="noopener" class="btn-primary" style="background: #16a34a;">
+            💬 Chiedi info su WhatsApp
+          </a>
+          <a href="mailto:animare@hotmail.it?subject=Richiesta%20Preventivo%20Servizi%20Audiovisivi%20-%20Esaro%20TV" class="btn-primary">
+            ✉️ Scrivi a animare@hotmail.it
+          </a>
+          <a href="#contatti" class="btn-primary js-page-link" data-page="contatti" style="background: #1e293b; border: 1px solid #334155;">
+            📞 Vedi tutti i Contatti
+          </a>
+        </div>
+      </div>
+      <div class="qr-card">
+        <img src="qr-code.png" alt="QR Code Esaro TV">
+        <span>Scansiona per salvare il portale</span>
+        <small style="color: #64748b; font-size: 0.72rem;">www.esarotv.it</small>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- PAGINA 4: CONTATTI (WHATSAPP, EMAIL DIRETTE, PEC E DATI AZIENDALI)    -->
+  <!-- ===================================================================== -->
+  <section id="page-contatti" class="page-view container">
+    <div class="page-hero-banner">
+      <span class="page-hero-tag">Filo Diretto con la Redazione e la Produzione</span>
+      <h1>Contatti</h1>
+      <p>
+        Per segnalazioni, comunicati stampa, interviste, preventivi commerciali, spot pubblicitari e produzioni video: scegli il canale diretto che preferisci.
+      </p>
+    </div>
+
+    <!-- PULSANTI RAPIDI DI CONTATTO -->
+    <div class="contacts-grid">
+      <!-- WHATSAPP -->
+      <div class="contact-action-card">
+        <div>
+          <span class="rubrica-badge" style="background: rgba(22, 163, 74, 0.18); color: #4ade80; border-color: rgba(74, 222, 128, 0.4);">Risposta Rapida</span>
+          <h3 style="margin-top: 10px;">💬 WhatsApp Segnalazioni, Spot &amp; Info</h3>
+          <p>Scrivici direttamente su WhatsApp per inviare segnalazioni dal territorio, richiedere preventivi o prenotare uno spazio su Esaro TV.</p>
+          <div class="contact-value" style="margin-top: 10px; color: #4ade80;">+39 329 4122113</div>
+        </div>
+        <a href="https://wa.me/393294122113?text=Salve%2C%20vi%20contatto%20dal%20sito%20www.esarotv.it%20per..." target="_blank" rel="noopener" class="btn-primary" style="background: #16a34a; justify-content: center;">
+          Avvia chat su WhatsApp ↗
+        </a>
+      </div>
+
+      <!-- EMAIL PRODUZIONE & COMMERCIALE -->
+      <div class="contact-action-card">
+        <div>
+          <span class="rubrica-badge">Produzioni &amp; Commerciale</span>
+          <h3 style="margin-top: 10px;">✉️ Email ANIMARE (Spot &amp; Servizi Video)</h3>
+          <p>Per richieste di preventivi, riprese video, dirette streaming multicamera, droni, siti web e campagne pubblicitarie.</p>
+          <div class="contact-value" style="margin-top: 10px;">animare@hotmail.it</div>
+        </div>
+        <a href="mailto:animare@hotmail.it?subject=Richiesta%20Informazioni%20-%20ANIMARE%20by%20Gennaro%20Gallo" class="btn-primary" style="justify-content: center;">
+          Invia Email a animare@hotmail.it ✉️
+        </a>
+      </div>
+
+      <!-- EMAIL REDAZIONE & COMUNICATI -->
+      <div class="contact-action-card">
+        <div>
+          <span class="rubrica-badge">Redazione &amp; Comunicati</span>
+          <h3 style="margin-top: 10px;">🎥 Email Redazione TV &amp; Eventi</h3>
+          <p>Per inviare comunicati stampa, inviti a eventi culturali e sportivi, proposte di format televisivi e interviste.</p>
+          <div class="contact-value" style="margin-top: 10px;">gennarogalloreportertv@gmail.com</div>
+        </div>
+        <a href="mailto:gennarogalloreportertv@gmail.com?subject=Comunicato%20%2F%20Segnalazione%20per%20Esaro%20TV" class="btn-primary" style="justify-content: center;">
+          Invia Email alla Redazione ✉️
+        </a>
+      </div>
+
+      <!-- PEC UFFICIALE -->
+      <div class="contact-action-card">
+        <div>
+          <span class="rubrica-badge">Posta Certificata &amp; Privacy</span>
+          <h3 style="margin-top: 10px;">🏛️ PEC Ufficiale &amp; Comunicazioni Legali</h3>
+          <p>Per comunicazioni ufficiali, esercizi dei diritti GDPR, rettifiche o segnalazioni formali al Titolare.</p>
+          <div class="contact-value" style="margin-top: 10px;">gennarogallo@pecgiornalisti.it</div>
+        </div>
+        <a href="mailto:gennarogallo@pecgiornalisti.it?subject=Comunicazione%20Ufficiale%20-%20Esaro%20TV" class="btn-primary" style="background: #1e293b; border: 1px solid #38bdf8; justify-content: center;">
+          Scrivi alla PEC Ufficiale ✉️
+        </a>
+      </div>
+    </div>
+
+    <!-- RIEPILOGO SEDE, DATI FISCALI E CANALI SOCIAL -->
+    <div class="services-box">
+      <div>
+        <span style="color: var(--accent-cyan); font-weight: 700; font-size: 0.85rem; text-transform: uppercase;">Riferimenti Aziendali e Social</span>
+        <h2 style="font-size: 1.5rem; margin: 6px 0 12px;">ANIMARE by Gennaro Gallo — ESARO TV</h2>
+        <p style="color: #cbd5e1; font-size: 0.94rem; margin-bottom: 14px;">
+          <strong>Sede legale:</strong> P.zza A. Splendore 3, 87013 Fagnano Castello (CS), Calabria — Italia<br>
+          <strong>Partita IVA:</strong> IT02627010784 • <strong>Codice Univoco:</strong> N92GLON • <strong>Codice ATECO:</strong> 90.39.09<br>
+          <strong>Telefono / WhatsApp:</strong> <a href="tel:+393294122113" style="color: var(--accent-cyan);">+39 329 4122113</a>
+        </p>
+        <p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 18px;">
+          <strong>Seguici sui nostri canali ufficiali:</strong><br>
+          YouTube: <em>Esaro TV</em> • Facebook: <em>Gennaro Gallo, Esaro TV, Calabria in TV, Vivo a Fagnano Castello</em> • Instagram: <em>@gennarogallofilmmaking, @esarowebtv</em> • TikTok: <em>@esarotv</em> • Substack: <em>Gennaro Gallo - CalabriaTerraMia</em>
+        </p>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <a href="https://www.youtube.com/@esarowebtv4409" target="_blank" rel="noopener" class="btn-primary" style="background: #dc2626;">YouTube ↗</a>
+          <a href="https://substack.com/@calabriaterramia" target="_blank" rel="noopener" class="btn-primary" style="background: #ea580c;">Substack ↗</a>
+          <a href="#chi-siamo" class="btn-primary js-page-link" data-page="chi-siamo" style="background: #1e293b; border: 1px solid #334155;">Note Legali &amp; Privacy</a>
+        </div>
+      </div>
+
+      <div class="qr-card">
+        <img src="qr-code.png" alt="QR Code Esaro TV">
+        <span>Inquadra con la fotocamera per aprire www.esarotv.it</span>
+        <small style="color: #64748b; font-size: 0.72rem;">Esaro Web TV</small>
+      </div>
+    </div>
+  </section>
+
+  <!-- BANNER GESTIONE COOKIE (COERENTE CON COOKIE POLICY) -->
+  <div id="cookie-banner" class="cookie-banner" role="region" aria-label="Informativa Cookie">
+    <div class="cookie-banner-text">
+      <strong>Informativa Cookie (www.esarotv.it):</strong> Questo sito utilizza cookie tecnici strettamente necessari e, previo tuo consenso, cookie di terze parti (YouTube/Google) legati ai contenuti multimediali. Puoi leggere i dettagli nella nostra <a href="#chi-siamo" class="js-page-link" data-page="chi-siamo">Privacy &amp; Cookie Policy</a>.
+    </div>
+    <div class="cookie-banner-actions">
+      <button type="button" id="btn-cookie-reject" class="btn-cookie-outline">Solo tecnici</button>
+      <button type="button" id="btn-cookie-accept" class="btn-primary" style="padding: 8px 14px; font-size: 0.82rem;">Accetta tutti</button>
+    </div>
+  </div>
+
+  <!-- FOOTER CON INFORMAZIONI FISCALI, AZIENDALI E NOTE LEGALI -->
+  <footer>
+    <div class="container footer-inner">
+      <div class="footer-top">
+        <div>
+          <strong style="color: #fff; font-size: 0.95rem;">ANIMARE by Gennaro Gallo - ESARO TV</strong> — Social TV, Informazione &amp; Produzioni Audiovisive<br>
+          <div class="footer-tax-info" style="margin-top: 6px;">
+            P.zza A. Splendore 3, 87013 Fagnano Castello (CS) • P.IVA IT02627010784 • C. Univoco N92GLON • Cod. Ateco: 903909 • PEC: gennarogallo@pecgiornalisti.it
+          </div>
+          <span style="display: inline-block; margin-top: 6px; font-weight: 500;">
+            Dominio ufficiale: www.esarotv.it • WhatsApp Redazione/Spot: 329 4122113 • Esaro Web TV diffonde contenuti audiovisivi su territorio e attualità ai sensi dell'art. 21 della Costituzione Italiana, nel rispetto delle leggi vigenti (GDPR, diritto di cronaca e par condicio). Aggiornato senza periodicità fissa e senza contributi pubblici, non costituisce testata giornalistica ai sensi della Legge 103/2012 (art. 3-bis) e del D.Lgs. 70/2003.
+          </span>
+        </div>
+        <div class="footer-links">
+          <a href="#home" class="js-page-link" data-page="home" style="color: #cbd5e1;">Home TV</a>
+          <a href="#chi-siamo" class="js-page-link" data-page="chi-siamo" style="color: #cbd5e1;">Chi siamo &amp; Note Legali</a>
+          <a href="#servizi" class="js-page-link" data-page="servizi" style="color: #cbd5e1;">I nostri Servizi</a>
+          <a href="#contatti" class="js-page-link" data-page="contatti" style="color: #cbd5e1;">Contatti</a>
+          <a href="https://www.youtube.com/@esarowebtv4409" target="_blank" rel="noopener" style="color: #cbd5e1;">YouTube</a>
+          <a href="https://substack.com/@calabriaterramia" target="_blank" rel="noopener" style="color: #cbd5e1;">Substack</a>
+          <a href="#" id="btn-open-cookie-prefs" style="color: var(--accent-cyan);">Gestisci preferenze cookie</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- PANNELLO DI GESTIONE PAGINE, CAROSELLI VIDEO, SUBSTACK E APP -->
+  <script>
+    /* NAVIGAZIONE TRA LE PAGINE INTERNE (HOME, CHI SIAMO, SERVIZI, CONTATTI) */
+    const validPages = ['home', 'chi-siamo', 'servizi', 'contatti'];
+
+    function showPage(pageName, updateHash = true) {
+      const target = validPages.includes(pageName) ? pageName : 'home';
+
+      document.querySelectorAll('.page-view').forEach(sec => {
+        sec.classList.remove('active');
+      });
+      const activeSection = document.getElementById('page-' + target);
+      if (activeSection) {
+        activeSection.classList.add('active');
+      }
+
+      document.querySelectorAll('.js-page-link').forEach(link => {
+        if (!link.classList.contains('btn-live-nav')) {
+          link.classList.toggle('active-tab', link.dataset.page === target);
+        }
+      });
+
+      if (updateHash) {
+        history.replaceState(null, '', '#' + target);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('.js-page-link').forEach(link => {
+      link.addEventListener('click', (e) => {
+        const targetPage = link.dataset.page;
+        if (targetPage) {
+          e.preventDefault();
+          showPage(targetPage, true);
+        }
+      });
+    });
+
+    window.addEventListener('load', () => {
+      const hash = window.location.hash.replace('#', '');
+      if (validPages.includes(hash)) {
+        showPage(hash, false);
+      }
+    });
+
+    /* CAROSELLI VIDEO YOUTUBE */
+    const VIDEO_DOCUMENTARI = [
+      {
+        youtubeId: "8VJ-7WxG1Cc",
+        categoria: "Documentario",
+        titolo: "Documentario — Racconti, storia e identità del territorio"
+      },
+      {
+        youtubeId: "cOcFOhOZ1kU",
+        categoria: "Format TV",
+        titolo: "Format TV — Approfondimenti, ospiti e cultura"
+      },
+      {
+        youtubeId: "H-2lMK_nv1s",
+        categoria: "Comunicazione Sociale",
+        titolo: "Comunicazione Sociale — Storie di comunità e inclusione"
+      }
+    ];
+
+    const VIDEO_ATTUALITA = [
+      {
+        youtubeId: "Lu-HcxI4WyA",
+        categoria: "Attualità",
+        titolo: "Attualità — Videoservizio e cronaca dal territorio"
+      },
+      {
+        youtubeId: "lkq_mSUg81Q",
+        categoria: "Eventi",
+        titolo: "Eventi — Le immagini e i protagonisti degli appuntamenti"
+      },
+      {
+        youtubeId: "cTWUy0lGRoY",
+        categoria: "Spot e Promo",
+        titolo: "Spot e Promo — Produzioni commerciali e promozione attività"
+      }
+    ];
+
+    function renderVideos(lista, containerId) {
+      const el = document.getElementById(containerId);
+      if (!el) return;
+      el.innerHTML = lista.map(v => `
+        <a href="https://youtu.be/${v.youtubeId}" target="_blank" rel="noopener" class="video-card">
+          <div class="thumb-box">
+            <img 
+              src="https://img.youtube.com/vi/${v.youtubeId}/maxresdefault.jpg" 
+              onerror="this.onerror=null; this.src='https://img.youtube.com/vi/${v.youtubeId}/hqdefault.jpg';"
+              alt="${v.titolo}">
+            <span class="cat-tag">${v.categoria}</span>
+            <div class="play-overlay"><div class="play-circle">▶</div></div>
+          </div>
+          <div class="video-info">
+            <h3>${v.titolo}</h3>
+            <span class="video-meta">Guarda su YouTube ↗</span>
+          </div>
+        </a>
+      `).join('');
+    }
+    renderVideos(VIDEO_DOCUMENTARI, 'carousel-documentari');
+    renderVideos(VIDEO_ATTUALITA, 'carousel-attualita');
+
+    /* FEED ARTICOLI SUBSTACK */
+    async function loadSubstackArticles() {
+      const container = document.getElementById('substack-feed');
+      if (!container) return;
+      const rssUrl = encodeURIComponent('https://calabriaterramia.substack.com/feed');
+      try {
+        const res = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${rssUrl}&t=${Date.now()}`);
+        const data = await res.json();
+        if (data.status === 'ok' && data.items && data.items.length > 0) {
+          const articles = data.items.slice(0, 6);
+          container.innerHTML = articles.map(item => {
+            const fullHtml = (item.content || "") + " " + (item.description || "");
+            let imgUrl = "";
+
+            const imgMatches = [...fullHtml.matchAll(/<img[^>]+src="([^">]+)"/g)].map(m => m[1]);
+            const candidates = [
+              ...imgMatches,
+              item.thumbnail,
+              item.enclosure && item.enclosure.link
+            ].filter(Boolean);
+
+            for (const url of candidates) {
+              if (!url.includes('.m3u8') && !url.includes('.mp4') && !url.includes('/video/')) {
+                imgUrl = url;
+                break;
+              }
+            }
+
+            const cleanText = item.description.replace(/<[^>]*>?/gm, '').trim().substring(0, 130) + '...';
+            const dateStr = new Date(item.pubDate).toLocaleDateString('it-IT', { day: '2-digit', month: 'long', year: 'numeric' });
+
+            return `
+              <article class="article-card">
+                <a href="${item.link}" target="_blank" rel="noopener" class="article-thumb">
+                  <img 
+                    src="${imgUrl || 'Logo TV nuovo trasparente.png'}" 
+                    onerror="this.onerror=null; this.src='Logo TV nuovo trasparente.jpg'; this.style.objectFit='contain'; this.style.padding='20px';"
+                    alt="${item.title}">
+                </a>
+                <div class="article-body">
+                  <div>
+                    <div class="article-date">${dateStr}</div>
+                    <h3><a href="${item.link}" target="_blank" rel="noopener">${item.title}</a></h3>
+                    <p class="article-excerpt">${cleanText}</p>
+                  </div>
+                  <a href="${item.link}" target="_blank" rel="noopener" class="read-link">Leggi / Guarda su Substack →</a>
+                </div>
+              </article>
+            `;
+          }).join('');
+        } else {
+          throw new Error('Nessun articolo trovato');
+        }
+      } catch (e) {
+        container.innerHTML = `
+          <div class="article-card" style="grid-column: 1 / -1; text-align: center; padding: 30px;">
+            <h3>Leggi tutti gli articoli e gli approfondimenti su Substack</h3>
+            <p class="article-excerpt">Visita la pagina ufficiale Calabria Terra Mia per scoprire gli ultimi editoriali e servizi giornalistici.</p>
+            <a href="https://substack.com/@calabriaterramia" target="_blank" rel="noopener" class="btn-primary" style="margin: 0 auto;">Vai a Substack ↗</a>
+          </div>
+        `;
+      }
+    }
+    loadSubstackArticles();
+
+    /* GESTIONE PREFERENZE COOKIE */
+    const cookieBanner = document.getElementById('cookie-banner');
+    const btnCookieAccept = document.getElementById('btn-cookie-accept');
+    const btnCookieReject = document.getElementById('btn-cookie-reject');
+    const btnOpenCookiePrefs = document.getElementById('btn-open-cookie-prefs');
+
+    if (cookieBanner && !localStorage.getItem('esarotv_cookie_consent')) {
+      cookieBanner.classList.add('show');
+    }
+
+    if (btnCookieAccept) {
+      btnCookieAccept.addEventListener('click', () => {
+        localStorage.setItem('esarotv_cookie_consent', 'all');
+        cookieBanner.classList.remove('show');
+      });
+    }
+
+    if (btnCookieReject) {
+      btnCookieReject.addEventListener('click', () => {
+        localStorage.setItem('esarotv_cookie_consent', 'necessary');
+        cookieBanner.classList.remove('show');
+      });
+    }
+
+    if (btnOpenCookiePrefs) {
+      btnOpenCookiePrefs.addEventListener('click', (e) => {
+        e.preventDefault();
+        if (cookieBanner) cookieBanner.classList.add('show');
+      });
+    }
+
+    /* GESTIONE PULSANTI INSTALLA APP (PWA) */
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js').catch(() => {});
+      });
+    }
+
+    let deferredPrompt = null;
+    const installTriggers = document.querySelectorAll('.js-install-trigger');
+    const installModal = document.getElementById('install-modal');
+    const closeInstallModalBtn = document.getElementById('btn-close-install-modal');
+
+    const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    if (isStandalone) {
+      installTriggers.forEach(btn => btn.style.display = 'none');
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+    });
+
+    installTriggers.forEach(btn => {
+      btn.addEventListener('click', async () => {
+        if (deferredPrompt) {
+          deferredPrompt.prompt();
+          await deferredPrompt.userChoice;
+          deferredPrompt = null;
+        } else if (installModal) {
+          installModal.classList.add('open');
+        }
+      });
+    });
+
+    if (closeInstallModalBtn && installModal) {
+      closeInstallModalBtn.addEventListener('click', () => {
+        installModal.classList.remove('open');
+      });
+      installModal.addEventListener('click', (e) => {
+        if (e.target === installModal) {
+          installModal.classList.remove('open');
+        }
+      });
+    }
+
+    window.addEventListener('appinstalled', () => {
+      installTriggers.forEach(btn => btn.style.display = 'none');
+      if (installModal) installModal.classList.remove('open');
+      deferredPrompt = null;
+    });
+  </script>
+</body>
+</html>
