@@ -378,9 +378,8 @@
       font-weight: 800;
       letter-spacing: -0.5px;
     }
-    .tv-cover-link {
+    .tv-player-frame {
       position: relative;
-      display: block;
       width: 100%;
       aspect-ratio: 16 / 9;
       background: #070d1a;
@@ -388,77 +387,13 @@
       overflow: hidden;
       border: 2px solid #263659;
       box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.85);
-      transition: border-color 0.25s ease, transform 0.25s ease;
     }
-    .tv-cover-link:hover {
-      border-color: var(--accent-cyan);
-      transform: translateY(-2px);
-    }
-    .tv-cover-img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.4s ease, filter 0.3s ease;
-      filter: brightness(0.82);
-    }
-    .tv-cover-link:hover .tv-cover-img {
-      transform: scale(1.03);
-      filter: brightness(0.92);
-    }
-    .tv-cover-overlay {
+    .tv-player-frame iframe {
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(6, 9, 17, 0.35) 0%, rgba(6, 9, 17, 0.15) 45%, rgba(6, 9, 17, 0.88) 100%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      text-align: center;
-    }
-    .tv-cover-live-pill {
-      position: absolute;
-      top: 18px;
-      left: 18px;
-      background: rgba(239, 68, 68, 0.95);
-      color: #ffffff;
-      font-size: 0.78rem;
-      font-weight: 800;
-      padding: 6px 14px;
-      border-radius: 99px;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      letter-spacing: 0.5px;
-      box-shadow: 0 4px 16px rgba(239, 68, 68, 0.5);
-    }
-    .tv-cover-live-pill .pulse-dot { background: #ffffff; }
-    .tv-big-play {
-      width: 88px;
-      height: 88px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
-      color: #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 2rem;
-      padding-left: 6px;
-      box-shadow: 0 0 0 12px rgba(239, 68, 68, 0.25), 0 12px 30px rgba(0, 0, 0, 0.7);
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
-    }
-    .tv-cover-link:hover .tv-big-play {
-      transform: scale(1.1);
-      box-shadow: 0 0 0 16px rgba(56, 189, 248, 0.3), 0 16px 36px rgba(0, 0, 0, 0.85);
-    }
-    .tv-cover-cta {
-      position: absolute;
-      bottom: 20px;
-      left: 20px;
-      right: 20px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      width: 100%;
+      height: 100%;
+      border: 0;
     }
     .tv-cover-cta span {
       background: rgba(14, 20, 36, 0.92);
@@ -1066,9 +1001,15 @@
             <span class="tv-badge">● ESARO TV LIVE STREAMING</span>
             <h1>In onda ora sul canale ufficiale</h1>
           </div>
-          <a href="https://www.youtube.com/channel/UCPbX4AsXzcbJ-g8JUSfAmzg/live" target="_blank" rel="noopener" class="btn-primary">
-            Apri su YouTube ↗
-          </a>
+          <div class="tv-player-frame">
+          <iframe
+            src="https://www.youtube.com/embed/live_stream?channel=UCPbX4AsXzcbJ-g8JUSfAmzg&autoplay=1&mute=1&rel=0"
+            title="Diretta Esaro TV Live Streaming"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen>
+          </iframe>
+        </div>
         </div>
 
         <a href="https://www.youtube.com/channel/UCPbX4AsXzcbJ-g8JUSfAmzg/live" target="_blank" rel="noopener" class="tv-cover-link" title="Clicca per guardare la diretta di Esaro TV su YouTube">
@@ -1093,7 +1034,7 @@
           </div>
           <div class="tv-bar-actions">
             <span style="font-size: 0.85rem; color: var(--text-muted);">
-              📺 Clicca sullo schermo sopra per avviare la diretta
+              📺 Clicca sull'icona dell'audio nel player per attivare il sonoro.
             </span>
             <button class="btn-install-app js-install-trigger" type="button">
               📲 Scarica / Installa App
