@@ -1001,8 +1001,9 @@
             <span class="tv-badge">● ESARO TV LIVE STREAMING</span>
             <h1>In onda ora sul canale ufficiale</h1>
           </div>
-         <div class="tv-player-frame">
+        <div class="tv-player-frame">
           <iframe
+            id="yt-live-iframe"
             src="https://www.youtube.com/embed/fFV8R-hx8s4?autoplay=1&mute=1&rel=0"
             title="Diretta Esaro TV Live Streaming"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
@@ -1983,7 +1984,35 @@
         `).join('');
       }
     }
+// 6. AGGIORNAMENTO AUTOMATICO ID DIRETTA LIVE DA FEED CANALE
+    async function autoUpdateLiveStream() {
+      const iframe = document.getElementById('yt-live-iframe');
+      if (!iframe) return;
 
+      const ytFeed = `https://www.youtube.com/feeds/videos.xml?channel_id=${YOUTUBE_CHANNEL_ID}`;
+      const apiUrl = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(ytFeed)}`;
+
+      try {
+        const res = await fetch(apiUrl);
+        const data = await res.json();
+        if (data.status === 'ok' && data.items && data.items.length > 0) {
+          // Cerca prima un video con "diretta" o "live" nel titolo, altrimenti prende l'ultimo pubblicato
+          const liveItem = data.items.find(item => {
+            const t = (item.title || '').toLowerCase();
+            return t.includes('diretta') || t.includes('live') || t.includes('24/7');
+          }) || data.items[0];
+
+          const newId = (liveItem.guid || '').replace('yt:video:', '') || (liveItem.link.split('v=')[1] || '');
+          if (newId && !iframe.src.includes(newId)) {
+            iframe.src = `https://www.youtube.com/embed/${newId}?autoplay=1&mute=1&rel=0`;
+          }
+        }
+      } catch (e) {
+        // In caso di errore di rete resta attivo l'ID di fallback impostato nell'HTML
+      }
+    }
+
+    autoUpdateLiveStream();
     loadYouTubeCarousels();
     loadSubstackFeed();
   </script>
