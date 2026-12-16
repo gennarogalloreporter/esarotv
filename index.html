@@ -1821,7 +1821,7 @@
       });
     }
 
-    // 4. CARICAMENTO VIDEO DEI CAROSELLI DA YOUTUBE
+   // 4. CARICAMENTO VIDEO DEI CAROSELLI DA YOUTUBE
     const YOUTUBE_CHANNEL_ID = 'UCPbX4AsXzcbJ-g8JUSfAmzg';
     const DOC_KEYWORDS = ['documentario', 'docufilm', 'storia', 'format', 'speciale', 'racconto', 'viaggio', 'cultura', 'borgo'];
 
@@ -1832,7 +1832,7 @@
 
     function extractYouTubeId(urlOrGuid) {
       if (!urlOrGuid) return '';
-      const clean = urlOrGuid.replace('yt:video:', '').trim();
+      const clean = String(urlOrGuid).replace('yt:video:', '').trim();
       if (/^[a-zA-Z0-9_-]{11}$/.test(clean)) return clean;
       const match = clean.match(/(?:v=|\/shorts\/|\/live\/|\/embed\/|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
       return match ? match[1] : '';
@@ -1844,7 +1844,7 @@
       container.innerHTML = items.map(v => `
         <a href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener" class="video-card">
           <div class="thumb-box">
-            <img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" onerror="this.onerror=null; this.src='anteprima-social.jpg';" alt="${v.title}" loading="lazy">
+            <img src="https://i.ytimg.com/vi/${v.id}/mqdefault.jpg" onerror="this.onerror=null; this.src='anteprima-social.jpg';" alt="${v.title}" loading="lazy">
             <span class="cat-tag">${v.cat}</span>
             <div class="play-overlay"><div class="play-circle">▶</div></div>
           </div>
@@ -1896,11 +1896,7 @@
         const allVideos = items.map(item => {
           const vidId = extractYouTubeId(item.guid) || extractYouTubeId(item.link);
           return { id: vidId, title: item.title };
-        }).filter(v => {
-          if (!v.id || v.id === 'fFV8R-hx8s4') return false;
-          const t = (v.title || '').toLowerCase();
-          return !t.includes('diretta 24/7') && !t.includes('diretta esaro web tv');
-        });
+        }).filter(v => v.id && v.id !== 'fFV8R-hx8s4');
 
         if (allVideos.length > 0) {
           const docs = [];
@@ -1915,8 +1911,8 @@
             }
           });
 
-          renderVideoCards('carousel-documentari', docs.length >= 2 ? docs : allVideos.slice(0, 8).map(v => ({ ...v, cat: 'Format TV' })));
-          renderVideoCards('carousel-attualita', news.length >= 2 ? news : allVideos.slice(0, 8).map(v => ({ ...v, cat: 'Videoservizio' })));
+          renderVideoCards('carousel-documentari', docs.length >= 1 ? docs : allVideos.slice(0, 8).map(v => ({ ...v, cat: 'Format TV' })));
+          renderVideoCards('carousel-attualita', news.length >= 1 ? news : allVideos.slice(0, 8).map(v => ({ ...v, cat: 'Videoservizio' })));
           return;
         }
       }
@@ -1925,22 +1921,37 @@
       renderVideoCards('carousel-attualita', FALLBACK_VIDEOS);
     }
 
-    // 5. CARICAMENTO ARTICOLI DA SUBSTACK (CON RILEVAMENTO AUTOMATICO MINIATURE YOUTUBE)
+    // 5. CARICAMENTO ARTICOLI DA SUBSTACK (CON ABBINAMENTO DIRETTO VIDEO YOUTUBE)
+    const SUBSTACK_VIDEO_COVERS = [
+      { keyword: 'agricoltori e autotrasportatori', ytId: 'c_j6t3D3k70' },
+      { keyword: 'san lorenzo del vallo', ytId: '' },
+      { keyword: 'research, la danza contemporanea', ytId: '' }
+    ];
+
     function extractArticleImage(item) {
-      const rawHtml = (item.content || '') + ' ' + (item.description || '');
+      const titleLower = (item.title || '').toLowerCase();
+
+      // 1. Controlla prima se c'è un abbinamento manuale diretto titolo -> video YouTube
+      for (const entry of SUBSTACK_VIDEO_COVERS) {
+        if (entry.ytId && titleLower.includes(entry.keyword)) {
+          return `https://i.ytimg.com/vi/${entry.ytId}/mqdefault.jpg`;
+        }
+      }
+
+      // 2. Cerca eventuale video YouTube nel testo/HTML dell'articolo Substack
+      const rawHtml = (item.content || '') + ' ' + (item.description || '') + ' ' + JSON.stringify(item);
       const decodedHtml = rawHtml
         .replace(/&quot;/g, '"')
         .replace(/&#34;/g, '"')
         .replace(/&amp;/g, '&')
         .replace(/\\\//g, '/');
 
-      // 1. Cerca prima un video YouTube incorporato o linkato (inclusi gli embed JSON di Substack)
       const ytMatch = decodedHtml.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/|live\/|v\/)|youtu\.be\/|"videoId"\s*:\s*")([a-zA-Z0-9_-]{11})/i);
       if (ytMatch && ytMatch[1]) {
-        return `https://i.ytimg.com/vi/${ytMatch[1]}/hqdefault.jpg`;
+        return `https://i.ytimg.com/vi/${ytMatch[1]}/mqdefault.jpg`;
       }
 
-      // 2. Altrimenti usa thumbnail RSS o la prima immagine reale dentro l'articolo
+      // 3. Usa la thumbnail ufficiale del post Substack o la prima immagine interna
       if (item.thumbnail && item.thumbnail.startsWith('http')) return item.thumbnail;
       if (item.enclosure && item.enclosure.link && item.enclosure.link.startsWith('http')) return item.enclosure.link;
 
@@ -1957,30 +1968,6 @@
       if (!feedContainer) return;
       const substackRss = 'https://calabriaterramia.substack.com/feed';
       const items = await fetchRssItems(substackRss);
-
-      const fallbackArticles = [
-        {
-          title: 'Cronache, storie e racconti della nostra terra su Calabria Terra Mia',
-          date: 'Editoriale • Substack',
-          excerpt: 'Approfondimenti giornalistici, inchieste sul territorio calabrese e riflessioni culturali a cura di Gennaro Gallo.',
-          link: 'https://substack.com/@calabriaterramia',
-          image: 'anteprima-social.jpg'
-        },
-        {
-          title: 'Cultura, tradizioni e memoria storica della Valle dell’Esaro',
-          date: 'Territorio • Substack',
-          excerpt: 'Un viaggio tra i borghi, le radici popolari e le eccellenze della Calabria raccontate con sguardo autentico.',
-          link: 'https://substack.com/@calabriaterramia',
-          image: 'Banner sito esarotv.jpg'
-        },
-        {
-          title: 'Docufilm, eventi e impegno civile: dietro le quinte di Esaro TV',
-          date: 'Produzioni • Substack',
-          excerpt: 'I retroscena delle produzioni audiovisive, gli incontri con i protagonisti e le storie che meritano di essere raccontate.',
-          link: 'https://substack.com/@calabriaterramia',
-          image: 'banner-mio-ridotto.jpg'
-        }
-      ];
 
       function renderArticles(list) {
         feedContainer.innerHTML = list.map(art => `
@@ -2019,7 +2006,15 @@
         return;
       }
 
-      renderArticles(fallbackArticles);
+      renderArticles([
+        {
+          title: 'Cronache, storie e racconti della nostra terra su Calabria Terra Mia',
+          date: 'Editoriale • Substack',
+          excerpt: 'Approfondimenti giornalistici, inchieste sul territorio calabrese e riflessioni culturali a cura di Gennaro Gallo.',
+          link: 'https://substack.com/@calabriaterramia',
+          image: 'anteprima-social.jpg'
+        }
+      ]);
     }
 
     // 6. AGGIORNAMENTO AUTOMATICO ID DIRETTA LIVE DA FEED CANALE
