@@ -1916,94 +1916,33 @@
 
     // 5. CARICAMENTO ARTICOLI DA SUBSTACK (CON RILEVAMENTO AUTOMATICO MINIATURE YOUTUBE)
     function extractArticleImage(item) {
-      if (item.thumbnail && item.thumbnail.startsWith('http')) return item.thumbnail;
-      if (item.enclosure && item.enclosure.link && item.enclosure.link.startsWith('http')) return item.enclosure.link;
-
-      const htmlContent = item.description || item.content || '';
-
-      // 1. Cerca un'immagine caricata nel post Substack
-      const imgMatch = htmlContent.match(/<img[^>]+src=["']([^"']+)["']/i);
-      if (imgMatch && imgMatch[1] && imgMatch[1].startsWith('http')) {
-        return imgMatch[1];
+      if (item.thumbnail && item.thumbnail.startsWith('http') && !item.thumbnail.includes('substack-post-media.s3.amazonaws.com/public/images/')) {
+        // Usa thumbnail solo se non è un'icona generica
       }
+      const rawHtml = (item.content || '') + ' ' + (item.description || '');
+      // Decodifica eventuali entità HTML (&quot;, &amp;, ecc.) usate da Substack negli embed
+      const decodedHtml = rawHtml
+        .replace(/&quot;/g, '"')
+        .replace(/&#34;/g, '"')
+        .replace(/&amp;/g, '&')
+        .replace(/\\\//g, '/');
 
-      // 2. Se il post contiene un video YouTube incorporato o linkato, ricava la sua miniatura HD
-      const ytMatch = htmlContent.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/i);
+      // 1. Cerca prima un video YouTube incorporato o linkato (inclusi gli embed JSON di Substack)
+      const ytMatch = decodedHtml.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/|live\/|v\/)|youtu\.be\/|"videoId"\s*:\s*")([a-zA-Z0-9_-]{11})/i);
       if (ytMatch && ytMatch[1]) {
         return `https://i.ytimg.com/vi/${ytMatch[1]}/hqdefault.jpg`;
       }
 
+      // 2. Altrimenti usa thumbnail RSS o la prima immagine reale dentro l'articolo
+      if (item.thumbnail && item.thumbnail.startsWith('http')) return item.thumbnail;
+      if (item.enclosure && item.enclosure.link && item.enclosure.link.startsWith('http')) return item.enclosure.link;
+
+      const imgMatch = decodedHtml.match(/<img[^>]+src=["']([^"']+)["']/i);
+      if (imgMatch && imgMatch[1] && imgMatch[1].startsWith('http')) {
+        return imgMatch[1];
+      }
+
       return 'anteprima-social.jpg';
-    }
-
-    async function loadSubstackFeed() {
-      const feedContainer = document.getElementById('substack-feed');
-      if (!feedContainer) return;
-      const substackRss = 'https://calabriaterramia.substack.com/feed';
-      const items = await fetchRssItems(substackRss);
-
-      const fallbackArticles = [
-        {
-          title: 'Cronache, storie e racconti della nostra terra su Calabria Terra Mia',
-          date: 'Editoriale • Substack',
-          excerpt: 'Approfondimenti giornalistici, inchieste sul territorio calabrese e riflessioni culturali a cura di Gennaro Gallo.',
-          link: 'https://substack.com/@calabriaterramia',
-          image: 'anteprima-social.jpg'
-        },
-        {
-          title: 'Cultura, tradizioni e memoria storica della Valle dell’Esaro',
-          date: 'Territorio • Substack',
-          excerpt: 'Un viaggio tra i borghi, le radici popolari e le eccellenze della Calabria raccontate con sguardo autentico.',
-          link: 'https://substack.com/@calabriaterramia',
-          image: 'Banner sito esarotv.jpg'
-        },
-        {
-          title: 'Docufilm, eventi e impegno civile: dietro le quinte di Esaro TV',
-          date: 'Produzioni • Substack',
-          excerpt: 'I retroscena delle produzioni audiovisive, gli incontri con i protagonisti e le storie che meritano di essere raccontate.',
-          link: 'https://substack.com/@calabriaterramia',
-          image: 'banner-mio-ridotto.jpg'
-        }
-      ];
-
-      function renderArticles(list) {
-        feedContainer.innerHTML = list.map(art => `
-          <article class="article-card">
-            <a href="${art.link}" target="_blank" rel="noopener" class="article-thumb" title="${art.title}">
-              <img src="${art.image}" onerror="this.onerror=null; this.src='anteprima-social.jpg';" alt="${art.title}" loading="lazy">
-            </a>
-            <div class="article-body">
-              <div>
-                <div class="article-date">${art.date}</div>
-                <h3><a href="${art.link}" target="_blank" rel="noopener">${art.title}</a></h3>
-                <p class="article-excerpt">${art.excerpt}</p>
-              </div>
-              <a href="${art.link}" target="_blank" rel="noopener" class="read-link">Leggi su Substack →</a>
-            </div>
-          </article>
-        `).join('');
-      }
-
-      if (items.length > 0) {
-        const articles = items.slice(0, 6).map(item => {
-          const cleanText = (item.description || '').replace(/<[^>]*>?/gm, '').trim();
-          const pubDate = item.pubDate
-            ? new Date(item.pubDate).toLocaleDateString('it-IT', { day: '2-digit', month: 'long', year: 'numeric' })
-            : 'Substack • Calabria Terra Mia';
-          const coverImg = extractArticleImage(item);
-          return {
-            title: item.title,
-            date: pubDate,
-            excerpt: cleanText.substring(0, 145) + (cleanText.length > 145 ? '...' : ''),
-            link: item.link,
-            image: coverImg
-          };
-        });
-        renderArticles(articles);
-        return;
-      }
-
-      renderArticles(fallbackArticles);
     }
 
     // 6. AGGIORNAMENTO AUTOMATICO ID DIRETTA LIVE DA FEED CANALE
@@ -2026,7 +1965,14 @@
         }
       }
     }
-
+const allVideos = items.map(item => {
+          const vidId = extractYouTubeId(item.guid) || extractYouTubeId(item.link);
+          return { id: vidId, title: item.title };
+        }).filter(v => {
+          if (!v.id || v.id === 'fFV8R-hx8s4') return false;
+          const t = v.title.toLowerCase();
+          return !t.includes('diretta 24/7') && !t.includes('diretta esaro web tv');
+        });
     loadYouTubeCarousels();
     loadSubstackFeed();
     autoUpdateLiveStream();
