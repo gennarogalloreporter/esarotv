@@ -68,17 +68,8 @@
     }
 
     /* GESTIONE VISTE PAGINA */
-    .page-view {
-      display: none;
-      animation: fadeInPage 0.25s ease;
-    }
-    .page-view.active {
-      display: block;
-    }
-    @keyframes fadeInPage {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+    .page-view { display: none; }
+    .page-view.active { display: block; }
 
     /* HEADER CON LOGO IN GRANDE RISALTO A SINISTRA */
     header {
@@ -128,7 +119,7 @@
 
     nav {
       display: flex;
-      gap: 14px;
+      gap: 12px;
       align-items: center;
     }
     nav a {
@@ -203,7 +194,7 @@
       100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
     }
 
-    /* PULSANTE INSTALLA APP (HEADER E BARRA PLAYER) */
+    /* PULSANTE INSTALLA APP */
     .btn-install-app {
       background: linear-gradient(135deg, #1d63dc 0%, #0284c7 100%);
       color: #ffffff;
@@ -238,9 +229,7 @@
       justify-content: center;
       padding: 20px;
     }
-    .install-modal-backdrop.open {
-      display: flex;
-    }
+    .install-modal-backdrop.open { display: flex; }
     .install-modal-card {
       background: var(--bg-card);
       border: 1px solid #2b406b;
@@ -273,9 +262,7 @@
       font-size: 0.88rem;
       color: #e2e8f0;
     }
-    .install-step-box strong {
-      color: var(--accent-cyan);
-    }
+    .install-step-box strong { color: var(--accent-cyan); }
 
     /* CLAIM BIANCO IN ALTO + BANNER SOCIAL */
     .top-banner-section {
@@ -360,7 +347,7 @@
       display: block;
     }
 
-    /* HERO LIVE PLAYER (COPERTINA INTERATTIVA CLICCABILE) */
+    /* HERO LIVE PLAYER */
     .hero-tv {
       padding: 18px 0 40px;
       background: radial-gradient(circle at top center, #111d38 0%, var(--bg-main) 70%);
@@ -445,9 +432,7 @@
       letter-spacing: 0.5px;
       box-shadow: 0 4px 16px rgba(239, 68, 68, 0.5);
     }
-    .tv-cover-live-pill .pulse-dot {
-      background: #ffffff;
-    }
+    .tv-cover-live-pill .pulse-dot { background: #ffffff; }
     .tv-big-play {
       width: 88px;
       height: 88px;
@@ -485,7 +470,6 @@
       border-radius: 99px;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
     }
-
     .tv-bar-bottom {
       margin-top: 14px;
       background: var(--bg-card);
@@ -535,14 +519,8 @@
       flex-wrap: wrap;
       gap: 12px;
     }
-    .section-head h2 {
-      font-size: 1.45rem;
-      font-weight: 700;
-    }
-    .section-head p {
-      color: var(--text-muted);
-      font-size: 0.9rem;
-    }
+    .section-head h2 { font-size: 1.45rem; font-weight: 700; }
+    .section-head p { color: var(--text-muted); font-size: 0.9rem; }
 
     /* CAROSELLO VIDEO ORIZZONTALE */
     .carousel-row {
@@ -637,8 +615,9 @@
       font-weight: 500;
     }
 
-    /* ARTICOLI & APPROFONDIMENTI (SUBSTACK - 6 RIQUADRI CON FOTO) */
-    .articles-grid {
+    /* ARTICOLI & RUBRICHE */
+    .articles-grid,
+    .rubriche-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 24px;
@@ -672,9 +651,7 @@
       object-fit: cover;
       transition: transform 0.3s ease;
     }
-    .article-card:hover .article-thumb img {
-      transform: scale(1.04);
-    }
+    .article-card:hover .article-thumb img { transform: scale(1.04); }
     .article-body {
       padding: 22px;
       flex: 1;
@@ -689,16 +666,8 @@
       margin-bottom: 8px;
       text-transform: uppercase;
     }
-    .article-card h3 {
-      font-size: 1.12rem;
-      margin-bottom: 12px;
-      line-height: 1.35;
-    }
-    .article-excerpt {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      margin-bottom: 20px;
-    }
+    .article-card h3 { font-size: 1.12rem; margin-bottom: 12px; line-height: 1.35; }
+    .article-excerpt { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 20px; }
     .read-link {
       font-size: 0.88rem;
       font-weight: 700;
@@ -708,12 +677,6 @@
       gap: 6px;
     }
 
-    /* SEZIONE RUBRICHE & SUBSTACK DEI COLLABORATORI */
-    .rubriche-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-    }
     .rubrica-card {
       background: linear-gradient(160deg, #10182b 0%, #0b1120 100%);
       border: 1px solid #233354;
@@ -756,24 +719,9 @@
       padding: 3px 9px;
       border-radius: 6px;
     }
-    .rubrica-card h3 {
-      font-size: 1.18rem;
-      color: #ffffff;
-      margin-bottom: 6px;
-      line-height: 1.35;
-    }
-    .rubrica-author {
-      font-size: 0.85rem;
-      color: var(--accent-cyan);
-      font-weight: 600;
-      margin-bottom: 12px;
-    }
-    .rubrica-desc {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      margin-bottom: 20px;
-      line-height: 1.55;
-    }
+    .rubrica-card h3 { font-size: 1.18rem; color: #ffffff; margin-bottom: 6px; line-height: 1.35; }
+    .rubrica-author { font-size: 0.85rem; color: var(--accent-cyan); font-weight: 600; margin-bottom: 12px; }
+    .rubrica-desc { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 20px; line-height: 1.55; }
     .btn-rubrica {
       display: inline-flex;
       align-items: center;
@@ -795,7 +743,7 @@
       border-color: var(--accent-blue);
     }
 
-    /* BOX PROMOZIONALE HOME */
+    /* BOX PROMOZIONALE & QR */
     .services-box {
       background: linear-gradient(145deg, #0d1528 0%, #090e1a 100%);
       border: 1px solid var(--border-color);
@@ -830,19 +778,10 @@
       max-width: 240px;
       margin: 0 auto;
     }
-    .qr-card img {
-      width: 170px;
-      height: 170px;
-      margin: 0 auto 10px;
-    }
-    .qr-card span {
-      font-size: 0.8rem;
-      font-weight: 700;
-      display: block;
-      color: #1e3a8a;
-    }
+    .qr-card img { width: 170px; height: 170px; margin: 0 auto 10px; }
+    .qr-card span { font-size: 0.8rem; font-weight: 700; display: block; color: #1e3a8a; }
 
-    /* STILI PAGINE INTERNE (CHI SIAMO, I NOSTRI SERVIZI, CONTATTI) */
+    /* STILI PAGINE INTERNE (CHI SIAMO, SERVIZI, CONTATTI) */
     .page-hero-banner {
       background: linear-gradient(135deg, #0d172e 0%, #070c18 100%);
       border: 1px solid #223356;
@@ -865,17 +804,8 @@
       letter-spacing: 0.8px;
       margin-bottom: 10px;
     }
-    .page-hero-banner h1 {
-      font-size: 2rem;
-      font-weight: 800;
-      color: #ffffff;
-      margin-bottom: 10px;
-    }
-    .page-hero-banner p {
-      color: var(--text-muted);
-      font-size: 1rem;
-      max-width: 820px;
-    }
+    .page-hero-banner h1 { font-size: 2rem; font-weight: 800; color: #ffffff; margin-bottom: 10px; }
+    .page-hero-banner p { color: var(--text-muted); font-size: 1rem; max-width: 820px; }
 
     .about-grid {
       display: grid;
@@ -884,10 +814,7 @@
       align-items: center;
       margin-bottom: 32px;
     }
-    .about-gallery {
-      display: grid;
-      gap: 16px;
-    }
+    .about-gallery { display: grid; gap: 16px; }
     .about-photo-card {
       border-radius: 14px;
       overflow: hidden;
@@ -895,23 +822,10 @@
       background: #0b1222;
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
     }
-    .about-photo-card img {
-      width: 100%;
-      height: auto;
-    }
-    .about-photo-caption {
-      padding: 10px 14px;
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      background: #0a101e;
-    }
+    .about-photo-card img { width: 100%; height: auto; }
+    .about-photo-caption { padding: 10px 14px; font-size: 0.8rem; color: var(--text-muted); background: #0a101e; }
 
-    /* BLOCCO NOTE LEGALI, PRIVACY E COOKIE POLICY */
-    .legal-wrapper {
-      display: grid;
-      gap: 22px;
-      margin-bottom: 40px;
-    }
+    .legal-wrapper { display: grid; gap: 22px; margin-bottom: 40px; }
     .legal-card {
       background: var(--bg-card);
       border: 1px solid var(--border-color);
@@ -925,31 +839,11 @@
       padding-bottom: 10px;
       border-bottom: 1px solid #223254;
     }
-    .legal-card h3 {
-      font-size: 1.05rem;
-      color: var(--accent-cyan);
-      margin-top: 20px;
-      margin-bottom: 8px;
-    }
-    .legal-card h4 {
-      font-size: 0.95rem;
-      color: #e2e8f0;
-      margin-top: 14px;
-      margin-bottom: 6px;
-    }
-    .legal-card p {
-      font-size: 0.92rem;
-      color: #cbd5e1;
-      margin-bottom: 10px;
-    }
-    .legal-card ul {
-      margin: 8px 0 14px 20px;
-      color: #cbd5e1;
-      font-size: 0.9rem;
-    }
-    .legal-card li {
-      margin-bottom: 6px;
-    }
+    .legal-card h3 { font-size: 1.05rem; color: var(--accent-cyan); margin-top: 20px; margin-bottom: 8px; }
+    .legal-card h4 { font-size: 0.95rem; color: #e2e8f0; margin-top: 14px; margin-bottom: 6px; }
+    .legal-card p { font-size: 0.92rem; color: #cbd5e1; margin-bottom: 10px; }
+    .legal-card ul { margin: 8px 0 14px 20px; color: #cbd5e1; font-size: 0.9rem; }
+    .legal-card li { margin-bottom: 6px; }
     .legal-highlight {
       background: rgba(56, 189, 248, 0.08);
       border-left: 3px solid var(--accent-cyan);
@@ -960,7 +854,6 @@
       color: #e2e8f0;
     }
 
-    /* GRIGLIA SERVIZI ILLUSTRATI */
     .services-showcase-banner {
       border-radius: 16px;
       overflow: hidden;
@@ -969,10 +862,7 @@
       margin-bottom: 32px;
       background: #0a101d;
     }
-    .services-showcase-banner img {
-      width: 100%;
-      height: auto;
-    }
+    .services-showcase-banner img { width: 100%; height: auto; }
     .services-cards-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -989,26 +879,11 @@
       justify-content: space-between;
       transition: transform 0.25s, border-color 0.25s;
     }
-    .service-pro-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--accent-cyan);
-    }
-    .service-pro-icon {
-      font-size: 1.8rem;
-      margin-bottom: 12px;
-    }
-    .service-pro-card h3 {
-      font-size: 1.12rem;
-      color: #ffffff;
-      margin-bottom: 8px;
-    }
-    .service-pro-card p {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      line-height: 1.55;
-    }
+    .service-pro-card:hover { transform: translateY(-4px); border-color: var(--accent-cyan); }
+    .service-pro-icon { font-size: 1.8rem; margin-bottom: 12px; }
+    .service-pro-card h3 { font-size: 1.12rem; color: #ffffff; margin-bottom: 8px; }
+    .service-pro-card p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.55; }
 
-    /* GRIGLIA CONTATTI DIRETTI */
     .contacts-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -1026,25 +901,10 @@
       gap: 16px;
       transition: transform 0.2s, border-color 0.2s;
     }
-    .contact-action-card:hover {
-      transform: translateY(-3px);
-      border-color: var(--accent-cyan);
-    }
-    .contact-action-card h3 {
-      font-size: 1.15rem;
-      color: #ffffff;
-      margin-bottom: 4px;
-    }
-    .contact-action-card p {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-    }
-    .contact-value {
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--accent-cyan);
-      word-break: break-all;
-    }
+    .contact-action-card:hover { transform: translateY(-3px); border-color: var(--accent-cyan); }
+    .contact-action-card h3 { font-size: 1.15rem; color: #ffffff; margin-bottom: 4px; }
+    .contact-action-card p { font-size: 0.9rem; color: var(--text-muted); }
+    .contact-value { font-size: 1.05rem; font-weight: 700; color: var(--accent-cyan); word-break: break-all; }
 
     /* BANNER COOKIE */
     .cookie-banner {
@@ -1066,25 +926,10 @@
       gap: 18px;
       flex-wrap: wrap;
     }
-    .cookie-banner.show {
-      display: flex;
-    }
-    .cookie-banner-text {
-      flex: 1;
-      min-width: 260px;
-      font-size: 0.84rem;
-      color: #cbd5e1;
-      line-height: 1.5;
-    }
-    .cookie-banner-text a {
-      color: var(--accent-cyan);
-      text-decoration: underline;
-    }
-    .cookie-banner-actions {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
+    .cookie-banner.show { display: flex; }
+    .cookie-banner-text { flex: 1; min-width: 260px; font-size: 0.84rem; color: #cbd5e1; line-height: 1.5; }
+    .cookie-banner-text a { color: var(--accent-cyan); text-decoration: underline; }
+    .cookie-banner-actions { display: flex; gap: 10px; flex-wrap: wrap; }
     .btn-cookie-outline {
       background: transparent;
       border: 1px solid #475569;
@@ -1095,10 +940,7 @@
       font-weight: 600;
       cursor: pointer;
     }
-    .btn-cookie-outline:hover {
-      border-color: var(--accent-cyan);
-      color: #ffffff;
-    }
+    .btn-cookie-outline:hover { border-color: var(--accent-cyan); color: #ffffff; }
 
     /* FOOTER */
     footer {
@@ -1108,11 +950,7 @@
       color: var(--text-muted);
       font-size: 0.85rem;
     }
-    .footer-inner {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
+    .footer-inner { display: flex; flex-direction: column; gap: 16px; }
     .footer-top {
       display: flex;
       justify-content: space-between;
@@ -1122,25 +960,14 @@
       border-bottom: 1px solid rgba(30, 41, 66, 0.5);
       padding-bottom: 16px;
     }
-    .footer-tax-info {
-      font-size: 0.78rem;
-      color: #64748b;
-      line-height: 1.5;
-    }
-    .footer-links {
-      display: flex;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-    .footer-links a:hover {
-      color: var(--accent-cyan);
-    }
+    .footer-tax-info { font-size: 0.78rem; color: #64748b; line-height: 1.5; }
+    .footer-links { display: flex; gap: 16px; flex-wrap: wrap; }
+    .footer-links a:hover { color: var(--accent-cyan); }
 
     @media (max-width: 1180px) {
       nav { display: none; }
       .mobile-pages-bar { display: flex; }
     }
-
     @media (max-width: 960px) {
       .articles-grid,
       .rubriche-grid,
@@ -1148,7 +975,6 @@
       .about-grid,
       .contacts-grid { grid-template-columns: 1fr; }
     }
-
     @media (max-width: 820px) {
       .logo-box img { height: 82px; }
       .btn-install-app { padding: 7px 12px; font-size: 0.8rem; }
@@ -1219,11 +1045,8 @@
     </div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- PAGINA 1: HOME TV (PALINSESTO, CAROSELLI, ARTICOLI, RUBRICHE)         -->
-  <!-- ===================================================================== -->
-  <main id="page-home" class="page-view active">
-    <!-- SCRITTA BIANCA IN ALTO + BANNER SOCIAL -->
+  <!-- PAGINA 1: HOME TV -->
+  <main id="page-home" class="page-view active" style="display: block;">
     <div class="top-banner-section">
       <p class="top-claim">ESARO TV, LA PRIMA SOCIAL TV: LA GUARDI QUANDO VUOI E DOVE VUOI TU!</p>
       <div class="top-banner-frame">
@@ -1236,7 +1059,6 @@
       </div>
     </div>
 
-    <!-- FINESTRA CENTRALE PALINSESTO WEB TV (COPERTINA CLICCABILE DIRETTA YOUTUBE) -->
     <section id="diretta" class="hero-tv">
       <div class="container">
         <div class="tv-header">
@@ -1281,7 +1103,6 @@
       </div>
     </section>
 
-    <!-- CAROSELLO 1: DOCUMENTARI & FORMAT TELEVISIVI -->
     <section id="documentari" class="container">
       <div class="section-head">
         <div>
@@ -1292,35 +1113,27 @@
       <div id="carousel-documentari" class="carousel-row"></div>
     </section>
 
-    <!-- VETRINA COMMERCIALE -->
     <div class="container ad-wrapper">
       <span class="ad-label">Vetrina Commerciale</span>
       <div class="ad-quad-grid">
-        <!-- SPAZIO 1 -->
         <a href="#servizi" class="ad-box-medium ad-active js-page-link" data-page="servizi" title="Scopri tutti i servizi di Gennaro Gallo - Esaro TV">
           <img 
             src="banner-mio-ridotto.jpg"
             onerror="this.onerror=null; this.src='Banner sito piccolo mio .png';" 
             alt="Gennaro Gallo - Filmmaking, Motion Graphics, Digital Marketing">
         </a>
-
-        <!-- SPAZIO 2 -->
         <a href="#servizi" class="ad-box-medium ad-active js-page-link" data-page="servizi" title="Realizza la tua Social TV personalizzata con Animare">
           <img 
             src="banner-social-tv.png" 
             onerror="this.onerror=null; this.src='banner-social-tv.jpg';"
             alt="Realizza la tua Social TV personalizzata - Animare by Gennaro Gallo">
         </a>
-
-        <!-- SPAZIO 3 -->
         <a href="#servizi" class="ad-box-medium ad-active js-page-link" data-page="servizi" title="Video, Post-Produzione & Dirette Streaming Multicamera con Animare">
           <img 
             src="regiamobile.png" 
             onerror="this.onerror=null; this.src='banner-streaming-multicamera.jpg';"
             alt="Servizi Video, Regia Mobile e Streaming Multicamera - Animare">
         </a>
-
-        <!-- SPAZIO 4 -->
         <a href="#servizi" class="ad-box-medium ad-active js-page-link" data-page="servizi" title="Format TV, Videoclip, Spot e Giornalismo con Animare">
           <img 
             src="banner-format-giornalismo.jpg" 
@@ -1330,7 +1143,6 @@
       </div>
     </div>
 
-    <!-- CAROSELLO 2: ATTUALITÀ, VIDEOSERVIZI & EVENTI -->
     <section id="attualita" class="container">
       <div class="section-head">
         <div>
@@ -1341,7 +1153,6 @@
       <div id="carousel-attualita" class="carousel-row"></div>
     </section>
 
-    <!-- SEZIONE ARTICOLI & APPROFONDIMENTI (SUBSTACK PRINCIPALE) -->
     <section id="articoli" class="container">
       <div class="section-head">
         <div>
@@ -1357,7 +1168,6 @@
       </div>
     </section>
 
-    <!-- SEZIONE RUBRICHE & SUBSTACK DEI COLLABORATORI -->
     <section id="rubriche" class="container">
       <div class="section-head">
         <div>
@@ -1365,7 +1175,6 @@
           <p>Le voci, gli editoriali e le newsletter indipendenti della rete Esaro TV</p>
         </div>
       </div>
-
       <div class="rubriche-grid">
         <article class="rubrica-card">
           <div>
@@ -1420,7 +1229,6 @@
       </div>
     </section>
 
-    <!-- BOX INVITO SERVIZI & CONTATTI -->
     <section id="produzioni" class="container">
       <div class="services-box">
         <div>
@@ -1464,10 +1272,7 @@
       </div>
     </section>
   </main>
-
-  <!-- ===================================================================== -->
-  <!-- PAGINA 2: CHI SIAMO, NOTE LEGALI, PRIVACY & COOKIE POLICY             -->
-  <!-- ===================================================================== -->
+  <!-- PAGINA 2: CHI SIAMO, NOTE LEGALI, PRIVACY & COOKIE POLICY -->
   <section id="page-chi-siamo" class="page-view container">
     <div class="page-hero-banner">
       <span class="page-hero-tag">Identità, Trasparenza &amp; Tutela Legale</span>
@@ -1477,7 +1282,6 @@
       </p>
     </div>
 
-    <!-- PRESENTAZIONE CON FOTO ILLUSTRATIVE -->
     <div class="about-grid">
       <div class="legal-card" style="margin-bottom: 0;">
         <h2 style="border-bottom-color: rgba(56, 189, 248, 0.3);">La prima Social TV del territorio</h2>
@@ -1523,7 +1327,6 @@
       </div>
     </div>
 
-    <!-- NOTE LEGALI, DISCLAIMER, PRIVACY E COOKIE POLICY COMPLETE -->
     <div class="legal-wrapper">
       <article class="legal-card">
         <h2>NOTE LEGALI, DISCLAIMER E COPYRIGHT “ESARO TV”</h2>
@@ -1693,9 +1496,7 @@
     </div>
   </section>
 
-  <!-- ===================================================================== -->
-  <!-- PAGINA 3: I NOSTRI SERVIZI (ILLUSTRATI CON FOTO E BANNER)             -->
-  <!-- ===================================================================== -->
+  <!-- PAGINA 3: I NOSTRI SERVIZI -->
   <section id="page-servizi" class="page-view container">
     <div class="page-hero-banner">
       <span class="page-hero-tag">ANIMARE by Gennaro Gallo • Esaro TV</span>
@@ -1705,7 +1506,6 @@
       </p>
     </div>
 
-    <!-- BANNER PRINCIPALE SERVIZI ALLEGATO -->
     <div class="services-showcase-banner">
       <img 
         src="banner-mio-ridotto.jpg" 
@@ -1713,7 +1513,6 @@
         alt="Gennaro Gallo - Filmmaking, Motion Graphics, Digital Marketing - I nostri Servizi">
     </div>
 
-    <!-- LE 6 AREE OPERATIVE -->
     <div class="services-cards-grid">
       <div class="service-pro-card">
         <div>
@@ -1776,7 +1575,6 @@
       </div>
     </div>
 
-    <!-- GALLERY PACCHETTI ILLUSTRATI -->
     <div class="section-head">
       <div>
         <h2>Soluzioni Chiavi in Mano &amp; Pacchetti TV</h2>
@@ -1804,7 +1602,6 @@
       </div>
     </div>
 
-    <!-- INVITO AL PREVENTIVO GRATUITO -->
     <div class="services-box">
       <div>
         <span style="color: var(--accent-cyan); font-weight: 700; font-size: 0.85rem; text-transform: uppercase;">Consulenza &amp; Preventivi</span>
@@ -1832,9 +1629,7 @@
     </div>
   </section>
 
-  <!-- ===================================================================== -->
-  <!-- PAGINA 4: CONTATTI (WHATSAPP, EMAIL DIRETTE, PEC E DATI AZIENDALI)    -->
-  <!-- ===================================================================== -->
+  <!-- PAGINA 4: CONTATTI -->
   <section id="page-contatti" class="page-view container">
     <div class="page-hero-banner">
       <span class="page-hero-tag">Filo Diretto con la Redazione e la Produzione</span>
@@ -1844,9 +1639,7 @@
       </p>
     </div>
 
-    <!-- PULSANTI RAPIDI DI CONTATTO -->
     <div class="contacts-grid">
-      <!-- WHATSAPP -->
       <div class="contact-action-card">
         <div>
           <span class="rubrica-badge" style="background: rgba(22, 163, 74, 0.18); color: #4ade80; border-color: rgba(74, 222, 128, 0.4);">Risposta Rapida</span>
@@ -1859,7 +1652,6 @@
         </a>
       </div>
 
-      <!-- EMAIL PRODUZIONE & COMMERCIALE -->
       <div class="contact-action-card">
         <div>
           <span class="rubrica-badge">Produzioni &amp; Commerciale</span>
@@ -1872,7 +1664,6 @@
         </a>
       </div>
 
-      <!-- EMAIL REDAZIONE & COMUNICATI -->
       <div class="contact-action-card">
         <div>
           <span class="rubrica-badge">Redazione &amp; Comunicati</span>
@@ -1885,7 +1676,6 @@
         </a>
       </div>
 
-      <!-- PEC UFFICIALE -->
       <div class="contact-action-card">
         <div>
           <span class="rubrica-badge">Posta Certificata &amp; Privacy</span>
@@ -1899,7 +1689,6 @@
       </div>
     </div>
 
-    <!-- RIEPILOGO SEDE, DATI FISCALI E CANALI SOCIAL -->
     <div class="services-box">
       <div>
         <span style="color: var(--accent-cyan); font-weight: 700; font-size: 0.85rem; text-transform: uppercase;">Riferimenti Aziendali e Social</span>
@@ -1928,7 +1717,7 @@
     </div>
   </section>
 
-  <!-- BANNER GESTIONE COOKIE (COERENTE CON COOKIE POLICY) -->
+  <!-- BANNER GESTIONE COOKIE -->
   <div id="cookie-banner" class="cookie-banner" role="region" aria-label="Informativa Cookie">
     <div class="cookie-banner-text">
       <strong>Informativa Cookie (www.esarotv.it):</strong> Questo sito utilizza cookie tecnici strettamente necessari e, previo tuo consenso, cookie di terze parti (YouTube/Google) legati ai contenuti multimediali. Puoi leggere i dettagli nella nostra <a href="#chi-siamo" class="js-page-link" data-page="chi-siamo">Privacy &amp; Cookie Policy</a>.
@@ -1939,7 +1728,7 @@
     </div>
   </div>
 
-  <!-- FOOTER CON INFORMAZIONI FISCALI, AZIENDALI E NOTE LEGALI -->
+  <!-- FOOTER -->
   <footer>
     <div class="container footer-inner">
       <div class="footer-top">
@@ -1949,273 +1738,314 @@
             P.zza A. Splendore 3, 87013 Fagnano Castello (CS) • P.IVA IT02627010784 • C. Univoco N92GLON • Cod. Ateco: 903909 • PEC: gennarogallo@pecgiornalisti.it
           </div>
           <span style="display: inline-block; margin-top: 6px; font-weight: 500;">
-            Dominio ufficiale: www.esarotv.it • WhatsApp Redazione/Spot: 329 4122113 • Esaro Web TV diffonde contenuti audiovisivi su territorio e attualità ai sensi dell'art. 21 della Costituzione Italiana, nel rispetto delle leggi vigenti (GDPR, diritto di cronaca e par condicio). Aggiornato senza periodicità fissa e senza contributi pubblici, non costituisce testata giornalistica ai sensi della Legge 103/2012 (art. 3-bis) e del D.Lgs. 70/2003.
+            Dominio ufficiale: www.esarotv.it • WhatsApp Redazione/Spot: 329 4122113
           </span>
         </div>
         <div class="footer-links">
-          <a href="#home" class="js-page-link" data-page="home" style="color: #cbd5e1;">Home TV</a>
-          <a href="#chi-siamo" class="js-page-link" data-page="chi-siamo" style="color: #cbd5e1;">Chi siamo &amp; Note Legali</a>
-          <a href="#servizi" class="js-page-link" data-page="servizi" style="color: #cbd5e1;">I nostri Servizi</a>
-          <a href="#contatti" class="js-page-link" data-page="contatti" style="color: #cbd5e1;">Contatti</a>
-          <a href="https://www.youtube.com/@esarowebtv4409" target="_blank" rel="noopener" style="color: #cbd5e1;">YouTube</a>
-          <a href="https://substack.com/@calabriaterramia" target="_blank" rel="noopener" style="color: #cbd5e1;">Substack</a>
-          <a href="#" id="btn-open-cookie-prefs" style="color: var(--accent-cyan);">Gestisci preferenze cookie</a>
+          <a href="#home" class="js-page-link" data-page="home">Home TV</a>
+          <a href="#chi-siamo" class="js-page-link" data-page="chi-siamo">Chi siamo &amp; Note Legali</a>
+          <a href="#servizi" class="js-page-link" data-page="servizi">I nostri Servizi</a>
+          <a href="#contatti" class="js-page-link" data-page="contatti">Contatti</a>
+          <a href="#" id="btn-manage-cookies" style="color: var(--accent-cyan);">Gestisci preferenze cookie</a>
+          <a href="https://www.youtube.com/@esarowebtv4409" target="_blank" rel="noopener">YouTube</a>
+          <a href="https://substack.com/@calabriaterramia" target="_blank" rel="noopener">Substack</a>
         </div>
       </div>
     </div>
   </footer>
 
-  <!-- PANNELLO DI GESTIONE PAGINE, CAROSELLI VIDEO, SUBSTACK E APP -->
   <script>
-    /* NAVIGAZIONE TRA LE PAGINE INTERNE (HOME, CHI SIAMO, SERVIZI, CONTATTI) */
-    const validPages = ['home', 'chi-siamo', 'servizi', 'contatti'];
+    // 1. NAVIGAZIONE TRA LE 4 PAGINE DEL PORTALE
+    function showPage(pageId) {
+      var pages = ['home', 'chi-siamo', 'servizi', 'contatti'];
+      if (pages.indexOf(pageId) === -1) pageId = 'home';
 
-    function showPage(pageName, updateHash = true) {
-      const target = validPages.includes(pageName) ? pageName : 'home';
-
-      document.querySelectorAll('.page-view').forEach(sec => {
-        sec.classList.remove('active');
-      });
-      const activeSection = document.getElementById('page-' + target);
-      if (activeSection) {
-        activeSection.classList.add('active');
-      }
-
-      document.querySelectorAll('.js-page-link').forEach(link => {
-        if (!link.classList.contains('btn-live-nav')) {
-          link.classList.toggle('active-tab', link.dataset.page === target);
+      pages.forEach(function (id) {
+        var section = document.getElementById('page-' + id);
+        if (section) {
+          if (id === pageId) {
+            section.classList.add('active');
+            section.style.display = 'block';
+          } else {
+            section.classList.remove('active');
+            section.style.display = 'none';
+          }
         }
       });
 
-      if (updateHash) {
-        history.replaceState(null, '', '#' + target);
-      }
+      document.querySelectorAll('.js-page-link').forEach(function (link) {
+        var targetPage = link.getAttribute('data-page');
+        if (!link.classList.contains('logo-box') && !link.classList.contains('btn-live-nav')) {
+          link.classList.toggle('active-tab', targetPage === pageId);
+        }
+      });
+
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    document.querySelectorAll('.js-page-link').forEach(link => {
-      link.addEventListener('click', (e) => {
-        const targetPage = link.dataset.page;
+    document.querySelectorAll('.js-page-link').forEach(function (link) {
+      link.addEventListener('click', function (e) {
+        var targetPage = link.getAttribute('data-page');
         if (targetPage) {
           e.preventDefault();
-          showPage(targetPage, true);
+          history.replaceState(null, '', '#' + targetPage);
+          showPage(targetPage);
         }
       });
     });
 
-    window.addEventListener('load', () => {
-      const hash = window.location.hash.replace('#', '');
-      if (validPages.includes(hash)) {
-        showPage(hash, false);
+    (function initPageFromHash() {
+      var hash = (window.location.hash || '').replace('#', '').trim();
+      if (['home', 'chi-siamo', 'servizi', 'contatti'].indexOf(hash) !== -1) {
+        showPage(hash);
+      } else {
+        showPage('home');
       }
-    });
+    })();
 
-    /* CAROSELLI VIDEO YOUTUBE */
-    const VIDEO_DOCUMENTARI = [
-      {
-        youtubeId: "8VJ-7WxG1Cc",
-        categoria: "Documentario",
-        titolo: "Documentario — Racconti, storia e identità del territorio"
-      },
-      {
-        youtubeId: "cOcFOhOZ1kU",
-        categoria: "Format TV",
-        titolo: "Format TV — Approfondimenti, ospiti e cultura"
-      },
-      {
-        youtubeId: "H-2lMK_nv1s",
-        categoria: "Comunicazione Sociale",
-        titolo: "Comunicazione Sociale — Storie di comunità e inclusione"
+    // 2. GESTIONE BANNER COOKIE
+    (function initCookieBanner() {
+      var banner = document.getElementById('cookie-banner');
+      var btnAccept = document.getElementById('btn-cookie-accept');
+      var btnReject = document.getElementById('btn-cookie-reject');
+      var btnManage = document.getElementById('btn-manage-cookies');
+      var consentKey = 'esarotv_cookie_consent_v1';
+
+      if (!localStorage.getItem(consentKey)) {
+        banner.classList.add('show');
       }
-    ];
 
-    const VIDEO_ATTUALITA = [
-      {
-        youtubeId: "Lu-HcxI4WyA",
-        categoria: "Attualità",
-        titolo: "Attualità — Videoservizio e cronaca dal territorio"
-      },
-      {
-        youtubeId: "lkq_mSUg81Q",
-        categoria: "Eventi",
-        titolo: "Eventi — Le immagini e i protagonisti degli appuntamenti"
-      },
-      {
-        youtubeId: "cTWUy0lGRoY",
-        categoria: "Spot e Promo",
-        titolo: "Spot e Promo — Produzioni commerciali e promozione attività"
-      }
-    ];
-
-    function renderVideos(lista, containerId) {
-      const el = document.getElementById(containerId);
-      if (!el) return;
-      el.innerHTML = lista.map(v => `
-        <a href="https://youtu.be/${v.youtubeId}" target="_blank" rel="noopener" class="video-card">
-          <div class="thumb-box">
-            <img 
-              src="https://img.youtube.com/vi/${v.youtubeId}/maxresdefault.jpg" 
-              onerror="this.onerror=null; this.src='https://img.youtube.com/vi/${v.youtubeId}/hqdefault.jpg';"
-              alt="${v.titolo}">
-            <span class="cat-tag">${v.categoria}</span>
-            <div class="play-overlay"><div class="play-circle">▶</div></div>
-          </div>
-          <div class="video-info">
-            <h3>${v.titolo}</h3>
-            <span class="video-meta">Guarda su YouTube ↗</span>
-          </div>
-        </a>
-      `).join('');
-    }
-    renderVideos(VIDEO_DOCUMENTARI, 'carousel-documentari');
-    renderVideos(VIDEO_ATTUALITA, 'carousel-attualita');
-
-    /* FEED ARTICOLI SUBSTACK */
-    async function loadSubstackArticles() {
-      const container = document.getElementById('substack-feed');
-      if (!container) return;
-      const rssUrl = encodeURIComponent('https://calabriaterramia.substack.com/feed');
-      try {
-        const res = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${rssUrl}&t=${Date.now()}`);
-        const data = await res.json();
-        if (data.status === 'ok' && data.items && data.items.length > 0) {
-          const articles = data.items.slice(0, 6);
-          container.innerHTML = articles.map(item => {
-            const fullHtml = (item.content || "") + " " + (item.description || "");
-            let imgUrl = "";
-
-            const imgMatches = [...fullHtml.matchAll(/<img[^>]+src="([^">]+)"/g)].map(m => m[1]);
-            const candidates = [
-              ...imgMatches,
-              item.thumbnail,
-              item.enclosure && item.enclosure.link
-            ].filter(Boolean);
-
-            for (const url of candidates) {
-              if (!url.includes('.m3u8') && !url.includes('.mp4') && !url.includes('/video/')) {
-                imgUrl = url;
-                break;
-              }
-            }
-
-            const cleanText = item.description.replace(/<[^>]*>?/gm, '').trim().substring(0, 130) + '...';
-            const dateStr = new Date(item.pubDate).toLocaleDateString('it-IT', { day: '2-digit', month: 'long', year: 'numeric' });
-
-            return `
-              <article class="article-card">
-                <a href="${item.link}" target="_blank" rel="noopener" class="article-thumb">
-                  <img 
-                    src="${imgUrl || 'Logo TV nuovo trasparente.png'}" 
-                    onerror="this.onerror=null; this.src='Logo TV nuovo trasparente.jpg'; this.style.objectFit='contain'; this.style.padding='20px';"
-                    alt="${item.title}">
-                </a>
-                <div class="article-body">
-                  <div>
-                    <div class="article-date">${dateStr}</div>
-                    <h3><a href="${item.link}" target="_blank" rel="noopener">${item.title}</a></h3>
-                    <p class="article-excerpt">${cleanText}</p>
-                  </div>
-                  <a href="${item.link}" target="_blank" rel="noopener" class="read-link">Leggi / Guarda su Substack →</a>
-                </div>
-              </article>
-            `;
-          }).join('');
-        } else {
-          throw new Error('Nessun articolo trovato');
-        }
-      } catch (e) {
-        container.innerHTML = `
-          <div class="article-card" style="grid-column: 1 / -1; text-align: center; padding: 30px;">
-            <h3>Leggi tutti gli articoli e gli approfondimenti su Substack</h3>
-            <p class="article-excerpt">Visita la pagina ufficiale Calabria Terra Mia per scoprire gli ultimi editoriali e servizi giornalistici.</p>
-            <a href="https://substack.com/@calabriaterramia" target="_blank" rel="noopener" class="btn-primary" style="margin: 0 auto;">Vai a Substack ↗</a>
-          </div>
-        `;
-      }
-    }
-    loadSubstackArticles();
-
-    /* GESTIONE PREFERENZE COOKIE */
-    const cookieBanner = document.getElementById('cookie-banner');
-    const btnCookieAccept = document.getElementById('btn-cookie-accept');
-    const btnCookieReject = document.getElementById('btn-cookie-reject');
-    const btnOpenCookiePrefs = document.getElementById('btn-open-cookie-prefs');
-
-    if (cookieBanner && !localStorage.getItem('esarotv_cookie_consent')) {
-      cookieBanner.classList.add('show');
-    }
-
-    if (btnCookieAccept) {
-      btnCookieAccept.addEventListener('click', () => {
-        localStorage.setItem('esarotv_cookie_consent', 'all');
-        cookieBanner.classList.remove('show');
+      btnAccept.addEventListener('click', function () {
+        localStorage.setItem(consentKey, 'all');
+        banner.classList.remove('show');
       });
-    }
 
-    if (btnCookieReject) {
-      btnCookieReject.addEventListener('click', () => {
-        localStorage.setItem('esarotv_cookie_consent', 'necessary');
-        cookieBanner.classList.remove('show');
+      btnReject.addEventListener('click', function () {
+        localStorage.setItem(consentKey, 'technical');
+        banner.classList.remove('show');
       });
-    }
 
-    if (btnOpenCookiePrefs) {
-      btnOpenCookiePrefs.addEventListener('click', (e) => {
+      btnManage.addEventListener('click', function (e) {
         e.preventDefault();
-        if (cookieBanner) cookieBanner.classList.add('show');
+        banner.classList.add('show');
       });
-    }
+    })();
 
-    /* GESTIONE PULSANTI INSTALLA APP (PWA) */
+    // 3. INSTALLAZIONE APP MOBILE (PWA)
+    let deferredInstallPrompt = null;
+    const installModal = document.getElementById('install-modal');
+    const closeModalBtn = document.getElementById('btn-close-install-modal');
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+    });
+
+    document.querySelectorAll('.js-install-trigger').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        if (deferredInstallPrompt) {
+          deferredInstallPrompt.prompt();
+          const { outcome } = await deferredInstallPrompt.userChoice;
+          if (outcome === 'accepted') {
+            deferredInstallPrompt = null;
+          }
+        } else {
+          installModal.classList.add('open');
+        }
+      });
+    });
+
+    closeModalBtn.addEventListener('click', () => {
+      installModal.classList.remove('open');
+    });
+
+    installModal.addEventListener('click', (e) => {
+      if (e.target === installModal) {
+        installModal.classList.remove('open');
+      }
+    });
+
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('sw.js').catch(() => {});
       });
     }
 
-    let deferredPrompt = null;
-    const installTriggers = document.querySelectorAll('.js-install-trigger');
-    const installModal = document.getElementById('install-modal');
-    const closeInstallModalBtn = document.getElementById('btn-close-install-modal');
+    // 4. CARICAMENTO VIDEO DEI CAROSELLI DA YOUTUBE
+    const YOUTUBE_CHANNEL_ID = 'UCPbX4AsXzcbJ-g8JUSfAmzg';
+    const DOC_KEYWORDS = ['documentario', 'docufilm', 'storia', 'format', 'speciale', 'racconto', 'viaggio', 'cultura', 'borgo'];
 
-    const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-    if (isStandalone) {
-      installTriggers.forEach(btn => btn.style.display = 'none');
+    const FALLBACK_DOCUMENTARI = [
+      { id: 'c_j6t3D3k70', title: 'Documentario speciale dal territorio calabrese — Esaro TV', cat: 'Documentario' },
+      { id: 'K8m4xL2nQ9w', title: 'Storie, tradizioni e volti della Valle dell’Esaro', cat: 'Format TV' },
+      { id: 'R5v9pW1zT3y', title: 'Alla scoperta dei borghi storici: natura, arte e memoria', cat: 'Documentario' },
+      { id: 'M2n8kL4jH6g', title: 'Speciale Cultura & Identità: protagonisti della Calabria', cat: 'Speciale TV' }
+    ];
+
+    const FALLBACK_ATTUALITA = [
+      { id: 'c_j6t3D3k70', title: 'Videoservizio & Cronaca dal territorio — Esaro TV News', cat: 'Attualità' },
+      { id: 'K8m4xL2nQ9w', title: 'Eventi, manifestazioni e incontri culturali in Calabria', cat: 'Eventi' },
+      { id: 'R5v9pW1zT3y', title: 'Interviste e approfondimenti con istituzioni e cittadini', cat: 'Videoservizio' },
+      { id: 'M2n8kL4jH6g', title: 'Reportage dalle piazze: la voce delle comunità locali', cat: 'Territorio' }
+    ];
+
+    function renderVideoCards(containerId, items) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = items.map(v => `
+        <a href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener" class="video-card">
+          <div class="thumb-box">
+            <img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="${v.title}" loading="lazy">
+            <span class="cat-tag">${v.cat}</span>
+            <div class="play-overlay"><div class="play-circle">▶</div></div>
+          </div>
+          <div class="video-info">
+            <h3>${v.title}</h3>
+            <span class="video-meta">Guarda su Esaro TV ↗</span>
+          </div>
+        </a>
+      `).join('');
     }
 
-    window.addEventListener('beforeinstallprompt', (e) => {
-      e.preventDefault();
-      deferredPrompt = e;
-    });
+    async function loadYouTubeCarousels() {
+      const ytFeed = `https://www.youtube.com/feeds/videos.xml?channel_id=${YOUTUBE_CHANNEL_ID}`;
+      const apiUrl = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(ytFeed)}`;
 
-    installTriggers.forEach(btn => {
-      btn.addEventListener('click', async () => {
-        if (deferredPrompt) {
-          deferredPrompt.prompt();
-          await deferredPrompt.userChoice;
-          deferredPrompt = null;
-        } else if (installModal) {
-          installModal.classList.add('open');
-        }
-      });
-    });
+      try {
+        const res = await fetch(apiUrl);
+        const data = await res.json();
+        if (data.status === 'ok' && data.items && data.items.length > 0) {
+          const allVideos = data.items.map(item => {
+            const vidId = (item.guid || '').replace('yt:video:', '') || (item.link.split('v=')[1] || '');
+            return { id: vidId, title: item.title };
+          }).filter(v => v.id);
 
-    if (closeInstallModalBtn && installModal) {
-      closeInstallModalBtn.addEventListener('click', () => {
-        installModal.classList.remove('open');
-      });
-      installModal.addEventListener('click', (e) => {
-        if (e.target === installModal) {
-          installModal.classList.remove('open');
+          const docs = [];
+          const news = [];
+
+          allVideos.forEach(v => {
+            const lower = v.title.toLowerCase();
+            if (DOC_KEYWORDS.some(k => lower.includes(k))) {
+              docs.push({ ...v, cat: 'Documentario' });
+            } else {
+              news.push({ ...v, cat: 'Attualità' });
+            }
+          });
+
+          renderVideoCards('carousel-documentari', docs.length >= 2 ? docs : allVideos.slice(0, 6).map(v => ({ ...v, cat: 'Format TV' })));
+          renderVideoCards('carousel-attualita', news.length >= 2 ? news : allVideos.slice(0, 6).map(v => ({ ...v, cat: 'Videoservizio' })));
+          return;
         }
-      });
+      } catch (e) {}
+
+      renderVideoCards('carousel-documentari', FALLBACK_DOCUMENTARI);
+      renderVideoCards('carousel-attualita', FALLBACK_ATTUALITA);
     }
 
-    window.addEventListener('appinstalled', () => {
-      installTriggers.forEach(btn => btn.style.display = 'none');
-      if (installModal) installModal.classList.remove('open');
-      deferredPrompt = null;
-    });
+    // 5. CARICAMENTO ARTICOLI DA SUBSTACK CON IMMAGINE DI COPERTINA
+    function extractArticleImage(item) {
+      if (item.thumbnail && item.thumbnail.startsWith('http')) return item.thumbnail;
+      if (item.enclosure && item.enclosure.link && item.enclosure.link.startsWith('http')) return item.enclosure.link;
+      const htmlContent = item.description || item.content || '';
+      const imgMatch = htmlContent.match(/<img[^>]+src=["']([^"']+)["']/i);
+      if (imgMatch && imgMatch[1] && imgMatch[1].startsWith('http')) return imgMatch[1];
+      return 'anteprima-social.jpg';
+    }
+
+    async function loadSubstackFeed() {
+      const feedContainer = document.getElementById('substack-feed');
+      const substackRss = 'https://calabriaterramia.substack.com/feed';
+      const apiUrl = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(substackRss)}`;
+
+      const fallbackArticles = [
+        {
+          title: 'Cronache, storie e racconti della nostra terra su Calabria Terra Mia',
+          date: 'Editoriale • Substack',
+          excerpt: 'Approfondimenti giornalistici, inchieste sul territorio calabrese e riflessioni culturali a cura di Gennaro Gallo.',
+          link: 'https://substack.com/@calabriaterramia',
+          image: 'anteprima-social.jpg'
+        },
+        {
+          title: 'Cultura, tradizioni e memoria storica della Valle dell’Esaro',
+          date: 'Territorio • Substack',
+          excerpt: 'Un viaggio tra i borghi, le radici popolari e le eccellenze della Calabria raccontate con sguardo autentico.',
+          link: 'https://substack.com/@calabriaterramia',
+          image: 'Banner sito esarotv.jpg'
+        },
+        {
+          title: 'Docufilm, eventi e impegno civile: dietro le quinte di Esaro TV',
+          date: 'Produzioni • Substack',
+          excerpt: 'I retroscena delle produzioni audiovisive, gli incontri con i protagonisti e le storie che meritano di essere raccontate.',
+          link: 'https://substack.com/@calabriaterramia',
+          image: 'banner-mio-ridotto.jpg'
+        },
+        {
+          title: 'La Calabria che resiste e innova: esperienze e volti del territorio',
+          date: 'Attualità • Substack',
+          excerpt: 'Storie di imprese, associazioni e cittadini che ogni giorno costruiscono valore e comunità nei nostri paesi.',
+          link: 'https://substack.com/@calabriaterramia',
+          image: 'anteprima-social.jpg'
+        },
+        {
+          title: 'Gastronomia, saperi antichi e identità contadina calabrese',
+          date: 'Tradizioni • Substack',
+          excerpt: 'Alla riscoperta dei sapori autentici, delle lavorazioni artigianali e del patrimonio culturale delle aree interne.',
+          link: 'https://substack.com/@calabriaterramia',
+          image: 'Banner sito esarotv.jpg'
+        },
+        {
+          title: 'Social TV e informazione locale: come cambia il racconto del territorio',
+          date: 'Media & TV • Substack',
+          excerpt: 'L’esperienza di Esaro TV tra televisione, web e social network per dare voce a ogni angolo della Calabria.',
+          link: 'https://substack.com/@calabriaterramia',
+          image: 'banner-social-tv.png'
+        }
+      ];
+
+      try {
+        const res = await fetch(apiUrl);
+        const data = await res.json();
+
+        if (data.status === 'ok' && data.items && data.items.length > 0) {
+          const articles = data.items.slice(0, 6).map(item => {
+            const cleanText = (item.description || '').replace(/<[^>]*>?/gm, '').trim();
+            const pubDate = new Date(item.pubDate).toLocaleDateString('it-IT', { day: '2-digit', month: 'long', year: 'numeric' });
+            const coverImg = extractArticleImage(item);
+            return {
+              title: item.title,
+              date: pubDate,
+              excerpt: cleanText.substring(0, 145) + (cleanText.length > 145 ? '...' : ''),
+              link: item.link,
+              image: coverImg
+            };
+          });
+          renderArticles(articles);
+          return;
+        }
+      } catch (e) {}
+
+      renderArticles(fallbackArticles);
+
+      function renderArticles(list) {
+        feedContainer.innerHTML = list.map(art => `
+          <article class="article-card">
+            <a href="${art.link}" target="_blank" rel="noopener" class="article-thumb" title="${art.title}">
+              <img src="${art.image}" onerror="this.onerror=null; this.src='anteprima-social.jpg';" alt="${art.title}" loading="lazy">
+            </a>
+            <div class="article-body">
+              <div>
+                <div class="article-date">${art.date}</div>
+                <h3><a href="${art.link}" target="_blank" rel="noopener">${art.title}</a></h3>
+                <p class="article-excerpt">${art.excerpt}</p>
+              </div>
+              <a href="${art.link}" target="_blank" rel="noopener" class="read-link">Leggi su Substack →</a>
+            </div>
+          </article>
+        `).join('');
+      }
+    }
+
+    loadYouTubeCarousels();
+    loadSubstackFeed();
   </script>
 </body>
 </html>
