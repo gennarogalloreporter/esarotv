@@ -1695,8 +1695,7 @@
     </div>
   </footer>
 
-  <script>
-   <script>
+ <script>
     // 1. NAVIGAZIONE TRA LE 4 PAGINE DEL PORTALE
     function showPage(pageId) {
       var pages = ['home', 'chi-siamo', 'servizi', 'contatti'];
@@ -1756,21 +1755,18 @@
       if (banner && !localStorage.getItem(consentKey)) {
         banner.classList.add('show');
       }
-
       if (btnAccept) {
         btnAccept.addEventListener('click', function () {
           localStorage.setItem(consentKey, 'all');
           banner.classList.remove('show');
         });
       }
-
       if (btnReject) {
         btnReject.addEventListener('click', function () {
           localStorage.setItem(consentKey, 'technical');
           banner.classList.remove('show');
         });
       }
-
       if (btnManage) {
         btnManage.addEventListener('click', function (e) {
           e.preventDefault();
@@ -1780,23 +1776,22 @@
     })();
 
     // 3. INSTALLAZIONE APP MOBILE (PWA)
-    let deferredInstallPrompt = null;
-    const installModal = document.getElementById('install-modal');
-    const closeModalBtn = document.getElementById('btn-close-install-modal');
+    var deferredInstallPrompt = null;
+    var installModal = document.getElementById('install-modal');
+    var closeModalBtn = document.getElementById('btn-close-install-modal');
 
-    window.addEventListener('beforeinstallprompt', (e) => {
+    window.addEventListener('beforeinstallprompt', function (e) {
       e.preventDefault();
       deferredInstallPrompt = e;
     });
 
-    document.querySelectorAll('.js-install-trigger').forEach((btn) => {
-      btn.addEventListener('click', async () => {
+    document.querySelectorAll('.js-install-trigger').forEach(function (btn) {
+      btn.addEventListener('click', function () {
         if (deferredInstallPrompt) {
           deferredInstallPrompt.prompt();
-          const { outcome } = await deferredInstallPrompt.userChoice;
-          if (outcome === 'accepted') {
-            deferredInstallPrompt = null;
-          }
+          deferredInstallPrompt.userChoice.then(function (choice) {
+            if (choice.outcome === 'accepted') deferredInstallPrompt = null;
+          });
         } else if (installModal) {
           installModal.classList.add('open');
         }
@@ -1804,83 +1799,88 @@
     });
 
     if (closeModalBtn && installModal) {
-      closeModalBtn.addEventListener('click', () => {
+      closeModalBtn.addEventListener('click', function () {
         installModal.classList.remove('open');
       });
-
-      installModal.addEventListener('click', (e) => {
-        if (e.target === installModal) {
-          installModal.classList.remove('open');
-        }
+      installModal.addEventListener('click', function (e) {
+        if (e.target === installModal) installModal.classList.remove('open');
       });
     }
 
     if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('sw.js').catch(() => {});
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('sw.js').catch(function () {});
       });
     }
 
-   // 4. CARICAMENTO VIDEO DEI CAROSELLI DA YOUTUBE
-    const YOUTUBE_CHANNEL_ID = 'UCPbX4AsXzcbJ-g8JUSfAmzg';
-    const DOC_KEYWORDS = ['documentario', 'docufilm', 'storia', 'format', 'speciale', 'racconto', 'viaggio', 'cultura', 'borgo'];
+    // 4. CARICAMENTO VIDEO DEI CAROSELLI DA YOUTUBE
+    var YOUTUBE_CHANNEL_ID = 'UCPbX4AsXzcbJ-g8JUSfAmzg';
+    var DOC_KEYWORDS = ['documentario', 'docufilm', 'storia', 'format', 'speciale', 'racconto', 'viaggio', 'cultura', 'borgo'];
 
-    const FALLBACK_VIDEOS = [
+    var FALLBACK_VIDEOS = [
       { id: 'c_j6t3D3k70', title: 'Documentario speciale dal territorio calabrese — Esaro TV', cat: 'Documentario' },
       { id: 'fFV8R-hx8s4', title: 'Esaro TV Diretta 24/7 — Programmazione continua', cat: 'Social TV' }
     ];
 
     function extractYouTubeId(urlOrGuid) {
       if (!urlOrGuid) return '';
-      const clean = String(urlOrGuid).replace('yt:video:', '').trim();
+      var clean = String(urlOrGuid).replace('yt:video:', '').trim();
       if (/^[a-zA-Z0-9_-]{11}$/.test(clean)) return clean;
-      const match = clean.match(/(?:v=|\/shorts\/|\/live\/|\/embed\/|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+      var match = clean.match(/(?:v=|\/shorts\/|\/live\/|\/embed\/|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
       return match ? match[1] : '';
     }
 
     function renderVideoCards(containerId, items) {
-      const container = document.getElementById(containerId);
+      var container = document.getElementById(containerId);
       if (!container) return;
-      container.innerHTML = items.map(v => `
-        <a href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener" class="video-card">
-          <div class="thumb-box">
-            <img src="https://i.ytimg.com/vi/${v.id}/mqdefault.jpg" onerror="this.onerror=null; this.src='anteprima-social.jpg';" alt="${v.title}" loading="lazy">
-            <span class="cat-tag">${v.cat}</span>
-            <div class="play-overlay"><div class="play-circle">▶</div></div>
-          </div>
-          <div class="video-info">
-            <h3>${v.title}</h3>
-            <span class="video-meta">Guarda su Esaro TV ↗</span>
-          </div>
-        </a>
-      `).join('');
+      container.innerHTML = items.map(function (v) {
+        return '<a href="https://www.youtube.com/watch?v=' + v.id + '" target="_blank" rel="noopener" class="video-card">' +
+          '<div class="thumb-box">' +
+            '<img src="https://i.ytimg.com/vi/' + v.id + '/mqdefault.jpg" onerror="this.onerror=null; this.src=\'anteprima-social.jpg\';" alt="' + v.title + '" loading="lazy">' +
+            '<span class="cat-tag">' + v.cat + '</span>' +
+            '<div class="play-overlay"><div class="play-circle">▶</div></div>' +
+          '</div>' +
+          '<div class="video-info">' +
+            '<h3>' + v.title + '</h3>' +
+            '<span class="video-meta">Guarda su Esaro TV ↗</span>' +
+          '</div>' +
+        '</a>';
+      }).join('');
     }
 
     async function fetchRssItems(rssUrl) {
       try {
-        const res1 = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rssUrl)}`);
-        const data1 = await res1.json();
+        var res1 = await fetch('https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(rssUrl));
+        var data1 = await res1.json();
         if (data1.status === 'ok' && data1.items && data1.items.length > 0) {
           return data1.items;
         }
       } catch (e) {}
 
       try {
-        const res2 = await fetch(`https://api.allorigins.win/get?url=${encodeURIComponent(rssUrl)}`);
-        const data2 = await res2.json();
+        var res2 = await fetch('https://api.allorigins.win/get?url=' + encodeURIComponent(rssUrl));
+        var data2 = await res2.json();
         if (data2 && data2.contents) {
-          const parser = new DOMParser();
-          const xml = parser.parseFromString(data2.contents, 'text/xml');
-          const entries = Array.from(xml.querySelectorAll('entry, item'));
-          return entries.map(el => {
-            const title = el.querySelector('title')?.textContent || '';
-            const linkEl = el.querySelector('link');
-            const link = linkEl?.getAttribute('href') || linkEl?.textContent || '';
-            const guid = el.querySelector('id, guid')?.textContent || '';
-            const pubDate = el.querySelector('published, pubDate')?.textContent || '';
-            const description = el.querySelector('description, summary, content')?.textContent || '';
-            const mediaThumb = el.getElementsByTagNameNS('*', 'thumbnail')[0]?.getAttribute('url') || '';
-            return { title, link, guid, pubDate, description, content: description, thumbnail: mediaThumb };
+          var parser = new DOMParser();
+          var xml = parser.parseFromString(data2.contents, 'text/xml');
+          var entries = Array.from(xml.querySelectorAll('entry, item'));
+          return entries.map(function (el) {
+            var titleEl = el.querySelector('title');
+            var linkEl = el.querySelector('link');
+            var guidEl = el.querySelector('id, guid');
+            var dateEl = el.querySelector('published, pubDate');
+            var descEl = el.querySelector('description, summary, content');
+            var thumbEl = el.getElementsByTagNameNS('*', 'thumbnail')[0];
+            var descText = descEl ? descEl.textContent : '';
+            return {
+              title: titleEl ? titleEl.textContent : '',
+              link: linkEl ? (linkEl.getAttribute('href') || linkEl.textContent) : '',
+              guid: guidEl ? guidEl.textContent : '',
+              pubDate: dateEl ? dateEl.textContent : '',
+              description: descText,
+              content: descText,
+              thumbnail: thumbEl ? thumbEl.getAttribute('url') : ''
+            };
           });
         }
       } catch (e) {}
@@ -1889,30 +1889,32 @@
     }
 
     async function loadYouTubeCarousels() {
-      const ytFeed = `https://www.youtube.com/feeds/videos.xml?channel_id=${YOUTUBE_CHANNEL_ID}`;
-      const items = await fetchRssItems(ytFeed);
+      var ytFeed = 'https://www.youtube.com/feeds/videos.xml?channel_id=' + YOUTUBE_CHANNEL_ID;
+      var items = await fetchRssItems(ytFeed);
 
       if (items.length > 0) {
-        const allVideos = items.map(item => {
-          const vidId = extractYouTubeId(item.guid) || extractYouTubeId(item.link);
+        var allVideos = items.map(function (item) {
+          var vidId = extractYouTubeId(item.guid) || extractYouTubeId(item.link);
           return { id: vidId, title: item.title };
-        }).filter(v => v.id && v.id !== 'fFV8R-hx8s4');
+        }).filter(function (v) {
+          return v.id && v.id !== 'fFV8R-hx8s4';
+        });
 
         if (allVideos.length > 0) {
-          const docs = [];
-          const news = [];
+          var docs = [];
+          var news = [];
 
-          allVideos.forEach(v => {
-            const lower = (v.title || '').toLowerCase();
-            if (DOC_KEYWORDS.some(k => lower.includes(k))) {
-              docs.push({ ...v, cat: 'Documentario' });
+          allVideos.forEach(function (v) {
+            var lower = (v.title || '').toLowerCase();
+            if (DOC_KEYWORDS.some(function (k) { return lower.indexOf(k) !== -1; })) {
+              docs.push({ id: v.id, title: v.title, cat: 'Documentario' });
             } else {
-              news.push({ ...v, cat: 'Attualità' });
+              news.push({ id: v.id, title: v.title, cat: 'Attualità' });
             }
           });
 
-          renderVideoCards('carousel-documentari', docs.length >= 1 ? docs : allVideos.slice(0, 8).map(v => ({ ...v, cat: 'Format TV' })));
-          renderVideoCards('carousel-attualita', news.length >= 1 ? news : allVideos.slice(0, 8).map(v => ({ ...v, cat: 'Videoservizio' })));
+          renderVideoCards('carousel-documentari', docs.length >= 1 ? docs : allVideos.slice(0, 8).map(function (v) { return { id: v.id, title: v.title, cat: 'Format TV' }; }));
+          renderVideoCards('carousel-attualita', news.length >= 1 ? news : allVideos.slice(0, 8).map(function (v) { return { id: v.id, title: v.title, cat: 'Videoservizio' }; }));
           return;
         }
       }
@@ -1921,42 +1923,40 @@
       renderVideoCards('carousel-attualita', FALLBACK_VIDEOS);
     }
 
-    // 5. CARICAMENTO ARTICOLI DA SUBSTACK (CON ABBINAMENTO DIRETTO VIDEO YOUTUBE)
-    const SUBSTACK_VIDEO_COVERS = [
+    // 5. CARICAMENTO ARTICOLI DA SUBSTACK
+    var SUBSTACK_VIDEO_COVERS = [
       { keyword: 'agricoltori e autotrasportatori', ytId: 'c_j6t3D3k70' },
       { keyword: 'san lorenzo del vallo', ytId: '' },
       { keyword: 'research, la danza contemporanea', ytId: '' }
     ];
 
     function extractArticleImage(item) {
-      const titleLower = (item.title || '').toLowerCase();
+      var titleLower = (item.title || '').toLowerCase();
 
-      // 1. Controlla prima se c'è un abbinamento manuale diretto titolo -> video YouTube
-      for (const entry of SUBSTACK_VIDEO_COVERS) {
-        if (entry.ytId && titleLower.includes(entry.keyword)) {
-          return `https://i.ytimg.com/vi/${entry.ytId}/mqdefault.jpg`;
+      for (var i = 0; i < SUBSTACK_VIDEO_COVERS.length; i++) {
+        var entry = SUBSTACK_VIDEO_COVERS[i];
+        if (entry.ytId && titleLower.indexOf(entry.keyword) !== -1) {
+          return 'https://i.ytimg.com/vi/' + entry.ytId + '/mqdefault.jpg';
         }
       }
 
-      // 2. Cerca eventuale video YouTube nel testo/HTML dell'articolo Substack
-      const rawHtml = (item.content || '') + ' ' + (item.description || '') + ' ' + JSON.stringify(item);
-      const decodedHtml = rawHtml
+      var rawHtml = (item.content || '') + ' ' + (item.description || '') + ' ' + JSON.stringify(item);
+      var decodedHtml = rawHtml
         .replace(/&quot;/g, '"')
         .replace(/&#34;/g, '"')
         .replace(/&amp;/g, '&')
         .replace(/\\\//g, '/');
 
-      const ytMatch = decodedHtml.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/|live\/|v\/)|youtu\.be\/|"videoId"\s*:\s*")([a-zA-Z0-9_-]{11})/i);
+      var ytMatch = decodedHtml.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/|live\/|v\/)|youtu\.be\/|"videoId"\s*:\s*")([a-zA-Z0-9_-]{11})/i);
       if (ytMatch && ytMatch[1]) {
-        return `https://i.ytimg.com/vi/${ytMatch[1]}/mqdefault.jpg`;
+        return 'https://i.ytimg.com/vi/' + ytMatch[1] + '/mqdefault.jpg';
       }
 
-      // 3. Usa la thumbnail ufficiale del post Substack o la prima immagine interna
-      if (item.thumbnail && item.thumbnail.startsWith('http')) return item.thumbnail;
-      if (item.enclosure && item.enclosure.link && item.enclosure.link.startsWith('http')) return item.enclosure.link;
+      if (item.thumbnail && item.thumbnail.indexOf('http') === 0) return item.thumbnail;
+      if (item.enclosure && item.enclosure.link && item.enclosure.link.indexOf('http') === 0) return item.enclosure.link;
 
-      const imgMatch = decodedHtml.match(/<img[^>]+src=["']([^"']+)["']/i);
-      if (imgMatch && imgMatch[1] && imgMatch[1].startsWith('http')) {
+      var imgMatch = decodedHtml.match(/<img[^>]+src=["']([^"']+)["']/i);
+      if (imgMatch && imgMatch[1] && imgMatch[1].indexOf('http') === 0) {
         return imgMatch[1];
       }
 
@@ -1964,42 +1964,41 @@
     }
 
     async function loadSubstackFeed() {
-      const feedContainer = document.getElementById('substack-feed');
+      var feedContainer = document.getElementById('substack-feed');
       if (!feedContainer) return;
-      const substackRss = 'https://calabriaterramia.substack.com/feed';
-      const items = await fetchRssItems(substackRss);
+      var substackRss = 'https://calabriaterramia.substack.com/feed';
+      var items = await fetchRssItems(substackRss);
 
       function renderArticles(list) {
-        feedContainer.innerHTML = list.map(art => `
-          <article class="article-card">
-            <a href="${art.link}" target="_blank" rel="noopener" class="article-thumb" title="${art.title}">
-              <img src="${art.image}" onerror="this.onerror=null; this.src='anteprima-social.jpg';" alt="${art.title}" loading="lazy">
-            </a>
-            <div class="article-body">
-              <div>
-                <div class="article-date">${art.date}</div>
-                <h3><a href="${art.link}" target="_blank" rel="noopener">${art.title}</a></h3>
-                <p class="article-excerpt">${art.excerpt}</p>
-              </div>
-              <a href="${art.link}" target="_blank" rel="noopener" class="read-link">Leggi su Substack →</a>
-            </div>
-          </article>
-        `).join('');
+        feedContainer.innerHTML = list.map(function (art) {
+          return '<article class="article-card">' +
+            '<a href="' + art.link + '" target="_blank" rel="noopener" class="article-thumb" title="' + art.title + '">' +
+              '<img src="' + art.image + '" onerror="this.onerror=null; this.src=\'anteprima-social.jpg\';" alt="' + art.title + '" loading="lazy">' +
+            '</a>' +
+            '<div class="article-body">' +
+              '<div>' +
+                '<div class="article-date">' + art.date + '</div>' +
+                '<h3><a href="' + art.link + '" target="_blank" rel="noopener">' + art.title + '</a></h3>' +
+                '<p class="article-excerpt">' + art.excerpt + '</p>' +
+              '</div>' +
+              '<a href="' + art.link + '" target="_blank" rel="noopener" class="read-link">Leggi su Substack →</a>' +
+            '</div>' +
+          '</article>';
+        }).join('');
       }
 
       if (items.length > 0) {
-        const articles = items.slice(0, 6).map(item => {
-          const cleanText = (item.description || '').replace(/<[^>]*>?/gm, '').trim();
-          const pubDate = item.pubDate
+        var articles = items.slice(0, 6).map(function (item) {
+          var cleanText = (item.description || '').replace(/<[^>]*>?/gm, '').trim();
+          var pubDate = item.pubDate
             ? new Date(item.pubDate).toLocaleDateString('it-IT', { day: '2-digit', month: 'long', year: 'numeric' })
             : 'Substack • Calabria Terra Mia';
-          const coverImg = extractArticleImage(item);
           return {
             title: item.title,
             date: pubDate,
             excerpt: cleanText.substring(0, 145) + (cleanText.length > 145 ? '...' : ''),
             link: item.link,
-            image: coverImg
+            image: extractArticleImage(item)
           };
         });
         renderArticles(articles);
@@ -2019,21 +2018,21 @@
 
     // 6. AGGIORNAMENTO AUTOMATICO ID DIRETTA LIVE DA FEED CANALE
     async function autoUpdateLiveStream() {
-      const iframe = document.getElementById('yt-live-iframe');
+      var iframe = document.getElementById('yt-live-iframe');
       if (!iframe) return;
 
-      const ytFeed = `https://www.youtube.com/feeds/videos.xml?channel_id=${YOUTUBE_CHANNEL_ID}`;
-      const items = await fetchRssItems(ytFeed);
+      var ytFeed = 'https://www.youtube.com/feeds/videos.xml?channel_id=' + YOUTUBE_CHANNEL_ID;
+      var items = await fetchRssItems(ytFeed);
 
       if (items.length > 0) {
-        const liveItem = items.find(item => {
-          const t = (item.title || '').toLowerCase();
-          return t.includes('diretta') || t.includes('live') || t.includes('24/7');
+        var liveItem = items.find(function (item) {
+          var t = (item.title || '').toLowerCase();
+          return t.indexOf('diretta') !== -1 || t.indexOf('live') !== -1 || t.indexOf('24/7') !== -1;
         }) || items[0];
 
-        const newId = extractYouTubeId(liveItem.guid) || extractYouTubeId(liveItem.link);
-        if (newId && !iframe.src.includes(newId)) {
-          iframe.src = `https://www.youtube.com/embed/${newId}?autoplay=1&mute=1&rel=0`;
+        var newId = extractYouTubeId(liveItem.guid) || extractYouTubeId(liveItem.link);
+        if (newId && iframe.src.indexOf(newId) === -1) {
+          iframe.src = 'https://www.youtube.com/embed/' + newId + '?autoplay=1&mute=1&rel=0';
         }
       }
     }
@@ -2042,5 +2041,3 @@
     loadSubstackFeed();
     autoUpdateLiveStream();
   </script>
-</body>
-</html>
