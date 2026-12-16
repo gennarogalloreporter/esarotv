@@ -1696,6 +1696,7 @@
   </footer>
 
   <script>
+   <script>
     // 1. NAVIGAZIONE TRA LE 4 PAGINE DEL PORTALE
     function showPage(pageId) {
       var pages = ['home', 'chi-siamo', 'servizi', 'contatti'];
@@ -1752,24 +1753,30 @@
       var btnManage = document.getElementById('btn-manage-cookies');
       var consentKey = 'esarotv_cookie_consent_v1';
 
-      if (!localStorage.getItem(consentKey)) {
+      if (banner && !localStorage.getItem(consentKey)) {
         banner.classList.add('show');
       }
 
-      btnAccept.addEventListener('click', function () {
-        localStorage.setItem(consentKey, 'all');
-        banner.classList.remove('show');
-      });
+      if (btnAccept) {
+        btnAccept.addEventListener('click', function () {
+          localStorage.setItem(consentKey, 'all');
+          banner.classList.remove('show');
+        });
+      }
 
-      btnReject.addEventListener('click', function () {
-        localStorage.setItem(consentKey, 'technical');
-        banner.classList.remove('show');
-      });
+      if (btnReject) {
+        btnReject.addEventListener('click', function () {
+          localStorage.setItem(consentKey, 'technical');
+          banner.classList.remove('show');
+        });
+      }
 
-      btnManage.addEventListener('click', function (e) {
-        e.preventDefault();
-        banner.classList.add('show');
-      });
+      if (btnManage) {
+        btnManage.addEventListener('click', function (e) {
+          e.preventDefault();
+          banner.classList.add('show');
+        });
+      }
     })();
 
     // 3. INSTALLAZIONE APP MOBILE (PWA)
@@ -1790,21 +1797,23 @@
           if (outcome === 'accepted') {
             deferredInstallPrompt = null;
           }
-        } else {
+        } else if (installModal) {
           installModal.classList.add('open');
         }
       });
     });
 
-    closeModalBtn.addEventListener('click', () => {
-      installModal.classList.remove('open');
-    });
-
-    installModal.addEventListener('click', (e) => {
-      if (e.target === installModal) {
+    if (closeModalBtn && installModal) {
+      closeModalBtn.addEventListener('click', () => {
         installModal.classList.remove('open');
-      }
-    });
+      });
+
+      installModal.addEventListener('click', (e) => {
+        if (e.target === installModal) {
+          installModal.classList.remove('open');
+        }
+      });
+    }
 
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
@@ -1812,7 +1821,7 @@
       });
     }
 
-// 4. CARICAMENTO VIDEO DEI CAROSELLI DA YOUTUBE
+    // 4. CARICAMENTO VIDEO DEI CAROSELLI DA YOUTUBE
     const YOUTUBE_CHANNEL_ID = 'UCPbX4AsXzcbJ-g8JUSfAmzg';
     const DOC_KEYWORDS = ['documentario', 'docufilm', 'storia', 'format', 'speciale', 'racconto', 'viaggio', 'cultura', 'borgo'];
 
@@ -1848,7 +1857,6 @@
     }
 
     async function fetchRssItems(rssUrl) {
-      // Tentativo 1: rss2json
       try {
         const res1 = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rssUrl)}`);
         const data1 = await res1.json();
@@ -1857,7 +1865,6 @@
         }
       } catch (e) {}
 
-      // Tentativo 2 (riserva): lettura diretta XML tramite allorigins
       try {
         const res2 = await fetch(`https://api.allorigins.win/get?url=${encodeURIComponent(rssUrl)}`);
         const data2 = await res2.json();
@@ -1873,7 +1880,7 @@
             const pubDate = el.querySelector('published, pubDate')?.textContent || '';
             const description = el.querySelector('description, summary, content')?.textContent || '';
             const mediaThumb = el.getElementsByTagNameNS('*', 'thumbnail')[0]?.getAttribute('url') || '';
-            return { title, link, guid, pubDate, description, thumbnail: mediaThumb };
+            return { title, link, guid, pubDate, description, content: description, thumbnail: mediaThumb };
           });
         }
       } catch (e) {}
@@ -1889,14 +1896,18 @@
         const allVideos = items.map(item => {
           const vidId = extractYouTubeId(item.guid) || extractYouTubeId(item.link);
           return { id: vidId, title: item.title };
-        }).filter(v => v.id && v.id !== 'fFV8R-hx8s4'); // Esclude la diretta 24/7 dai caroselli on-demand
+        }).filter(v => {
+          if (!v.id || v.id === 'fFV8R-hx8s4') return false;
+          const t = (v.title || '').toLowerCase();
+          return !t.includes('diretta 24/7') && !t.includes('diretta esaro web tv');
+        });
 
         if (allVideos.length > 0) {
           const docs = [];
           const news = [];
 
           allVideos.forEach(v => {
-            const lower = v.title.toLowerCase();
+            const lower = (v.title || '').toLowerCase();
             if (DOC_KEYWORDS.some(k => lower.includes(k))) {
               docs.push({ ...v, cat: 'Documentario' });
             } else {
@@ -1916,11 +1927,7 @@
 
     // 5. CARICAMENTO ARTICOLI DA SUBSTACK (CON RILEVAMENTO AUTOMATICO MINIATURE YOUTUBE)
     function extractArticleImage(item) {
-      if (item.thumbnail && item.thumbnail.startsWith('http') && !item.thumbnail.includes('substack-post-media.s3.amazonaws.com/public/images/')) {
-        // Usa thumbnail solo se non è un'icona generica
-      }
       const rawHtml = (item.content || '') + ' ' + (item.description || '');
-      // Decodifica eventuali entità HTML (&quot;, &amp;, ecc.) usate da Substack negli embed
       const decodedHtml = rawHtml
         .replace(/&quot;/g, '"')
         .replace(/&#34;/g, '"')
@@ -1945,6 +1952,76 @@
       return 'anteprima-social.jpg';
     }
 
+    async function loadSubstackFeed() {
+      const feedContainer = document.getElementById('substack-feed');
+      if (!feedContainer) return;
+      const substackRss = 'https://calabriaterramia.substack.com/feed';
+      const items = await fetchRssItems(substackRss);
+
+      const fallbackArticles = [
+        {
+          title: 'Cronache, storie e racconti della nostra terra su Calabria Terra Mia',
+          date: 'Editoriale • Substack',
+          excerpt: 'Approfondimenti giornalistici, inchieste sul territorio calabrese e riflessioni culturali a cura di Gennaro Gallo.',
+          link: 'https://substack.com/@calabriaterramia',
+          image: 'anteprima-social.jpg'
+        },
+        {
+          title: 'Cultura, tradizioni e memoria storica della Valle dell’Esaro',
+          date: 'Territorio • Substack',
+          excerpt: 'Un viaggio tra i borghi, le radici popolari e le eccellenze della Calabria raccontate con sguardo autentico.',
+          link: 'https://substack.com/@calabriaterramia',
+          image: 'Banner sito esarotv.jpg'
+        },
+        {
+          title: 'Docufilm, eventi e impegno civile: dietro le quinte di Esaro TV',
+          date: 'Produzioni • Substack',
+          excerpt: 'I retroscena delle produzioni audiovisive, gli incontri con i protagonisti e le storie che meritano di essere raccontate.',
+          link: 'https://substack.com/@calabriaterramia',
+          image: 'banner-mio-ridotto.jpg'
+        }
+      ];
+
+      function renderArticles(list) {
+        feedContainer.innerHTML = list.map(art => `
+          <article class="article-card">
+            <a href="${art.link}" target="_blank" rel="noopener" class="article-thumb" title="${art.title}">
+              <img src="${art.image}" onerror="this.onerror=null; this.src='anteprima-social.jpg';" alt="${art.title}" loading="lazy">
+            </a>
+            <div class="article-body">
+              <div>
+                <div class="article-date">${art.date}</div>
+                <h3><a href="${art.link}" target="_blank" rel="noopener">${art.title}</a></h3>
+                <p class="article-excerpt">${art.excerpt}</p>
+              </div>
+              <a href="${art.link}" target="_blank" rel="noopener" class="read-link">Leggi su Substack →</a>
+            </div>
+          </article>
+        `).join('');
+      }
+
+      if (items.length > 0) {
+        const articles = items.slice(0, 6).map(item => {
+          const cleanText = (item.description || '').replace(/<[^>]*>?/gm, '').trim();
+          const pubDate = item.pubDate
+            ? new Date(item.pubDate).toLocaleDateString('it-IT', { day: '2-digit', month: 'long', year: 'numeric' })
+            : 'Substack • Calabria Terra Mia';
+          const coverImg = extractArticleImage(item);
+          return {
+            title: item.title,
+            date: pubDate,
+            excerpt: cleanText.substring(0, 145) + (cleanText.length > 145 ? '...' : ''),
+            link: item.link,
+            image: coverImg
+          };
+        });
+        renderArticles(articles);
+        return;
+      }
+
+      renderArticles(fallbackArticles);
+    }
+
     // 6. AGGIORNAMENTO AUTOMATICO ID DIRETTA LIVE DA FEED CANALE
     async function autoUpdateLiveStream() {
       const iframe = document.getElementById('yt-live-iframe');
@@ -1965,14 +2042,7 @@
         }
       }
     }
-const allVideos = items.map(item => {
-          const vidId = extractYouTubeId(item.guid) || extractYouTubeId(item.link);
-          return { id: vidId, title: item.title };
-        }).filter(v => {
-          if (!v.id || v.id === 'fFV8R-hx8s4') return false;
-          const t = v.title.toLowerCase();
-          return !t.includes('diretta 24/7') && !t.includes('diretta esaro web tv');
-        });
+
     loadYouTubeCarousels();
     loadSubstackFeed();
     autoUpdateLiveStream();
