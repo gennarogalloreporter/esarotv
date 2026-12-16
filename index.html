@@ -1813,9 +1813,10 @@
       });
     }
 
-    // 4. CARICAMENTO VIDEO DEI CAROSELLI DA YOUTUBE
+    // 4. CARICAMENTO VIDEO DEI CAROSELLI DA PLAYLIST YOUTUBE DEDICATE
     var YOUTUBE_CHANNEL_ID = 'UCPbX4AsXzcbJ-g8JUSfAmzg';
-    var DOC_KEYWORDS = ['documentario', 'docufilm', 'storia', 'format', 'speciale', 'racconto', 'viaggio', 'cultura', 'borgo'];
+    var PLAYLIST_DOCUMENTARI_ID = 'PLY6-e6PfyDkI';
+    var PLAYLIST_ATTUALITA_ID = 'PLDMZ8jsMDz40';
 
     var FALLBACK_VIDEOS = [
       { id: 'c_j6t3D3k70', title: 'Documentario speciale dal territorio calabrese — Esaro TV', cat: 'Documentario' },
@@ -1888,41 +1889,33 @@
       return [];
     }
 
-    async function loadYouTubeCarousels() {
-      var ytFeed = 'https://www.youtube.com/feeds/videos.xml?channel_id=' + YOUTUBE_CHANNEL_ID;
-      var items = await fetchRssItems(ytFeed);
+    async function loadPlaylistIntoCarousel(playlistId, containerId, categoryLabel) {
+      var feedUrl = 'https://www.youtube.com/feeds/videos.xml?playlist_id=' + playlistId;
+      var items = await fetchRssItems(feedUrl);
 
       if (items.length > 0) {
-        var allVideos = items.map(function (item) {
+        var videos = items.map(function (item) {
           var vidId = extractYouTubeId(item.guid) || extractYouTubeId(item.link);
-          return { id: vidId, title: item.title };
+          return { id: vidId, title: item.title, cat: categoryLabel };
         }).filter(function (v) {
-          return v.id && v.id !== 'fFV8R-hx8s4';
+          return v.id;
         });
 
-        if (allVideos.length > 0) {
-          var docs = [];
-          var news = [];
-
-          allVideos.forEach(function (v) {
-            var lower = (v.title || '').toLowerCase();
-            if (DOC_KEYWORDS.some(function (k) { return lower.indexOf(k) !== -1; })) {
-              docs.push({ id: v.id, title: v.title, cat: 'Documentario' });
-            } else {
-              news.push({ id: v.id, title: v.title, cat: 'Attualità' });
-            }
-          });
-
-          renderVideoCards('carousel-documentari', docs.length >= 1 ? docs : allVideos.slice(0, 8).map(function (v) { return { id: v.id, title: v.title, cat: 'Format TV' }; }));
-          renderVideoCards('carousel-attualita', news.length >= 1 ? news : allVideos.slice(0, 8).map(function (v) { return { id: v.id, title: v.title, cat: 'Videoservizio' }; }));
+        if (videos.length > 0) {
+          renderVideoCards(containerId, videos);
           return;
         }
       }
 
-      renderVideoCards('carousel-documentari', FALLBACK_VIDEOS);
-      renderVideoCards('carousel-attualita', FALLBACK_VIDEOS);
+      renderVideoCards(containerId, FALLBACK_VIDEOS);
     }
 
+    async function loadYouTubeCarousels() {
+      await Promise.all([
+        loadPlaylistIntoCarousel(PLAYLIST_DOCUMENTARI_ID, 'carousel-documentari', 'Documentario'),
+        loadPlaylistIntoCarousel(PLAYLIST_ATTUALITA_ID, 'carousel-attualita', 'Attualità')
+      ]);
+    }
     // 5. CARICAMENTO ARTICOLI DA SUBSTACK
     var SUBSTACK_VIDEO_COVERS = [
       { keyword: 'agricoltori e autotrasportatori', ytId: 'c_j6t3D3k70' },
