@@ -1849,55 +1849,69 @@
       }).join('');
     }
 
-    async function fetchRssItems(rssUrl) {
-      var cacheBuster = Math.floor(Date.now() / 30000);
+async function fetchRssItems(rssUrl) {
+      var cacheBuster = Date.now();
       var separator = rssUrl.indexOf('?') !== -1 ? '&' : '?';
       var freshRssUrl = rssUrl + separator + '_cb=' + cacheBuster;
 
-      // Tentativo 1: lettura diretta XML con bypass cache
-      try {
-        var resDirect = await fetch('https://api.allorigins.win/get?url=' + encodeURIComponent(freshRssUrl) + '&disableCache=true');
-        var dataDirect = await resDirect.json();
-        if (dataDirect && dataDirect.contents) {
-          var parser = new DOMParser();
-          var xml = parser.parseFromString(dataDirect.contents, 'text/xml');
-          var entries = Array.from(xml.querySelectorAll('entry, item'));
-          if (entries.length > 0) {
-            return entries.map(function (el) {
-              var titleEl = el.querySelector('title');
-              var linkEl = el.querySelector('link');
-              var guidEl = el.querySelector('id, guid');
-              var dateEl = el.querySelector('published, pubDate');
-              var descEl = el.querySelector('description, summary');
-              var encodedEl = el.getElementsByTagNameNS('*', 'encoded')[0] || el.querySelector('content');
-              var thumbEl = el.getElementsByTagNameNS('*', 'thumbnail')[0] || el.getElementsByTagNameNS('*', 'content')[0];
-              var enclosureEl = el.querySelector('enclosure');
+      function parseXmlString(xmlText) {
+        if (!xmlText) return [];
+        var parser = new DOMParser();
+        var xml = parser.parseFromString(xmlText, 'text/xml');
+        var entries = Array.from(xml.querySelectorAll('entry, item'));
+        return entries.map(function (el) {
+          var titleEl = el.querySelector('title');
+          var linkEl = el.querySelector('link');
+          var guidEl = el.querySelector('id, guid');
+          var dateEl = el.querySelector('published, pubDate');
+          var descEl = el.querySelector('description, summary');
+          var encodedEl = el.getElementsByTagNameNS('*', 'encoded')[0] || el.querySelector('content');
+          var thumbEl = el.getElementsByTagNameNS('*', 'thumbnail')[0] || el.getElementsByTagNameNS('*', 'content')[0];
+          var enclosureEl = el.querySelector('enclosure');
 
-              var descText = descEl ? descEl.textContent : '';
-              var fullContent = encodedEl ? encodedEl.textContent : descText;
-              var thumbUrl = '';
-              if (enclosureEl && enclosureEl.getAttribute('url')) {
-                thumbUrl = enclosureEl.getAttribute('url');
-              } else if (thumbEl && thumbEl.getAttribute('url')) {
-                thumbUrl = thumbEl.getAttribute('url');
-              }
-
-              return {
-                title: titleEl ? titleEl.textContent : '',
-                link: linkEl ? (linkEl.getAttribute('href') || linkEl.textContent) : '',
-                guid: guidEl ? guidEl.textContent : '',
-                pubDate: dateEl ? dateEl.textContent : '',
-                description: descText,
-                content: fullContent,
-                rawXml: el.innerHTML || '',
-                thumbnail: thumbUrl
-              };
-            });
+          var descText = descEl ? descEl.textContent : '';
+          var fullContent = encodedEl ? encodedEl.textContent : descText;
+          var thumbUrl = '';
+          if (enclosureEl && enclosureEl.getAttribute('url')) {
+            thumbUrl = enclosureEl.getAttribute('url');
+          } else if (thumbEl && thumbEl.getAttribute('url')) {
+            thumbUrl = thumbEl.getAttribute('url');
           }
+
+          return {
+            title: titleEl ? titleEl.textContent : '',
+            link: linkEl ? (linkEl.getAttribute('href') || linkEl.textContent) : '',
+            guid: guidEl ? guidEl.textContent : '',
+            pubDate: dateEl ? dateEl.textContent : '',
+            description: descText,
+            content: fullContent,
+            rawXml: el.innerHTML || '',
+            thumbnail: thumbUrl
+          };
+        });
+      }
+
+      // Tentativo 1: corsproxy.io diretto con timestamp al millisecondo
+      try {
+        var resProxy1 = await fetch('https://corsproxy.io/?' + encodeURIComponent(freshRssUrl), { cache: 'no-store' });
+        if (resProxy1.ok) {
+          var text1 = await resProxy1.text();
+          var parsed1 = parseXmlString(text1);
+          if (parsed1.length > 0) return parsed1;
         }
       } catch (e) {}
 
-      // Tentativo 2 (riserva): rss2json
+      // Tentativo 2: allorigins /raw senza cache
+      try {
+        var resProxy2 = await fetch('https://api.allorigins.win/raw?url=' + encodeURIComponent(freshRssUrl), { cache: 'no-store' });
+        if (resProxy2.ok) {
+          var text2 = await resProxy2.text();
+          var parsed2 = parseXmlString(text2);
+          if (parsed2.length > 0) return parsed2;
+        }
+      } catch (e) {}
+
+      // Tentativo 3 (riserva): rss2json
       try {
         var resFallback = await fetch('https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(rssUrl));
         var dataFallback = await resFallback.json();
@@ -1908,8 +1922,6 @@
 
       return [];
     }
-
-    async function loadPlaylistIntoCarousel(playlistId, containerId, categoryLabel) {
       var feedUrl = 'https://www.youtube.com/feeds/videos.xml?playlist_id=' + playlistId;
       var items = await fetchRssItems(feedUrl);
 
