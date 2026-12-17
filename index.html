@@ -1849,7 +1849,7 @@
       }).join('');
     }
 
-async function fetchRssItems(rssUrl) {
+    async function fetchRssItems(rssUrl) {
       var cacheBuster = Date.now();
       var separator = rssUrl.indexOf('?') !== -1 ? '&' : '?';
       var freshRssUrl = rssUrl + separator + '_cb=' + cacheBuster;
@@ -1891,7 +1891,7 @@ async function fetchRssItems(rssUrl) {
         });
       }
 
-      // Tentativo 1: corsproxy.io diretto con timestamp al millisecondo
+      // Tentativo 1: corsproxy.io diretto senza cache
       try {
         var resProxy1 = await fetch('https://corsproxy.io/?' + encodeURIComponent(freshRssUrl), { cache: 'no-store' });
         if (resProxy1.ok) {
@@ -1922,6 +1922,8 @@ async function fetchRssItems(rssUrl) {
 
       return [];
     }
+
+    async function loadPlaylistIntoCarousel(playlistId, containerId, categoryLabel) {
       var feedUrl = 'https://www.youtube.com/feeds/videos.xml?playlist_id=' + playlistId;
       var items = await fetchRssItems(feedUrl);
 
@@ -2016,7 +2018,6 @@ async function fetchRssItems(rssUrl) {
       return 'anteprima-social.jpg';
     }
 
-    // Recupera in automatico la copertina reale dalla pagina web dell'articolo se manca nell'RSS
     async function resolveMissingArticleCover(articleUrl, imgElementId) {
       try {
         var res = await fetch('https://api.allorigins.win/get?url=' + encodeURIComponent(articleUrl));
