@@ -923,6 +923,30 @@
       .footer-top { flex-direction: column; gap: 14px; }
       .page-hero-banner h1 { font-size: 1.5rem; }
     }
+    /* Elimina le bande bianche sopra e sotto i banner su mobile */
+.ad-banner,
+.ad-card,
+.promo-banner,
+.sponsor-banner,
+.vetrina-grid a,
+.vetrina-grid > div {
+  height: auto !important;
+  min-height: 0 !important;
+  background: transparent !important;
+  padding: 0 !important;
+  overflow: hidden;
+}
+
+.ad-banner img,
+.ad-card img,
+.promo-banner img,
+.sponsor-banner img,
+.vetrina-grid img {
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  object-fit: contain !important;
+}
   </style>
 </head>
 <body>
