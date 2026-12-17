@@ -1849,55 +1849,74 @@
       }).join('');
     }
 
-    async function fetchRssItems(rssUrl) {
+    // Scarica velocemente XML/HTML prendendo il primo proxy che risponde
+    async function fetchFastText(targetUrl) {
       var cacheBuster = Math.floor(Date.now() / 30000);
-      var separator = rssUrl.indexOf('?') !== -1 ? '&' : '?';
-      var freshRssUrl = rssUrl + separator + '_cb=' + cacheBuster;
+      var separator = targetUrl.indexOf('?') !== -1 ? '&' : '?';
+      var freshUrl = targetUrl + separator + '_cb=' + cacheBuster;
 
-      // Tentativo 1 (quello che funzionava perfettamente): allorigins /get con disableCache=true
+      var reqAllOrigins = fetch('https://api.allorigins.win/get?url=' + encodeURIComponent(freshUrl) + '&disableCache=true')
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          if (d && d.contents && d.contents.length > 100) return d.contents;
+          throw new Error('empty');
+        });
+
+      var reqCodeTabs = fetch('https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(freshUrl))
+        .then(function (r) { return r.text(); })
+        .then(function (t) {
+          if (t && t.length > 100) return t;
+          throw new Error('empty');
+        });
+
       try {
-        var resDirect = await fetch('https://api.allorigins.win/get?url=' + encodeURIComponent(freshRssUrl) + '&disableCache=true');
-        var dataDirect = await resDirect.json();
-        if (dataDirect && dataDirect.contents) {
-          var parser = new DOMParser();
-          var xml = parser.parseFromString(dataDirect.contents, 'text/xml');
-          var entries = Array.from(xml.querySelectorAll('entry, item'));
-          if (entries.length > 0) {
-            return entries.map(function (el) {
-              var titleEl = el.querySelector('title');
-              var linkEl = el.querySelector('link');
-              var guidEl = el.querySelector('id, guid');
-              var dateEl = el.querySelector('published, pubDate');
-              var descEl = el.querySelector('description, summary');
-              var encodedEl = el.getElementsByTagNameNS('*', 'encoded')[0] || el.querySelector('content');
-              var thumbEl = el.getElementsByTagNameNS('*', 'thumbnail')[0] || el.getElementsByTagNameNS('*', 'content')[0];
-              var enclosureEl = el.querySelector('enclosure');
+        return await Promise.any([reqAllOrigins, reqCodeTabs]);
+      } catch (e) {
+        return '';
+      }
+    }
 
-              var descText = descEl ? descEl.textContent : '';
-              var fullContent = encodedEl ? encodedEl.textContent : descText;
-              var thumbUrl = '';
-              if (enclosureEl && enclosureEl.getAttribute('url')) {
-                thumbUrl = enclosureEl.getAttribute('url');
-              } else if (thumbEl && thumbEl.getAttribute('url')) {
-                thumbUrl = thumbEl.getAttribute('url');
-              }
+    async function fetchRssItems(rssUrl) {
+      var xmlText = await fetchFastText(rssUrl);
+      if (xmlText) {
+        var parser = new DOMParser();
+        var xml = parser.parseFromString(xmlText, 'text/xml');
+        var entries = Array.from(xml.querySelectorAll('entry, item'));
+        if (entries.length > 0) {
+          return entries.map(function (el) {
+            var titleEl = el.querySelector('title');
+            var linkEl = el.querySelector('link');
+            var guidEl = el.querySelector('id, guid');
+            var dateEl = el.querySelector('published, pubDate');
+            var descEl = el.querySelector('description, summary');
+            var encodedEl = el.getElementsByTagNameNS('*', 'encoded')[0] || el.querySelector('content');
+            var thumbEl = el.getElementsByTagNameNS('*', 'thumbnail')[0] || el.getElementsByTagNameNS('*', 'content')[0];
+            var enclosureEl = el.querySelector('enclosure');
 
-              return {
-                title: titleEl ? titleEl.textContent : '',
-                link: linkEl ? (linkEl.getAttribute('href') || linkEl.textContent) : '',
-                guid: guidEl ? guidEl.textContent : '',
-                pubDate: dateEl ? dateEl.textContent : '',
-                description: descText,
-                content: fullContent,
-                rawXml: el.innerHTML || '',
-                thumbnail: thumbUrl
-              };
-            });
-          }
+            var descText = descEl ? descEl.textContent : '';
+            var fullContent = encodedEl ? encodedEl.textContent : descText;
+            var thumbUrl = '';
+            if (enclosureEl && enclosureEl.getAttribute('url')) {
+              thumbUrl = enclosureEl.getAttribute('url');
+            } else if (thumbEl && thumbEl.getAttribute('url')) {
+              thumbUrl = thumbEl.getAttribute('url');
+            }
+
+            return {
+              title: titleEl ? titleEl.textContent : '',
+              link: linkEl ? (linkEl.getAttribute('href') || linkEl.textContent) : '',
+              guid: guidEl ? guidEl.textContent : '',
+              pubDate: dateEl ? dateEl.textContent : '',
+              description: descText,
+              content: fullContent,
+              rawXml: el.innerHTML || '',
+              thumbnail: thumbUrl
+            };
+          });
         }
-      } catch (e) {}
+      }
 
-      // Tentativo 2 (riserva): rss2json
+      // Riserva rss2json
       try {
         var resFallback = await fetch('https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(rssUrl));
         var dataFallback = await resFallback.json();
@@ -1910,6 +1929,14 @@
     }
 
     async function loadPlaylistIntoCarousel(playlistId, containerId, categoryLabel) {
+      var cacheKey = 'esarotv_yt_' + playlistId;
+      try {
+        var cached = JSON.parse(localStorage.getItem(cacheKey) || 'null');
+        if (cached && cached.length > 0) {
+          renderVideoCards(containerId, cached);
+        }
+      } catch (e) {}
+
       var feedUrl = 'https://www.youtube.com/feeds/videos.xml?playlist_id=' + playlistId;
       var items = await fetchRssItems(feedUrl);
 
@@ -1923,11 +1950,15 @@
 
         if (videos.length > 0) {
           renderVideoCards(containerId, videos);
+          try { localStorage.setItem(cacheKey, JSON.stringify(videos)); } catch (e) {}
           return;
         }
       }
 
-      renderVideoCards(containerId, FALLBACK_VIDEOS);
+      var container = document.getElementById(containerId);
+      if (container && !container.innerHTML.trim()) {
+        renderVideoCards(containerId, FALLBACK_VIDEOS);
+      }
     }
 
     async function loadYouTubeCarousels() {
@@ -1937,7 +1968,7 @@
       ]);
     }
 
-    // 5. CARICAMENTO ARTICOLI DA SUBSTACK + RECUPERO AUTOMATICO COPERTINE REALI
+    // 5. CARICAMENTO ARTICOLI DA SUBSTACK + CACHE ISTANTANEA COPERTINE
     function extractImageFromHtml(htmlString) {
       if (!htmlString) return '';
       var decoded = htmlString
@@ -2000,27 +2031,39 @@
       return 'anteprima-social.jpg';
     }
 
-    async function resolveMissingArticleCover(articleUrl, imgElementId) {
-      try {
-        var res = await fetch('https://api.allorigins.win/get?url=' + encodeURIComponent(articleUrl));
-        var data = await res.json();
-        if (data && data.contents) {
-          var realCover = extractImageFromHtml(data.contents);
-          if (realCover) {
-            var imgEl = document.getElementById(imgElementId);
-            if (imgEl) imgEl.src = realCover;
+    async function resolveMissingArticleCover(articleUrl, imgElementId, articlesList, articleIdx) {
+      var htmlText = await fetchFastText(articleUrl);
+      if (htmlText) {
+        var realCover = extractImageFromHtml(htmlText);
+        if (realCover) {
+          var imgEl = document.getElementById(imgElementId);
+          if (imgEl) imgEl.src = realCover;
+          if (articlesList && articlesList[articleIdx]) {
+            articlesList[articleIdx].image = realCover;
+            try { localStorage.setItem('esarotv_substack_articles', JSON.stringify(articlesList)); } catch (e) {}
           }
         }
-      } catch (e) {}
+      }
     }
 
     async function loadSubstackFeed() {
       var feedContainer = document.getElementById('substack-feed');
       if (!feedContainer) return;
-      var substackRss = 'https://calabriaterramia.substack.com/feed';
-      var items = await fetchRssItems(substackRss);
 
-      function renderArticles(list) {
+      var coverCache = {};
+      try {
+        var cachedArticles = JSON.parse(localStorage.getItem('esarotv_substack_articles') || 'null');
+        if (cachedArticles && cachedArticles.length > 0) {
+          cachedArticles.forEach(function (c) {
+            if (c.link && c.image && c.image !== 'anteprima-social.jpg') {
+              coverCache[c.link] = c.image;
+            }
+          });
+          renderArticles(cachedArticles, false);
+        }
+      } catch (e) {}
+
+      function renderArticles(list, fetchMissing) {
         feedContainer.innerHTML = list.map(function (art, idx) {
           var imgId = 'substack-cover-' + idx;
           return '<article class="article-card">' +
@@ -2038,12 +2081,17 @@
           '</article>';
         }).join('');
 
-        list.forEach(function (art, idx) {
-          if (art.image === 'anteprima-social.jpg' && art.link) {
-            resolveMissingArticleCover(art.link, 'substack-cover-' + idx);
-          }
-        });
+        if (fetchMissing) {
+          list.forEach(function (art, idx) {
+            if (art.image === 'anteprima-social.jpg' && art.link) {
+              resolveMissingArticleCover(art.link, 'substack-cover-' + idx, list, idx);
+            }
+          });
+        }
       }
+
+      var substackRss = 'https://calabriaterramia.substack.com/feed';
+      var items = await fetchRssItems(substackRss);
 
       if (items.length > 0) {
         var articles = items.slice(0, 6).map(function (item) {
@@ -2051,27 +2099,34 @@
           var pubDate = item.pubDate
             ? new Date(item.pubDate).toLocaleDateString('it-IT', { day: '2-digit', month: 'long', year: 'numeric' })
             : 'Substack • Calabria Terra Mia';
+          var detectedImg = extractArticleImage(item);
+          if (detectedImg === 'anteprima-social.jpg' && coverCache[item.link]) {
+            detectedImg = coverCache[item.link];
+          }
           return {
             title: item.title,
             date: pubDate,
             excerpt: cleanText.substring(0, 145) + (cleanText.length > 145 ? '...' : ''),
             link: item.link,
-            image: extractArticleImage(item)
+            image: detectedImg
           };
         });
-        renderArticles(articles);
+        renderArticles(articles, true);
+        try { localStorage.setItem('esarotv_substack_articles', JSON.stringify(articles)); } catch (e) {}
         return;
       }
 
-      renderArticles([
-        {
-          title: 'Cronache, storie e racconti della nostra terra su Calabria Terra Mia',
-          date: 'Editoriale • Substack',
-          excerpt: 'Approfondimenti giornalistici, inchieste sul territorio calabrese e riflessioni culturali a cura di Gennaro Gallo.',
-          link: 'https://substack.com/@calabriaterramia',
-          image: 'anteprima-social.jpg'
-        }
-      ]);
+      if (!feedContainer.innerHTML.trim() || feedContainer.innerHTML.indexOf('Caricamento') !== -1) {
+        renderArticles([
+          {
+            title: 'Cronache, storie e racconti della nostra terra su Calabria Terra Mia',
+            date: 'Editoriale • Substack',
+            excerpt: 'Approfondimenti giornalistici, inchieste sul territorio calabrese e riflessioni culturali a cura di Gennaro Gallo.',
+            link: 'https://substack.com/@calabriaterramia',
+            image: 'anteprima-social.jpg'
+          }
+        ], false);
+      }
     }
 
     // 6. AGGIORNAMENTO AUTOMATICO ID DIRETTA LIVE DA FEED CANALE
