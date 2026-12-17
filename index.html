@@ -332,19 +332,21 @@
       overflow: hidden;
       transition: border-color 0.2s, transform 0.2s;
     }
+    .ad-box-medium {
+      min-height: 0;
+      background: transparent;
+      border: 1px dashed #263554;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      transition: border-color 0.2s, transform 0.2s;
+    }
     .ad-box-medium.ad-active {
       border: 1px solid #2b406b;
-      background: #ffffff;
+      background: transparent;
       box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
-    }
-    .ad-box-medium:hover {
-      border-color: var(--accent-cyan);
-      transform: translateY(-2px);
-    }
-    .ad-box-medium img {
-      width: 100%;
-      height: auto;
-      display: block;
     }
 
     /* HERO LIVE PLAYER */
