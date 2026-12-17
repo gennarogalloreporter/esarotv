@@ -1850,39 +1850,48 @@
     }
 
     async function fetchRssItems(rssUrl) {
+      // Aggiunge un parametro univoco ogni 30 secondi per bypassare la cache e leggere subito i nuovi contenuti
+      var cacheBuster = Math.floor(Date.now() / 30000);
+      var separator = rssUrl.indexOf('?') !== -1 ? '&' : '?';
+      var freshRssUrl = rssUrl + separator + '_cb=' + cacheBuster;
+
+      // Tentativo 1 (Prioritario): lettura diretta XML in tempo reale senza ritardi di cache
       try {
-        var res1 = await fetch('https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(rssUrl));
-        var data1 = await res1.json();
-        if (data1.status === 'ok' && data1.items && data1.items.length > 0) {
-          return data1.items;
+        var resDirect = await fetch('https://api.allorigins.win/get?url=' + encodeURIComponent(freshRssUrl) + '&disableCache=true');
+        var dataDirect = await resDirect.json();
+        if (dataDirect && dataDirect.contents) {
+          var parser = new DOMParser();
+          var xml = parser.parseFromString(dataDirect.contents, 'text/xml');
+          var entries = Array.from(xml.querySelectorAll('entry, item'));
+          if (entries.length > 0) {
+            return entries.map(function (el) {
+              var titleEl = el.querySelector('title');
+              var linkEl = el.querySelector('link');
+              var guidEl = el.querySelector('id, guid');
+              var dateEl = el.querySelector('published, pubDate');
+              var descEl = el.querySelector('description, summary, content');
+              var thumbEl = el.getElementsByTagNameNS('*', 'thumbnail')[0];
+              var descText = descEl ? descEl.textContent : '';
+              return {
+                title: titleEl ? titleEl.textContent : '',
+                link: linkEl ? (linkEl.getAttribute('href') || linkEl.textContent) : '',
+                guid: guidEl ? guidEl.textContent : '',
+                pubDate: dateEl ? dateEl.textContent : '',
+                description: descText,
+                content: descText,
+                thumbnail: thumbEl ? thumbEl.getAttribute('url') : ''
+              };
+            });
+          }
         }
       } catch (e) {}
 
+      // Tentativo 2 (Riserva): rss2json
       try {
-        var res2 = await fetch('https://api.allorigins.win/get?url=' + encodeURIComponent(rssUrl));
-        var data2 = await res2.json();
-        if (data2 && data2.contents) {
-          var parser = new DOMParser();
-          var xml = parser.parseFromString(data2.contents, 'text/xml');
-          var entries = Array.from(xml.querySelectorAll('entry, item'));
-          return entries.map(function (el) {
-            var titleEl = el.querySelector('title');
-            var linkEl = el.querySelector('link');
-            var guidEl = el.querySelector('id, guid');
-            var dateEl = el.querySelector('published, pubDate');
-            var descEl = el.querySelector('description, summary, content');
-            var thumbEl = el.getElementsByTagNameNS('*', 'thumbnail')[0];
-            var descText = descEl ? descEl.textContent : '';
-            return {
-              title: titleEl ? titleEl.textContent : '',
-              link: linkEl ? (linkEl.getAttribute('href') || linkEl.textContent) : '',
-              guid: guidEl ? guidEl.textContent : '',
-              pubDate: dateEl ? dateEl.textContent : '',
-              description: descText,
-              content: descText,
-              thumbnail: thumbEl ? thumbEl.getAttribute('url') : ''
-            };
-          });
+        var resFallback = await fetch('https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(rssUrl));
+        var dataFallback = await resFallback.json();
+        if (dataFallback.status === 'ok' && dataFallback.items && dataFallback.items.length > 0) {
+          return dataFallback.items;
         }
       } catch (e) {}
 
@@ -1916,6 +1925,7 @@
         loadPlaylistIntoCarousel(PLAYLIST_ATTUALITA_ID, 'carousel-attualita', 'Attualità')
       ]);
     }
+
     // 5. CARICAMENTO ARTICOLI DA SUBSTACK
     var SUBSTACK_VIDEO_COVERS = [
       { keyword: 'agricoltori e autotrasportatori', ytId: 'c_j6t3D3k70' },
@@ -2030,7 +2040,13 @@
       }
     }
 
-    loadYouTubeCarousels();
-    loadSubstackFeed();
-    autoUpdateLiveStream();
+    function refreshAllFeeds() {
+      loadYouTubeCarousels();
+      loadSubstackFeed();
+      autoUpdateLiveStream();
+    }
+
+    refreshAllFeeds();
+    // Ricontrolla automaticamente ogni 3 minuti se ci sono nuovi video o articoli
+    setInterval(refreshAllFeeds, 180000);
   </script>
