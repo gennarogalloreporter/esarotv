@@ -1849,69 +1849,69 @@
       }).join('');
     }
 
-    async function fetchRssItems(rssUrl) {
-      var cacheBuster = Date.now();
-      var separator = rssUrl.indexOf('?') !== -1 ? '&' : '?';
-      var freshRssUrl = rssUrl + separator + '_cb=' + cacheBuster;
+    async function fetchDirectText(targetUrl) {
+      // 1. Endpoint server-side nativo Netlify (istantaneo, zero cache)
+      try {
+        var resNetlify = await fetch('/.netlify/functions/feed?url=' + encodeURIComponent(targetUrl) + '&_t=' + Date.now(), { cache: 'no-store' });
+        if (resNetlify.ok) {
+          var txt = await resNetlify.text();
+          if (txt && txt.length > 100) return txt;
+        }
+      } catch (e) {}
 
-      function parseXmlString(xmlText) {
-        if (!xmlText) return [];
+      // 2. Paracadute esterno allorigins
+      try {
+        var resBackup = await fetch('https://api.allorigins.win/raw?url=' + encodeURIComponent(targetUrl), { cache: 'no-store' });
+        if (resBackup.ok) {
+          var txtBackup = await resBackup.text();
+          if (txtBackup && txtBackup.length > 100) return txtBackup;
+        }
+      } catch (e) {}
+
+      return '';
+    }
+
+    async function fetchRssItems(rssUrl) {
+      var xmlText = await fetchDirectText(rssUrl);
+      if (xmlText) {
         var parser = new DOMParser();
         var xml = parser.parseFromString(xmlText, 'text/xml');
         var entries = Array.from(xml.querySelectorAll('entry, item'));
-        return entries.map(function (el) {
-          var titleEl = el.querySelector('title');
-          var linkEl = el.querySelector('link');
-          var guidEl = el.querySelector('id, guid');
-          var dateEl = el.querySelector('published, pubDate');
-          var descEl = el.querySelector('description, summary');
-          var encodedEl = el.getElementsByTagNameNS('*', 'encoded')[0] || el.querySelector('content');
-          var thumbEl = el.getElementsByTagNameNS('*', 'thumbnail')[0] || el.getElementsByTagNameNS('*', 'content')[0];
-          var enclosureEl = el.querySelector('enclosure');
+        if (entries.length > 0) {
+          return entries.map(function (el) {
+            var titleEl = el.querySelector('title');
+            var linkEl = el.querySelector('link');
+            var guidEl = el.querySelector('id, guid');
+            var dateEl = el.querySelector('published, pubDate');
+            var descEl = el.querySelector('description, summary');
+            var encodedEl = el.getElementsByTagNameNS('*', 'encoded')[0] || el.querySelector('content');
+            var thumbEl = el.getElementsByTagNameNS('*', 'thumbnail')[0] || el.getElementsByTagNameNS('*', 'content')[0];
+            var enclosureEl = el.querySelector('enclosure');
 
-          var descText = descEl ? descEl.textContent : '';
-          var fullContent = encodedEl ? encodedEl.textContent : descText;
-          var thumbUrl = '';
-          if (enclosureEl && enclosureEl.getAttribute('url')) {
-            thumbUrl = enclosureEl.getAttribute('url');
-          } else if (thumbEl && thumbEl.getAttribute('url')) {
-            thumbUrl = thumbEl.getAttribute('url');
-          }
+            var descText = descEl ? descEl.textContent : '';
+            var fullContent = encodedEl ? encodedEl.textContent : descText;
+            var thumbUrl = '';
+            if (enclosureEl && enclosureEl.getAttribute('url')) {
+              thumbUrl = enclosureEl.getAttribute('url');
+            } else if (thumbEl && thumbEl.getAttribute('url')) {
+              thumbUrl = thumbEl.getAttribute('url');
+            }
 
-          return {
-            title: titleEl ? titleEl.textContent : '',
-            link: linkEl ? (linkEl.getAttribute('href') || linkEl.textContent) : '',
-            guid: guidEl ? guidEl.textContent : '',
-            pubDate: dateEl ? dateEl.textContent : '',
-            description: descText,
-            content: fullContent,
-            rawXml: el.innerHTML || '',
-            thumbnail: thumbUrl
-          };
-        });
+            return {
+              title: titleEl ? titleEl.textContent : '',
+              link: linkEl ? (linkEl.getAttribute('href') || linkEl.textContent) : '',
+              guid: guidEl ? guidEl.textContent : '',
+              pubDate: dateEl ? dateEl.textContent : '',
+              description: descText,
+              content: fullContent,
+              rawXml: el.innerHTML || '',
+              thumbnail: thumbUrl
+            };
+          });
+        }
       }
 
-      // Tentativo 1: corsproxy.io diretto senza cache
-      try {
-        var resProxy1 = await fetch('https://corsproxy.io/?' + encodeURIComponent(freshRssUrl), { cache: 'no-store' });
-        if (resProxy1.ok) {
-          var text1 = await resProxy1.text();
-          var parsed1 = parseXmlString(text1);
-          if (parsed1.length > 0) return parsed1;
-        }
-      } catch (e) {}
-
-      // Tentativo 2: allorigins /raw senza cache
-      try {
-        var resProxy2 = await fetch('https://api.allorigins.win/raw?url=' + encodeURIComponent(freshRssUrl), { cache: 'no-store' });
-        if (resProxy2.ok) {
-          var text2 = await resProxy2.text();
-          var parsed2 = parseXmlString(text2);
-          if (parsed2.length > 0) return parsed2;
-        }
-      } catch (e) {}
-
-      // Tentativo 3 (riserva): rss2json
+      // Ultima riserva: rss2json
       try {
         var resFallback = await fetch('https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(rssUrl));
         var dataFallback = await resFallback.json();
@@ -2019,17 +2019,14 @@
     }
 
     async function resolveMissingArticleCover(articleUrl, imgElementId) {
-      try {
-        var res = await fetch('https://api.allorigins.win/get?url=' + encodeURIComponent(articleUrl));
-        var data = await res.json();
-        if (data && data.contents) {
-          var realCover = extractImageFromHtml(data.contents);
-          if (realCover) {
-            var imgEl = document.getElementById(imgElementId);
-            if (imgEl) imgEl.src = realCover;
-          }
+      var htmlText = await fetchDirectText(articleUrl);
+      if (htmlText) {
+        var realCover = extractImageFromHtml(htmlText);
+        if (realCover) {
+          var imgEl = document.getElementById(imgElementId);
+          if (imgEl) imgEl.src = realCover;
         }
-      } catch (e) {}
+      }
     }
 
     async function loadSubstackFeed() {
