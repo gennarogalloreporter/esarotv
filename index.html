@@ -923,37 +923,41 @@
       .footer-top { flex-direction: column; gap: 14px; }
       .page-hero-banner h1 { font-size: 1.5rem; }
     }
-/* 1. RIMOZIONE TOTALE BANDE BIANCHE SUI BANNER */
-    main img,
-    section img,
-    .banner-box,
-    .banner-item,
-    .commercial-banner,
-    .vetrina-banner,
+/* 1. RITAGLIO BORDO E ANGOLI BIANCHI DEI BANNER */
+    .vetrina-grid > a,
+    .vetrina-grid > div,
+    .ad-banner,
+    .ad-card,
+    .promo-banner,
+    .sponsor-banner,
     [class*="banner"] {
+      display: block !important;
       height: auto !important;
       min-height: 0 !important;
       max-height: none !important;
       aspect-ratio: auto !important;
       background: transparent !important;
-      background-color: transparent !important;
-      border-color: rgba(255, 255, 255, 0.12) !important;
       padding: 0 !important;
+      overflow: hidden !important;
+      border-radius: 14px !important;
+      line-height: 0 !important;
     }
 
-    [class*="banner"] img,
-    a > img[src*="banner"],
-    a > img[src*="Banner"],
-    div > img[src*="banner"],
-    div > img[src*="Banner"] {
+    .vetrina-grid img,
+    .ad-banner img,
+    .ad-card img,
+    .promo-banner img,
+    .sponsor-banner img,
+    [class*="banner"] img {
       display: block !important;
       width: 100% !important;
       height: auto !important;
-      object-fit: cover !important;
-      border-radius: 12px;
+      margin: 0 !important;
+      transform: scale(1.035) !important;
+      transform-origin: center center !important;
     }
 
-    /* 2. OTTIMIZZAZIONE MENU SU SMARTPHONE (TUTTE LE 4 VOCI VISIBILI) */
+    /* 2. MENU MOBILE 2x2 (TUTTE LE 4 VOCI VISIBILI) */
     @media (max-width: 768px) {
       header nav,
       .nav-links,
