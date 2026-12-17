@@ -1937,13 +1937,10 @@
       ]);
     }
 
-    // 5. CARICAMENTO AUTOMATICO ARTICOLI DA SUBSTACK (CON ESTRAZIONE ANTEPRIME FOTO E VIDEO)
-    function extractArticleImage(item) {
-      // Unisce tutto il contenuto XML/HTML disponibile dell'articolo Substack
-      var combined = (item.content || '') + ' ' + (item.description || '') + ' ' + (item.rawXml || '') + ' ' + JSON.stringify(item);
-
-      // Decodifica entità HTML e slash escapati tipici degli embed JSON di Substack
-      var decoded = combined
+    // 5. CARICAMENTO AUTOMATICO ARTICOLI DA SUBSTACK (CON LETTURA COPERTINA REALE DALLA PAGINA)
+    function extractImageFromHtml(htmlString) {
+      if (!htmlString) return '';
+      var decoded = htmlString
         .replace(/&quot;/g, '"')
         .replace(/&#34;/g, '"')
         .replace(/&apos;/g, "'")
@@ -1953,21 +1950,50 @@
         .replace(/&gt;/g, '>')
         .replace(/\\\//g, '/');
 
-      // 1. Cerca qualsiasi video YouTube incorporato o linkato nell'articolo
-      var ytPatterns = [
-        /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/|live\/|v\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/i,
-        /"videoId"\s*:\s*"([a-zA-Z0-9_-]{11})"/i,
-        /ytimg\.com\/vi\/([a-zA-Z0-9_-]{11})/i
-      ];
+      // 1. Cerca eventuali video YouTube incorporati
+      var ytMatch = decoded.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/|live\/|v\/)|youtu\.be\/|"videoId"\s*:\s*"|ytimg\.com\/vi\/)([a-zA-Z0-9_-]{11})/i);
+      if (ytMatch && ytMatch[1]) {
+        return 'https://i.ytimg.com/vi/' + ytMatch[1] + '/hqdefault.jpg';
+      }
 
-      for (var p = 0; p < ytPatterns.length; p++) {
-        var ytMatch = decoded.match(ytPatterns[p]);
-        if (ytMatch && ytMatch[1]) {
-          return 'https://i.ytimg.com/vi/' + ytMatch[1] + '/hqdefault.jpg';
+      // 2. Cerca i meta tag ufficiali di copertina (og:image / twitter:image) della pagina Substack
+      var ogMatch = decoded.match(/<meta[^>]+(?:property|name)=["'](?:og:image|twitter:image)["'][^>]+content=["']([^"']+)["']/i)
+                 || decoded.match(/<meta[^>]+content=["']([^"']+)["'][^>]+(?:property|name)=["'](?:og:image|twitter:image)["']/i);
+      if (ogMatch && ogMatch[1] && ogMatch[1].indexOf('http') === 0 && ogMatch[1].indexOf('substack-post-media') !== -1) {
+        return ogMatch[1];
+      }
+
+      // 3. Cerca immagini reali caricate nel post Substack (substack-post-media)
+      var mediaMatch = decoded.match(/https:\/\/substack-post-media\.s3\.amazonaws\.com\/public\/images\/[^"'\s<>)]+/i)
+                    || decoded.match(/https:\/\/substackcdn\.com\/image\/fetch\/[^"'\s<>)]+substack-post-media[^"'\s<>)]+/i);
+      if (mediaMatch && mediaMatch[0]) {
+        return mediaMatch[0];
+      }
+
+      // 4. Qualsiasi altra immagine valida nel corpo
+      var imgRegex = /<img[^>]+src=["']([^"']+)["']/gi;
+      var imgMatch;
+      while ((imgMatch = imgRegex.exec(decoded)) !== null) {
+        var candidate = imgMatch[1];
+        if (
+          candidate &&
+          candidate.indexOf('http') === 0 &&
+          candidate.indexOf('gravatar') === -1 &&
+          candidate.indexOf('emoji') === -1 &&
+          candidate.indexOf('icon') === -1
+        ) {
+          return candidate;
         }
       }
 
-      // 2. Cerca la thumbnail/enclosure ufficiale del post Substack (escludendo eventuali icone/avatar piccoli)
+      return '';
+    }
+
+    function extractArticleImage(item) {
+      var combined = (item.content || '') + ' ' + (item.description || '') + ' ' + (item.rawXml || '') + ' ' + JSON.stringify(item);
+      var fromBody = extractImageFromHtml(combined);
+      if (fromBody) return fromBody;
+
       if (item.thumbnail && item.thumbnail.indexOf('http') === 0 && item.thumbnail.indexOf('gravatar') === -1) {
         return item.thumbnail;
       }
@@ -1975,24 +2001,22 @@
         return item.enclosure.link;
       }
 
-      // 3. Cerca la prima immagine reale caricata dentro il testo dell'articolo Substack
-      var imgRegex = /<img[^>]+src=["']([^"']+)["']/gi;
-      var imgMatch;
-      while ((imgMatch = imgRegex.exec(decoded)) !== null) {
-        var candidateUrl = imgMatch[1];
-        if (
-          candidateUrl &&
-          candidateUrl.indexOf('http') === 0 &&
-          candidateUrl.indexOf('gravatar') === -1 &&
-          candidateUrl.indexOf('emoji') === -1 &&
-          candidateUrl.indexOf('icon') === -1
-        ) {
-          return candidateUrl;
-        }
-      }
-
-      // 4. Paracadute solo se l'articolo non contiene né foto né video
       return 'anteprima-social.jpg';
+    }
+
+    // Recupera in automatico la copertina reale dalla pagina web dell'articolo se manca nell'RSS
+    async function resolveMissingArticleCover(articleUrl, imgElementId) {
+      try {
+        var res = await fetch('https://api.allorigins.win/get?url=' + encodeURIComponent(articleUrl));
+        var data = await res.json();
+        if (data && data.contents) {
+          var realCover = extractImageFromHtml(data.contents);
+          if (realCover) {
+            var imgEl = document.getElementById(imgElementId);
+            if (imgEl) imgEl.src = realCover;
+          }
+        }
+      } catch (e) {}
     }
 
     async function loadSubstackFeed() {
@@ -2002,10 +2026,11 @@
       var items = await fetchRssItems(substackRss);
 
       function renderArticles(list) {
-        feedContainer.innerHTML = list.map(function (art) {
+        feedContainer.innerHTML = list.map(function (art, idx) {
+          var imgId = 'substack-cover-' + idx;
           return '<article class="article-card">' +
             '<a href="' + art.link + '" target="_blank" rel="noopener" class="article-thumb" title="' + art.title + '">' +
-              '<img src="' + art.image + '" onerror="this.onerror=null; this.src=\'anteprima-social.jpg\';" alt="' + art.title + '" loading="lazy">' +
+              '<img id="' + imgId + '" src="' + art.image + '" onerror="this.onerror=null; this.src=\'anteprima-social.jpg\';" alt="' + art.title + '" loading="lazy">' +
             '</a>' +
             '<div class="article-body">' +
               '<div>' +
@@ -2017,6 +2042,13 @@
             '</div>' +
           '</article>';
         }).join('');
+
+        // Per ogni articolo che ha ancora l'anteprima generica, scarica la copertina reale dalla pagina Substack
+        list.forEach(function (art, idx) {
+          if (art.image === 'anteprima-social.jpg' && art.link) {
+            resolveMissingArticleCover(art.link, 'substack-cover-' + idx);
+          }
+        });
       }
 
       if (items.length > 0) {
