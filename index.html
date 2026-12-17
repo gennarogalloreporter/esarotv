@@ -923,30 +923,62 @@
       .footer-top { flex-direction: column; gap: 14px; }
       .page-hero-banner h1 { font-size: 1.5rem; }
     }
-    /* Elimina le bande bianche sopra e sotto i banner su mobile */
-.ad-banner,
-.ad-card,
-.promo-banner,
-.sponsor-banner,
-.vetrina-grid a,
-.vetrina-grid > div {
-  height: auto !important;
-  min-height: 0 !important;
-  background: transparent !important;
-  padding: 0 !important;
-  overflow: hidden;
-}
+/* 1. RIMOZIONE TOTALE BANDE BIANCHE SUI BANNER */
+    main img,
+    section img,
+    .banner-box,
+    .banner-item,
+    .commercial-banner,
+    .vetrina-banner,
+    [class*="banner"] {
+      height: auto !important;
+      min-height: 0 !important;
+      max-height: none !important;
+      aspect-ratio: auto !important;
+      background: transparent !important;
+      background-color: transparent !important;
+      border-color: rgba(255, 255, 255, 0.12) !important;
+      padding: 0 !important;
+    }
 
-.ad-banner img,
-.ad-card img,
-.promo-banner img,
-.sponsor-banner img,
-.vetrina-grid img {
-  display: block !important;
-  width: 100% !important;
-  height: auto !important;
-  object-fit: contain !important;
-}
+    [class*="banner"] img,
+    a > img[src*="banner"],
+    a > img[src*="Banner"],
+    div > img[src*="banner"],
+    div > img[src*="Banner"] {
+      display: block !important;
+      width: 100% !important;
+      height: auto !important;
+      object-fit: cover !important;
+      border-radius: 12px;
+    }
+
+    /* 2. OTTIMIZZAZIONE MENU SU SMARTPHONE (TUTTE LE 4 VOCI VISIBILI) */
+    @media (max-width: 768px) {
+      header nav,
+      .nav-links,
+      .main-nav {
+        display: grid !important;
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 8px !important;
+        width: 100% !important;
+        overflow: visible !important;
+        padding: 8px 0 !important;
+      }
+
+      header nav a,
+      .nav-links a,
+      .main-nav a,
+      .js-page-link:not(.logo-box) {
+        width: 100% !important;
+        justify-content: center !important;
+        text-align: center !important;
+        font-size: 0.85rem !important;
+        padding: 9px 10px !important;
+        white-space: nowrap !important;
+        box-sizing: border-box !important;
+      }
+    }
   </style>
 </head>
 <body>
