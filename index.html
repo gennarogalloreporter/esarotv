@@ -959,32 +959,85 @@
       transform-origin: center center !important;
     }
 
-    /* 2. MENU MOBILE 2x2 (TUTTE LE 4 VOCI VISIBILI) */
-    @media (max-width: 768px) {
-      header nav,
-      .nav-links,
-      .main-nav {
-        display: grid !important;
-        grid-template-columns: repeat(2, 1fr) !important;
-        gap: 8px !important;
-        width: 100% !important;
-        overflow: visible !important;
-        padding: 8px 0 !important;
-      }
+   /* FIX RESPONSIVE MOBILE (HEADER, FOOTER E COOKIE BANNER) */
+@media (max-width: 768px) {
+  /* 1. Barra superiore: impila logo, badge live e pulsanti senza tagli laterali */
+  header .header-inner,
+  header .nav-container,
+  header > div {
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    gap: 10px !important;
+  }
 
-      header nav a,
-      .nav-links a,
-      .main-nav a,
-      .js-page-link:not(.logo-box) {
-        width: 100% !important;
-        justify-content: center !important;
-        text-align: center !important;
-        font-size: 0.85rem !important;
-        padding: 9px 10px !important;
-        white-space: nowrap !important;
-        box-sizing: border-box !important;
-      }
-    }
+  /* Nasconde eventuali link testuali duplicati nell'header lasciando la barra a pillole */
+  header nav ul,
+  header .top-links {
+    display: none !important;
+  }
+
+  /* Barra a pillole (Home TV, Chi siamo, I nostri Servizi, Contatti) in griglia 2x2 */
+  .sub-nav,
+  .page-tabs,
+  .mobile-tabs,
+  nav.sub-nav > div {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 8px !important;
+    width: 100% !important;
+    overflow: visible !important;
+    padding: 8px 12px !important;
+  }
+
+  .sub-nav a,
+  .page-tabs a,
+  .mobile-tabs a {
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 9px 8px !important;
+    font-size: 0.84rem !important;
+    justify-content: center !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+    box-sizing: border-box !important;
+  }
+
+  /* 2. Link del footer compatti e ben allineati */
+  footer a {
+    display: inline-block !important;
+    width: auto !important;
+    margin: 4px 8px !important;
+    padding: 2px 4px !important;
+  }
+
+  /* 3. Banner cookie ben visibile e cliccabile sopra la barra di sistema */
+  #cookie-banner {
+    position: fixed !important;
+    left: 10px !important;
+    right: 10px !important;
+    bottom: 18px !important;
+    width: auto !important;
+    max-width: 100% !important;
+    z-index: 99999 !important;
+    padding: 14px 16px !important;
+    border-radius: 14px !important;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.85) !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+  }
+
+  #cookie-banner button,
+  #btn-cookie-accept,
+  #btn-cookie-reject {
+    position: relative !important;
+    z-index: 100000 !important;
+    pointer-events: auto !important;
+    padding: 10px 14px !important;
+    font-size: 0.9rem !important;
+    cursor: pointer !important;
+  }
+}
   </style>
 </head>
 <body>
