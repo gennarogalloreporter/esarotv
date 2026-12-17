@@ -1854,7 +1854,7 @@
       var separator = rssUrl.indexOf('?') !== -1 ? '&' : '?';
       var freshRssUrl = rssUrl + separator + '_cb=' + cacheBuster;
 
-      // Tentativo 1: lettura diretta XML completa con bypass cache
+      // Tentativo 1: lettura diretta XML con bypass cache
       try {
         var resDirect = await fetch('https://api.allorigins.win/get?url=' + encodeURIComponent(freshRssUrl) + '&disableCache=true');
         var dataDirect = await resDirect.json();
@@ -1956,7 +1956,7 @@
         return 'https://i.ytimg.com/vi/' + ytMatch[1] + '/hqdefault.jpg';
       }
 
-      // 2. Cerca i meta tag ufficiali di copertina (og:image / twitter:image) della pagina Substack
+      // 2. Cerca i meta tag ufficiali di copertina (og:image / twitter:image)
       var ogMatch = decoded.match(/<meta[^>]+(?:property|name)=["'](?:og:image|twitter:image)["'][^>]+content=["']([^"']+)["']/i)
                  || decoded.match(/<meta[^>]+content=["']([^"']+)["'][^>]+(?:property|name)=["'](?:og:image|twitter:image)["']/i);
       if (ogMatch && ogMatch[1] && ogMatch[1].indexOf('http') === 0 && ogMatch[1].indexOf('substack-post-media') !== -1) {
@@ -2043,7 +2043,6 @@
           '</article>';
         }).join('');
 
-        // Per ogni articolo che ha ancora l'anteprima generica, scarica la copertina reale dalla pagina Substack
         list.forEach(function (art, idx) {
           if (art.image === 'anteprima-social.jpg' && art.link) {
             resolveMissingArticleCover(art.link, 'substack-cover-' + idx);
