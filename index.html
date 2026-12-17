@@ -1695,7 +1695,7 @@
     </div>
   </footer>
 
- <script>
+<script>
     // 1. NAVIGAZIONE TRA LE 4 PAGINE DEL PORTALE
     function showPage(pageId) {
       var pages = ['home', 'chi-siamo', 'servizi', 'contatti'];
@@ -1850,12 +1850,11 @@
     }
 
     async function fetchRssItems(rssUrl) {
-      // Aggiunge un parametro univoco ogni 30 secondi per bypassare la cache e leggere subito i nuovi contenuti
       var cacheBuster = Math.floor(Date.now() / 30000);
       var separator = rssUrl.indexOf('?') !== -1 ? '&' : '?';
       var freshRssUrl = rssUrl + separator + '_cb=' + cacheBuster;
 
-      // Tentativo 1 (Prioritario): lettura diretta XML in tempo reale senza ritardi di cache
+      // Tentativo 1: lettura diretta XML con bypass cache
       try {
         var resDirect = await fetch('https://api.allorigins.win/get?url=' + encodeURIComponent(freshRssUrl) + '&disableCache=true');
         var dataDirect = await resDirect.json();
@@ -1886,7 +1885,7 @@
         }
       } catch (e) {}
 
-      // Tentativo 2 (Riserva): rss2json
+      // Tentativo 2 (riserva): rss2json
       try {
         var resFallback = await fetch('https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(rssUrl));
         var dataFallback = await resFallback.json();
@@ -2047,6 +2046,5 @@
     }
 
     refreshAllFeeds();
-    // Ricontrolla automaticamente ogni 3 minuti se ci sono nuovi video o articoli
     setInterval(refreshAllFeeds, 180000);
   </script>
