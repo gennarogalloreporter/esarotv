@@ -1013,30 +1013,24 @@
       </div>
     </div>
 
-    <section id="diretta" class="hero-tv">
+ <section id="diretta" class="hero-tv">
       <div class="container">
         <div class="tv-header">
           <div>
             <span class="tv-badge">● ESARO TV LIVE STREAMING</span>
             <h1>In onda ora sul canale ufficiale</h1>
           </div>
+        </div>
+
         <div class="tv-player-frame">
           <iframe
-            id="yt-live-iframe"
-            src="https://www.youtube.com/embed/fFV8R-hx8s4?autoplay=1&mute=1&rel=0"
+            id="relaya-live-iframe"
+            src="https://app.relaya.tv/embed/live/-E3mXzBFIWC9"
             title="Diretta Esaro TV Live Streaming"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            referrerpolicy="strict-origin-when-cross-origin"
+            allow="autoplay; fullscreen; picture-in-picture"
             allowfullscreen>
           </iframe>
         </div>
-
-       <div style="margin: 14px 0 8px; text-align: center;">
-      <a href="https://www.youtube.com/channel/UCPbX4AsXzcbJ-g8JUSfAmzg/live" target="_blank" rel="noopener" class="btn-primary" style="justify-content: center; width: 100%; max-width: 360px;">
-        ▶ Guarda sul canale YouTube ↗
-      </a>
-    </div>
-        </a>
 
         <div class="tv-bar-bottom">
           <div>
@@ -2140,33 +2134,13 @@
       }
     }
 
-    // 6. AGGIORNAMENTO AUTOMATICO ID DIRETTA LIVE DA FEED CANALE
-    async function autoUpdateLiveStream() {
-      var iframe = document.getElementById('yt-live-iframe');
-      if (!iframe) return;
-
-      var ytFeed = 'https://www.youtube.com/feeds/videos.xml?channel_id=' + YOUTUBE_CHANNEL_ID;
-      var items = await fetchRssItems(ytFeed);
-
-      if (items.length > 0) {
-        var liveItem = items.find(function (item) {
-          var t = (item.title || '').toLowerCase();
-          return t.indexOf('diretta') !== -1 || t.indexOf('live') !== -1 || t.indexOf('24/7') !== -1;
-        }) || items[0];
-
-        var newId = extractYouTubeId(liveItem.guid) || extractYouTubeId(liveItem.link);
-        if (newId && iframe.src.indexOf(newId) === -1) {
-          iframe.src = 'https://www.youtube.com/embed/' + newId + '?autoplay=1&mute=1&rel=0';
-        }
-      }
-    }
-
-    function refreshAllFeeds() {
+   function refreshAllFeeds() {
       loadYouTubeCarousels();
       loadSubstackFeed();
-      autoUpdateLiveStream();
     }
 
     refreshAllFeeds();
     setInterval(refreshAllFeeds, 180000);
   </script>
+</body>
+</html>
