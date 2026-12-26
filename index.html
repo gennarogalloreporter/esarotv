@@ -49,7 +49,7 @@
       --live-red: #ef4444;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+- { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
       font-family: 'Inter', sans-serif;
@@ -390,12 +390,15 @@
       border: 2px solid #263659;
       box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.85);
     }
-    .tv-player-frame iframe {
+    .tv-player-frame iframe,
+    .tv-player-frame video {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       border: 0;
+      background: #000;
+      object-fit: contain;
     }
     .tv-cover-cta span {
       background: rgba(14, 20, 36, 0.92);
@@ -1023,13 +1026,14 @@
         </div>
 
         <div class="tv-player-frame">
-          <iframe
-            id="relaya-live-iframe"
-            src="https://app.relaya.tv/embed/live/-E3mXzBFIWC9"
-            title="Diretta Esaro TV Live Streaming"
-            allow="autoplay; fullscreen; picture-in-picture"
-            allowfullscreen>
-          </iframe>
+          <video
+            id="esaro-live-player"
+            controls
+            autoplay
+            muted
+            playsinline
+            poster="anteprima-social.jpg">
+          </video>
         </div>
 
         <div class="tv-bar-bottom">
@@ -1700,7 +1704,32 @@
     </div>
   </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
 <script>
+    // 0. PLAYER DIRETTA STREAMING ESARO TV (HTTPS CLOUDFLARE TUNNEL)
+    (function initLivePlayer() {
+      var video = document.getElementById('esaro-live-player');
+      var streamUrl = 'https://live.esarotv.it/esarotv/index.m3u8';
+      if (!video) return;
+
+      if (typeof Hls !== 'undefined' && Hls.isSupported()) {
+        var hls = new Hls({
+          enableWorker: true,
+          lowLatencyMode: true
+        });
+        hls.loadSource(streamUrl);
+        hls.attachMedia(video);
+        hls.on(Hls.Events.MANIFEST_PARSED, function () {
+          video.play().catch(function () {});
+        });
+      } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
+        video.src = streamUrl;
+        video.addEventListener('loadedmetadata', function () {
+          video.play().catch(function () {});
+        });
+      }
+    })();
+
     // 1. NAVIGAZIONE TRA LE 4 PAGINE DEL PORTALE
     function showPage(pageId) {
       var pages = ['home', 'chi-siamo', 'servizi', 'contatti'];
